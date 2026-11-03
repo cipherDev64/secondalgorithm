@@ -1,5 +1,7 @@
 // The only three cases on the site. No metrics.
 
+import { photos, type Photo } from "./images";
+
 export type WorkCase = {
   slug: string;
   name: string;
@@ -8,7 +10,8 @@ export type WorkCase = {
   link?: string;
   summary: string;
   body: string[];
-  imageLabel: string;
+  cover: Photo;
+  details: [Photo, Photo];
 };
 
 export const work: WorkCase[] = [
@@ -22,7 +25,8 @@ export const work: WorkCase[] = [
       "Salon advertising tends to look the same: a before, an after, a discount. We started somewhere else, with the small rituals of a visit, and built the campaign around those moments.",
       "The real work was the system underneath. We set up templates, a shot list, and a light review routine, so the team can turn a new idea into a finished ad quickly and keep every one on brand.",
     ],
-    imageLabel: "NSalon campaign stills",
+    cover: photos.nsalon,
+    details: [photos.nsalon2, photos.nsalon3],
   },
   {
     slug: "urban-premium-coworks",
@@ -35,7 +39,8 @@ export const work: WorkCase[] = [
       "Coworking sites often read like spec sheets. We led with the feeling of the space, then made the practical details easy to find: locations, plans, and how to get in touch.",
       "Behind the pages, enquiries route to the right person automatically, and the team can update spaces and plans themselves. The code and accounts are theirs.",
     ],
-    imageLabel: "Urban Premium Coworks website",
+    cover: photos.upc,
+    details: [photos.upc2, photos.upc3],
   },
   {
     slug: "autonomous-intelligence-lab",
@@ -47,7 +52,8 @@ export const work: WorkCase[] = [
       "Every promising model or framework gets a real job in the lab first: sorting our inbox, drafting project notes, checking our own sites for problems. If it can't do a dull job reliably, it doesn't ship.",
       "What survives becomes a pattern we can reuse, with notes on where it fails. That way clients get tools we've already lived with, not experiments.",
     ],
-    imageLabel: "Autonomous Intelligence Lab interface",
+    cover: photos.ail,
+    details: [photos.ail2, photos.ail3],
   },
 ];
 

@@ -1,6 +1,8 @@
 // Service names and one-liners are fixed copy. Do not edit them without the owner's sign-off.
 // Descriptions, deliverables, and tools are a draft for review.
 
+import { photos, type Photo } from "./images";
+
 export type Service = {
   slug: string;
   name: string;
@@ -9,6 +11,7 @@ export type Service = {
   deliverables: string[];
   tools: string[];
   status: "draft for review";
+  image: Photo;
   // Name of a line icon in components/Icons.tsx.
   icon: "globe" | "layout" | "spark" | "palette" | "flow" | "chart" | "shield";
 };
@@ -16,6 +19,7 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: "web-engineering",
+    image: photos.svcWeb,
     icon: "globe",
     name: "Digital Experiences & Web Engineering",
     oneLiner: "Custom websites built to make you look twice.",
@@ -32,6 +36,7 @@ export const services: Service[] = [
   },
   {
     slug: "product-design",
+    image: photos.svcUx,
     icon: "layout",
     name: "UI/UX & Digital Product Design",
     oneLiner: "Interfaces that reward human curiosity.",
@@ -48,6 +53,7 @@ export const services: Service[] = [
   },
   {
     slug: "ai-machine-learning",
+    image: photos.svcAi,
     icon: "spark",
     name: "AI & Machine Learning Solutions",
     oneLiner: "AI that earns its keep through actual utility.",
@@ -64,6 +70,7 @@ export const services: Service[] = [
   },
   {
     slug: "branding",
+    image: photos.svcBrand,
     icon: "palette",
     name: "Branding & Creative Direction",
     oneLiner: "Visual identities with lasting cultural weight.",
@@ -80,6 +87,7 @@ export const services: Service[] = [
   },
   {
     slug: "automation",
+    image: photos.svcAutomation,
     icon: "flow",
     name: "Business Process Automation",
     oneLiner: "Connecting the broken gaps in your tech stack.",
@@ -96,6 +104,7 @@ export const services: Service[] = [
   },
   {
     slug: "marketing-systems",
+    image: photos.svcMarketing,
     icon: "chart",
     name: "Digital Marketing & Performance Systems",
     oneLiner: "High-conversion digital engines that scale.",
@@ -112,6 +121,7 @@ export const services: Service[] = [
   },
   {
     slug: "maintenance",
+    image: photos.svcMaintenance,
     icon: "shield",
     name: "Platform Maintenance & Continuous Evolution",
     oneLiner: "Zero downtime, continuous optimization, peace of mind.",

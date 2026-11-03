@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CallBand } from "@/components/CallBand";
-import { Reveal } from "@/components/Motion";
-import { Placeholder } from "@/components/Placeholder";
+import { HeroTitle } from "@/components/HeroTitle";
+import { ParallaxImage, Reveal } from "@/components/Motion";
 import { casePage } from "@/content/pages";
 import { getCase, work } from "@/content/work";
 import { pageMeta } from "@/lib/meta";
@@ -36,7 +36,7 @@ export default async function CasePage({ params }: Props) {
           <Reveal as="p" hero className="eyebrow mt-10 flex justify-center">
             {c.category}
           </Reveal>
-          <h1 className="display-xl mt-5">{c.name}</h1>
+          <HeroTitle text={c.name} className="display-xl mt-5" />
           <Reveal as="p" hero delay={0.1} className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-soft md:text-xl">
             {c.summary}
           </Reveal>
@@ -50,7 +50,7 @@ export default async function CasePage({ params }: Props) {
         </header>
 
         <Reveal className="container-x">
-          <Placeholder label={c.imageLabel} className="aspect-[4/3] w-full md:aspect-[16/9]" />
+          <ParallaxImage photo={c.cover} priority className="aspect-[4/3] w-full md:aspect-[16/9]" sizes="(min-width: 1200px) 1136px, 100vw" />
         </Reveal>
 
         <div className="container-x grid-12 py-20 md:py-28">
@@ -66,10 +66,10 @@ export default async function CasePage({ params }: Props) {
 
         <div className="container-x grid gap-4 pb-20 md:grid-cols-2 md:pb-28">
           <Reveal>
-            <Placeholder label={`${c.name} detail one`} className="aspect-[4/3]" />
+            <ParallaxImage photo={c.details[0]} className="aspect-[4/3]" sizes="(min-width: 768px) 560px, 100vw" />
           </Reveal>
           <Reveal delay={0.08}>
-            <Placeholder label={`${c.name} detail two`} className="aspect-[4/3]" />
+            <ParallaxImage photo={c.details[1]} className="aspect-[4/3]" sizes="(min-width: 768px) 560px, 100vw" />
           </Reveal>
         </div>
       </article>

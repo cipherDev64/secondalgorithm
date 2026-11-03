@@ -8,8 +8,8 @@ export const site = {
     "Second Algorithm is a creative technology studio in Bengaluru. We design and build websites, brand systems, and the automations behind them.",
   tagline: "Design you'll notice. Systems you won't.",
   heroLine:
-    "We're a small senior studio in Bengaluru. We design and build websites, brand systems, and the automations behind them, then hand you the keys.",
-  promise: "A small senior team, honest timelines, and code you own.",
+    "We're an independent digital studio in Bengaluru. We design and build websites, brand systems, and the automations behind them, then hand you the keys.",
+  promise: "An independent digital studio, honest timelines, and code you own.",
   links: {
     bookCall: "https://cal.com/secondalgorithm",
     email: "mailto:hello@secondalgorithm.space",

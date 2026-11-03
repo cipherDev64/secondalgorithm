@@ -1,21 +1,23 @@
 // Homepage copy. Items marked TODO need the owner's input before launch.
 
+import { photos } from "./images";
+
 export const hero = {
   eyebrow: "Creative technology studio · Bengaluru",
   primaryCta: "Start a conversation",
   secondaryCta: "See our work",
-  promises: ["Small senior team", "Honest timelines", "Code you own"],
+  promises: ["Independent digital studio", "Honest timelines", "Code you own"],
 };
 
-// TODO: the owner will supply the trailer. Put the file in public/trailer/ and set src,
-// e.g. "/trailer/second-algorithm.mp4". It plays with sound once the viewer turns it on.
+// The 20-second launch film (H.264 with AAC audio). It starts muted and plays with sound once the viewer turns it on.
 export const trailer: { src?: string; poster?: string; label: string } = {
-  src: undefined,
-  label: "Studio trailer",
+  src: "/trailer/second-algorithm-launch.mp4",
+  poster: "/trailer/poster.jpg",
+  label: "Second Algorithm launch film",
 };
 
 export const marquee = [
-  "Small senior team",
+  "Independent digital studio",
   "Honest timelines",
   "You own the code",
   "Made in Bengaluru",
@@ -25,6 +27,7 @@ export const marquee = [
 
 export const manifesto = {
   eyebrow: "The studio",
+  image: photos.studio,
   text: "Most websites look fine and do very little. We think the surface and the system belong to one piece of work. So the people choosing your typeface also wire up your leads, your inbox, and the job someone does by hand every Friday. We stay small on purpose. You talk to the people doing the work. We say how long things take, and we mean it. When we're done, the code is yours. No lock-in. No mystery.",
 };
 
@@ -111,7 +114,7 @@ export const faq = [
   },
   {
     q: "Who will I actually work with?",
-    a: "The senior people who design and build your project. No handoff to a team you've never met.",
+    a: "The same people who design and build your project. No handoff to a team you've never met.",
   },
   {
     q: "Do we own everything at the end?",

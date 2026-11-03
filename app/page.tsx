@@ -1,7 +1,17 @@
 import Link from "next/link";
 import { Icon, type IconName } from "@/components/Icons";
-import { FaqItem, Lift, Marquee, Reveal, ScaleOnScroll, WordReveal } from "@/components/Motion";
-import { Placeholder } from "@/components/Placeholder";
+import { HeroTitle } from "@/components/HeroTitle";
+import {
+  FaqItem,
+  Lift,
+  Magnetic,
+  Marquee,
+  ParallaxImage,
+  Reveal,
+  ScaleOnScroll,
+  SplitHeading,
+  WordReveal,
+} from "@/components/Motion";
 import { Trailer } from "@/components/Trailer";
 import {
   askCard,
@@ -31,9 +41,7 @@ function SectionHead({ eyebrow, heading, id }: { eyebrow: string; heading: strin
       <Reveal as="p" className="eyebrow">
         {eyebrow}
       </Reveal>
-      <Reveal as="h2" id={id} delay={0.08} className="display-lg mt-5">
-        {heading}
-      </Reveal>
+      <SplitHeading id={id} text={heading} className="display-lg mt-5" />
     </div>
   );
 }
@@ -46,17 +54,21 @@ export default function Home() {
         <Reveal as="p" hero className="eyebrow">
           {hero.eyebrow}
         </Reveal>
-        <h1 className="display-xl mx-auto mt-6 max-w-4xl">{site.tagline}</h1>
+        <HeroTitle text={site.tagline} className="display-xl mx-auto mt-6 max-w-4xl" />
         <Reveal as="p" hero delay={0.1} className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-soft">
           {site.heroLine}
         </Reveal>
         <Reveal hero delay={0.18} className="mt-9 flex flex-wrap items-center justify-center gap-3">
-          <a href={site.links.bookCall} className="btn btn-accent" target="_blank" rel="noopener noreferrer">
-            {hero.primaryCta} <span aria-hidden="true" className="arrow">→</span>
-          </a>
-          <Link href="#work" className="btn btn-ghost">
-            {hero.secondaryCta}
-          </Link>
+          <Magnetic>
+            <a href={site.links.bookCall} className="btn btn-accent" target="_blank" rel="noopener noreferrer">
+              {hero.primaryCta} <span aria-hidden="true" className="arrow">→</span>
+            </a>
+          </Magnetic>
+          <Magnetic>
+            <Link href="#work" className="btn btn-ghost">
+              {hero.secondaryCta}
+            </Link>
+          </Magnetic>
         </Reveal>
         <Reveal as="ul" hero delay={0.26} className="mt-10 flex flex-wrap justify-center gap-x-7 gap-y-3 text-sm text-soft">
           {hero.promises.map((p) => (
@@ -86,7 +98,10 @@ export default function Home() {
           {manifesto.eyebrow}
         </Reveal>
         <WordReveal text={manifesto.text} className="display-md mx-auto mt-8 max-w-4xl" />
-        <ul className="mt-20 grid gap-4 text-left md:mt-28 md:grid-cols-3">
+        <Reveal className="mt-20 md:mt-28">
+          <ParallaxImage photo={manifesto.image} className="aspect-[4/3] w-full md:aspect-[21/9]" sizes="(min-width: 1200px) 1136px, 100vw" />
+        </Reveal>
+        <ul className="mt-4 grid gap-4 text-left md:grid-cols-3">
           {pillars.map((p, i) => (
             <Reveal as="li" key={p.title} delay={i * 0.1} className="card p-7">
               <p className="label text-soft">{pad(i + 1)}</p>
@@ -104,10 +119,10 @@ export default function Home() {
           {work.map((w) => (
             <Reveal as="article" key={w.slug}>
               <Link href={`/work/${w.slug}`} className="group relative block overflow-hidden rounded-[16px]">
-                <div className="transition-transform duration-700 ease-out group-hover:scale-[1.02]">
-                  <Placeholder label={w.imageLabel} className="aspect-[4/3] w-full md:aspect-[21/9]" />
+                <div className="transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]">
+                  <ParallaxImage photo={w.cover} className="aspect-[4/3] w-full md:aspect-[21/9]" sizes="(min-width: 1200px) 1136px, 100vw" />
                 </div>
-                <div className="absolute right-3 bottom-3 left-3 flex flex-wrap items-center justify-between gap-2 rounded-[12px] border border-line bg-base/85 px-5 py-4 backdrop-blur-md md:right-5 md:bottom-5 md:left-5">
+                <div className="absolute right-3 bottom-3 left-3 flex transition-transform duration-500 ease-out group-hover:-translate-y-1 flex-wrap items-center justify-between gap-2 rounded-[12px] border border-line bg-base/85 px-5 py-4 backdrop-blur-md md:right-5 md:bottom-5 md:left-5">
                   <h3 className="text-xl font-medium tracking-tight">{w.name}</h3>
                   <p className="flex items-center gap-3 text-sm text-soft">
                     {w.category}
@@ -152,16 +167,23 @@ export default function Home() {
           {services.map((s, i) => (
             <Reveal as="li" key={s.slug} delay={(i % 2) * 0.08}>
               <Lift className="h-full">
-                <Link href={`/services/${s.slug}`} className="card group flex h-full flex-col p-7 md:p-8">
-                  <span className="flex items-center justify-between">
-                    <Icon name={s.icon} className="size-6" />
-                    <span className="label text-soft">{pad(i + 1)}</span>
-                  </span>
-                  <span className="mt-14 text-xl font-medium tracking-tight md:text-2xl">{s.name}</span>
-                  <span className="mt-2 text-soft">{s.oneLiner}</span>
-                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold">
-                    Learn more <span aria-hidden="true" className="arrow">→</span>
-                  </span>
+                <Link href={`/services/${s.slug}`} className="card group flex h-full flex-col p-3">
+                  <div className="relative aspect-[16/9] overflow-hidden rounded-[12px]">
+                    <div className="h-full transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105">
+                      <ParallaxImage photo={s.image} amount={6} className="h-full !rounded-[12px]" sizes="(min-width: 768px) 560px, 100vw" />
+                    </div>
+                  </div>
+                  <div className="flex flex-1 flex-col p-4 pt-6 md:p-5 md:pt-7">
+                    <span className="flex items-center justify-between">
+                      <Icon name={s.icon} className="size-6" />
+                      <span className="label text-soft">{pad(i + 1)}</span>
+                    </span>
+                    <span className="mt-8 text-xl font-medium tracking-tight md:text-2xl">{s.name}</span>
+                    <span className="mt-2 text-soft">{s.oneLiner}</span>
+                    <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold">
+                      Learn more <span aria-hidden="true" className="arrow">→</span>
+                    </span>
+                  </div>
                 </Link>
               </Lift>
             </Reveal>
@@ -238,9 +260,11 @@ export default function Home() {
             </h2>
             <p className="mx-auto mt-5 max-w-lg text-lg leading-relaxed text-soft">{contact.invitation}</p>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
-              <a href={site.links.bookCall} className="btn btn-accent" target="_blank" rel="noopener noreferrer">
-                {contact.cta} <span aria-hidden="true" className="arrow">→</span>
-              </a>
+              <Magnetic>
+                <a href={site.links.bookCall} className="btn btn-accent" target="_blank" rel="noopener noreferrer">
+                  {contact.cta} <span aria-hidden="true" className="arrow">→</span>
+                </a>
+              </Magnetic>
               <a href={site.links.email} className="link-soft font-semibold">
                 {site.emailAddress}
               </a>

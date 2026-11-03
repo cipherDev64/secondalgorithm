@@ -2,7 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CallBand } from "@/components/CallBand";
 import { Icon } from "@/components/Icons";
-import { Reveal } from "@/components/Motion";
+import { HeroTitle } from "@/components/HeroTitle";
+import { ParallaxImage, Reveal } from "@/components/Motion";
 import { servicePage } from "@/content/pages";
 import { getService, services } from "@/content/services";
 import { pageMeta } from "@/lib/meta";
@@ -37,7 +38,7 @@ export default async function ServicePage({ params }: Props) {
           <Reveal hero className="mx-auto mt-10 flex size-14 items-center justify-center rounded-full border border-line">
             <Icon name={s.icon} className="size-6" />
           </Reveal>
-          <h1 className="display-lg mx-auto mt-8 max-w-4xl">{s.name}</h1>
+          <HeroTitle text={s.name} className="display-lg mx-auto mt-8 max-w-4xl" />
           <Reveal as="p" hero delay={0.1} className="mt-5 text-xl text-soft md:text-2xl">
             {s.oneLiner}
           </Reveal>
@@ -45,6 +46,10 @@ export default async function ServicePage({ params }: Props) {
             {s.status}
           </Reveal>
         </header>
+
+        <Reveal className="container-x pb-4">
+          <ParallaxImage photo={s.image} priority className="aspect-[4/3] w-full md:aspect-[21/9]" sizes="(min-width: 1200px) 1136px, 100vw" />
+        </Reveal>
 
         <div className="container-x grid gap-4 pb-20 md:grid-cols-2 md:pb-28">
           <Reveal className="card p-7 md:p-10">
