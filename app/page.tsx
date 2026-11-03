@@ -16,11 +16,11 @@ export default function Home() {
       <section className="container-x pt-14 pb-16 md:pt-24 md:pb-24">
         <div className="grid-12 gap-y-10">
           <Reveal as="p" hero className="label col-span-12 text-soft">Creative technology studio · Bengaluru</Reveal>
-          <Reveal as="h1" hero delay={0.08} className="display-xl col-span-12 lg:col-span-11">
+          <h1 className="display-xl col-span-12 lg:col-span-11">
             Taste on the surface.
             <br />
             <em className="italic">Logic</em> <span className="marker">underneath.</span>
-          </Reveal>
+          </h1>
           <Reveal as="div" hero delay={0.2} className="col-span-12 hidden items-start gap-3 md:col-span-5 md:flex">
             <span aria-hidden="true" className="mt-2 inline-block size-3 shrink-0 rounded-full bg-vermilion" />
             <p className="max-w-xs text-soft">{site.promise}</p>
