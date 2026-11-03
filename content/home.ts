@@ -103,3 +103,10 @@ export const contact = {
   invitation:
     "Book a short call. We'll listen, ask good questions, and tell you honestly whether we're the right fit.",
 };
+
+// TODO: the Motion render stopped on insufficient credits. Drop the exported MP4 into
+// public/film/ and set src to e.g. "/film/services.mp4".
+export const film: { src?: string; label: string } = {
+  src: undefined,
+  label: "20-second services film, looping and muted",
+};
