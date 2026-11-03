@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Marquee, Reveal } from "@/components/Motion";
 import { Film } from "@/components/Film";
 import { Placeholder } from "@/components/Placeholder";
 import { contact, faq, film, manifesto, marquee, pillars, process, testimonials, whatYouGet } from "@/content/home";
@@ -14,17 +15,17 @@ export default function Home() {
       {/* Hero */}
       <section className="container-x pt-14 pb-16 md:pt-24 md:pb-24">
         <div className="grid-12 gap-y-10">
-          <p className="label col-span-12 text-soft reveal">Creative technology studio · Bengaluru</p>
-          <h1 className="display-xl col-span-12 lg:col-span-11 reveal">
+          <Reveal as="p" hero className="label col-span-12 text-soft">Creative technology studio · Bengaluru</Reveal>
+          <Reveal as="h1" hero delay={0.08} className="display-xl col-span-12 lg:col-span-11">
             Taste on the surface.
             <br />
             <em className="italic">Logic</em> <span className="marker">underneath.</span>
-          </h1>
-          <div className="col-span-12 hidden items-start gap-3 md:col-span-5 md:flex reveal">
+          </Reveal>
+          <Reveal as="div" hero delay={0.2} className="col-span-12 hidden items-start gap-3 md:col-span-5 md:flex">
             <span aria-hidden="true" className="mt-2 inline-block size-3 shrink-0 rounded-full bg-vermilion" />
             <p className="max-w-xs text-soft">{site.promise}</p>
-          </div>
-          <div className="col-span-12 md:col-span-6 md:col-start-7 reveal">
+          </Reveal>
+          <Reveal as="div" hero delay={0.2} className="col-span-12 md:col-span-6 md:col-start-7">
             <p className="text-lg leading-relaxed md:text-xl">{site.heroLine}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={site.links.bookCall} className="btn btn-accent" target="_blank" rel="noopener noreferrer">
@@ -34,7 +35,7 @@ export default function Home() {
                 See our work
               </Link>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -46,27 +47,14 @@ export default function Home() {
           </h2>
           <span className="label hidden text-soft sm:inline">07 services</span>
         </div>
-        <div className="reveal">
+        <Reveal>
           <Film src={film.src} label={film.label} />
-        </div>
+        </Reveal>
       </section>
 
       {/* Marquee */}
-      <section aria-label="About the studio in brief" className="marquee overflow-hidden border-y border-line py-6 md:py-8">
-        <div className="marquee-track flex w-max">
-          {[0, 1].map((copy) => (
-            <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0 items-center">
-              {marquee.map((phrase) => (
-                <li key={phrase} className="flex items-center whitespace-nowrap font-display text-3xl md:text-5xl">
-                  <span className="px-6 md:px-10">{phrase}</span>
-                  <span aria-hidden="true" className="text-2xl text-vermilion md:text-4xl">
-                    ✳
-                  </span>
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
+      <section aria-label="About the studio in brief" className="overflow-hidden border-y border-line py-6 md:py-8">
+        <Marquee items={marquee} />
       </section>
 
       {/* Studio */}
@@ -75,16 +63,16 @@ export default function Home() {
           <h2 id="studio-heading" className="label col-span-12 text-soft md:col-span-3">
             {manifesto.label}
           </h2>
-          <p className="display-md col-span-12 md:col-span-9 reveal">{manifesto.text}</p>
+          <Reveal as="p" className="display-md col-span-12 md:col-span-9">{manifesto.text}</Reveal>
         </div>
 
         <div className="grid-12 mt-20 gap-y-10 md:mt-28">
           {pillars.map((p, i) => (
-            <article key={p.title} className="col-span-12 border-t border-text pt-6 md:col-span-4 reveal">
+            <Reveal as="article" delay={i * 0.12} key={p.title} className="col-span-12 border-t border-text pt-6 md:col-span-4">
               <p className="label text-soft">{pad(i + 1)}</p>
               <h3 className="mt-6 font-display text-3xl md:text-4xl">{p.title}</h3>
               <p className="mt-4 max-w-sm leading-relaxed text-soft">{p.text}</p>
-            </article>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -94,9 +82,9 @@ export default function Home() {
         <div className="container-x">
           <div className="grid-12 gap-y-6">
             <p className="label col-span-12 text-soft md:col-span-3">Services</p>
-            <h2 id="services-heading" className="display-lg col-span-12 md:col-span-9 reveal">
+            <Reveal as="h2" id="services-heading" className="display-lg col-span-12 md:col-span-9">
               Seven ways we can help, one team doing all of them.
-            </h2>
+            </Reveal>
           </div>
           <ul className="mt-16 border-t border-text md:mt-20">
             {services.map((s, i) => (
@@ -127,9 +115,9 @@ export default function Home() {
       <section id="work" aria-labelledby="work-heading" className="container-x py-24 md:py-36">
         <div className="grid-12 gap-y-6">
           <p className="label col-span-12 text-soft md:col-span-3">Selected work</p>
-          <h2 id="work-heading" className="display-lg col-span-12 md:col-span-9 reveal">
+          <Reveal as="h2" id="work-heading" className="display-lg col-span-12 md:col-span-9">
             Three projects. Each one taught us something.
-          </h2>
+          </Reveal>
         </div>
 
         <div className="grid-12 mt-16 gap-y-16 md:mt-24">
@@ -140,7 +128,7 @@ export default function Home() {
               "md:col-span-8 md:col-start-3",
             ][i];
             return (
-              <article key={w.slug} className={`col-span-12 ${layout} reveal`}>
+              <Reveal as="article" delay={i * 0.12} key={w.slug} className={`col-span-12 ${layout}`}>
                 <Link href={`/work/${w.slug}`} className="group block rounded-[16px]">
                   <Placeholder
                     label={w.imageLabel}
@@ -160,7 +148,7 @@ export default function Home() {
                     </a>
                   )}
                 </div>
-              </article>
+              </Reveal>
             );
           })}
         </div>
@@ -177,7 +165,7 @@ export default function Home() {
           </div>
           <ul className="grid-12 mt-12 gap-y-10">
             {whatYouGet.map((item, i) => (
-              <li key={item.title} className="col-span-12 flex gap-5 md:col-span-6 reveal">
+              <Reveal as="li" delay={i * 0.12} key={item.title} className="col-span-12 flex gap-5 md:col-span-6">
                 <span
                   aria-hidden="true"
                   className="flex size-10 shrink-0 items-center justify-center rounded-full bg-vermilion text-sm font-bold text-on-accent"
@@ -188,7 +176,7 @@ export default function Home() {
                   <h3 className="font-display text-2xl">{item.title}</h3>
                   <p className="mt-2 max-w-md leading-relaxed text-soft">{item.text}</p>
                 </div>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </div>
@@ -199,20 +187,20 @@ export default function Home() {
         <div className="container-x">
           <div className="grid-12 gap-y-6">
             <p className="label col-span-12 text-soft md:col-span-3">Process</p>
-            <h2 id="process-heading" className="display-lg col-span-12 md:col-span-9 reveal">
+            <Reveal as="h2" id="process-heading" className="display-lg col-span-12 md:col-span-9">
               Four steps. No surprises.
-            </h2>
+            </Reveal>
           </div>
           <ol className="grid-12 mt-16 gap-y-12 md:mt-24">
             {process.map((step, i) => (
-              <li key={step.title} className="col-span-12 sm:col-span-6 lg:col-span-3 reveal">
+              <Reveal as="li" delay={i * 0.12} key={step.title} className="col-span-12 sm:col-span-6 lg:col-span-3">
                 <p className="font-display text-6xl text-vermilion md:text-7xl" aria-hidden="true">
                   {pad(i + 1)}
                 </p>
                 <h3 className="mt-6 font-display text-3xl">{step.title}</h3>
                 <p className="mt-3 leading-relaxed text-soft">{step.text}</p>
                 <p className="label mt-5">Timeline · {step.timeline}</p>
-              </li>
+              </Reveal>
             ))}
           </ol>
         </div>
@@ -260,9 +248,9 @@ export default function Home() {
       {/* Contact */}
       <section id="contact" aria-labelledby="contact-heading" className="container-x py-24 md:py-40">
         <p className="label text-soft">{contact.label}</p>
-        <h2 id="contact-heading" className="display-xl mt-6 max-w-5xl reveal">
+        <Reveal as="h2" id="contact-heading" className="display-xl mt-6 max-w-5xl">
           {contact.headline}
-        </h2>
+        </Reveal>
         <div className="grid-12 mt-12 gap-y-10">
           <div className="col-span-12 md:col-span-6">
             <p className="text-lg leading-relaxed md:text-xl">{contact.invitation}</p>
