@@ -96,8 +96,9 @@ export function ScaleOnScroll({ className, children }: { className?: string; chi
 }
 
 function Word({ word, range, progress }: { word: string; range: [number, number]; progress: MotionValue<number> }) {
-  const opacity = useTransform(progress, range, [0.18, 1]);
-  return <motion.span style={{ opacity }}>{word} </motion.span>;
+  // Soft grey to white: the dim state still passes WCAG AA on the dark base.
+  const color = useTransform(progress, range, ["#8f8b85", "#fffcf7"]);
+  return <motion.span style={{ color }}>{word} </motion.span>;
 }
 
 // Paragraph whose words light up one by one as it scrolls through the viewport.
