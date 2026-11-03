@@ -26,20 +26,19 @@ async function tinted(hex, out) {
     .toFile(out);
 }
 
-await tinted("#111111", `${dir}/mark-ink.png`);
 await tinted("#FFFCF7", `${dir}/mark-light.png`);
 await sharp(input).resize(512, 512).png().toFile("app/icon.png");
 await sharp(input).resize(180, 180).png().toFile("app/apple-icon.png");
 console.log("logo assets written from", input);
 
 // Open Graph card: the logo on the warm white base with the name and tagline.
-const mark = await sharp(`${dir}/mark-ink.png`).resize({ height: 300 }).toBuffer();
+const mark = await sharp(`${dir}/mark-light.png`).resize({ height: 300 }).toBuffer();
 const card = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
-  <rect width="1200" height="630" fill="#FFFCF7"/>
+  <rect width="1200" height="630" fill="#0B0B0C"/>
   <rect x="0" y="590" width="1200" height="40" fill="#FF5A36"/>
-  <text x="470" y="270" font-family="Georgia, serif" font-size="68" fill="#111111">Second Algorithm</text>
-  <text x="470" y="345" font-family="Georgia, serif" font-style="italic" font-size="38" fill="#111111">Taste on the surface. Logic underneath.</text>
-  <text x="470" y="410" font-family="Helvetica, Arial, sans-serif" font-size="22" letter-spacing="4" fill="#46413b">CREATIVE TECHNOLOGY STUDIO · BENGALURU</text>
+  <text x="470" y="270" font-family="Helvetica, Arial, sans-serif" font-size="68" font-weight="600" fill="#FFFCF7">Second Algorithm</text>
+  <text x="470" y="345" font-family="Helvetica, Arial, sans-serif" font-size="36" fill="#FFFCF7">Design you&#8217;ll notice. Systems you won&#8217;t.</text>
+  <text x="470" y="410" font-family="Helvetica, Arial, sans-serif" font-size="22" letter-spacing="4" fill="#A8A49D">CREATIVE TECHNOLOGY STUDIO · BENGALURU</text>
 </svg>`);
 await sharp(card).composite([{ input: mark, left: 110, top: 150 }]).png().toFile("public/og.png");
 console.log("og image written");

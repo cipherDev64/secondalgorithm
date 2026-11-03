@@ -6,7 +6,7 @@ export const site = {
   url: "https://secondalgorithm.space",
   description:
     "Second Algorithm is a creative technology studio in Bengaluru. We design and build websites, brand systems, and the automations behind them.",
-  tagline: "Taste on the surface. Logic underneath.",
+  tagline: "Design you'll notice. Systems you won't.",
   heroLine:
     "We're a small senior studio in Bengaluru. We design and build websites, brand systems, and the automations behind them, then hand you the keys.",
   promise: "A small senior team, honest timelines, and code you own.",

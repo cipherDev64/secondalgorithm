@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { Reveal } from "@/components/Motion";
 import { notFound } from "next/navigation";
 import { CallBand } from "@/components/CallBand";
+import { Reveal } from "@/components/Motion";
 import { Placeholder } from "@/components/Placeholder";
+import { casePage } from "@/content/pages";
 import { getCase, work } from "@/content/work";
 import { pageMeta } from "@/lib/meta";
 
@@ -28,55 +29,64 @@ export default async function CasePage({ params }: Props) {
   return (
     <>
       <article>
-        <header className="container-x pt-14 pb-12 md:pt-24 md:pb-16">
-          <Link href="/#work" className="label link-underline text-soft">
-            <span aria-hidden="true">←</span> All work
+        <header className="container-x pt-16 pb-12 text-center md:pt-24 md:pb-16">
+          <Link href="/#work" className="link-soft text-sm font-semibold">
+            <span aria-hidden="true">←</span> {casePage.back}
           </Link>
-          <div className="grid-12 mt-10 gap-y-8">
-            <p className="label col-span-12 text-soft">{c.category}</p>
-            <Reveal as="h1" hero className="display-xl col-span-12">{c.name}</Reveal>
-            <Reveal as="p" hero delay={0.1} className="col-span-12 text-xl leading-relaxed md:col-span-7 md:col-start-6 md:text-2xl">
-              {c.summary}
+          <Reveal as="p" hero className="eyebrow mt-10 flex justify-center">
+            {c.category}
+          </Reveal>
+          <h1 className="display-xl mt-5">{c.name}</h1>
+          <Reveal as="p" hero delay={0.1} className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-soft md:text-xl">
+            {c.summary}
+          </Reveal>
+          {c.link && (
+            <Reveal hero delay={0.18} className="mt-8">
+              <a href={c.link} className="btn btn-ghost" target="_blank" rel="noopener noreferrer">
+                {casePage.visit} <span aria-hidden="true">↗</span>
+              </a>
             </Reveal>
-            {c.link && (
-              <p className="col-span-12 md:col-span-7 md:col-start-6">
-                <a href={c.link} className="btn btn-ghost" target="_blank" rel="noopener noreferrer">
-                  Visit {c.link.replace("https://", "")} <span aria-hidden="true">↗</span>
-                </a>
-              </p>
-            )}
-          </div>
+          )}
         </header>
 
-        <Reveal as="div" className="container-x">
-          <Placeholder label={c.imageLabel} className="aspect-[16/9] w-full" />
+        <Reveal className="container-x">
+          <Placeholder label={c.imageLabel} className="aspect-[4/3] w-full md:aspect-[16/9]" />
         </Reveal>
 
         <div className="container-x grid-12 py-20 md:py-28">
-          <h2 className="label col-span-12 mb-6 text-soft md:col-span-3">The work</h2>
-          <div className="col-span-12 space-y-6 text-lg leading-relaxed md:col-span-7 md:col-start-6">
-            {c.body.map((p) => (
-              <p key={p}>{p}</p>
+          <h2 className="eyebrow col-span-12 mb-6 self-start md:col-span-4">{casePage.bodyLabel}</h2>
+          <div className="col-span-12 space-y-6 text-lg leading-relaxed md:col-span-8">
+            {c.body.map((p, i) => (
+              <Reveal as="p" key={p} delay={i * 0.08}>
+                {p}
+              </Reveal>
             ))}
           </div>
         </div>
 
-        <div className="container-x grid-12 gap-y-6 pb-20 md:pb-28">
-          <Placeholder label={`${c.name} detail one`} className="col-span-12 aspect-[4/3] md:col-span-5" />
-          <Placeholder label={`${c.name} detail two`} className="col-span-12 aspect-[4/3] md:col-span-7" />
+        <div className="container-x grid gap-4 pb-20 md:grid-cols-2 md:pb-28">
+          <Reveal>
+            <Placeholder label={`${c.name} detail one`} className="aspect-[4/3]" />
+          </Reveal>
+          <Reveal delay={0.08}>
+            <Placeholder label={`${c.name} detail two`} className="aspect-[4/3]" />
+          </Reveal>
         </div>
       </article>
 
-      <nav aria-labelledby="more-work" className="container-x border-t border-line py-16 md:py-24">
-        <h2 id="more-work" className="label text-soft">
-          More work
+      <nav aria-labelledby="more-work" className="container-x pb-20 md:pb-28">
+        <h2 id="more-work" className="eyebrow">
+          {casePage.more}
         </h2>
-        <ul className="mt-6">
+        <ul className="mt-6 grid gap-4 md:grid-cols-2">
           {others.map((o) => (
-            <li key={o.slug} className="border-b border-line">
-              <Link href={`/work/${o.slug}`} className="group flex items-baseline justify-between gap-6 py-6">
-                <span className="font-display text-3xl md:text-5xl">{o.name}</span>
-                <span aria-hidden="true" className="text-xl transition-transform duration-500 group-hover:translate-x-1">
+            <li key={o.slug}>
+              <Link href={`/work/${o.slug}`} className="card group flex items-center justify-between gap-6 p-7">
+                <span>
+                  <span className="block text-2xl font-medium tracking-tight">{o.name}</span>
+                  <span className="mt-1 block text-sm text-soft">{o.category}</span>
+                </span>
+                <span aria-hidden="true" className="arrow text-xl">
                   →
                 </span>
               </Link>

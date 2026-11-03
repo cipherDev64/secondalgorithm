@@ -1,7 +1,9 @@
 import Link from "next/link";
-import { Reveal } from "@/components/Motion";
 import { notFound } from "next/navigation";
 import { CallBand } from "@/components/CallBand";
+import { Icon } from "@/components/Icons";
+import { Reveal } from "@/components/Motion";
+import { servicePage } from "@/content/pages";
 import { getService, services } from "@/content/services";
 import { pageMeta } from "@/lib/meta";
 
@@ -28,51 +30,55 @@ export default async function ServicePage({ params }: Props) {
   return (
     <>
       <article>
-        <header className="container-x pt-14 pb-16 md:pt-24 md:pb-24">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <Link href="/#services" className="label link-underline text-soft">
-              <span aria-hidden="true">←</span> All services
-            </Link>
-            <p className="label rounded-full border border-line px-3 py-1.5 text-soft">{s.status}</p>
-          </div>
-          <p className="label mt-12 text-soft">Service {String(index + 1).padStart(2, "0")} / 07</p>
-          <Reveal as="h1" hero className="display-lg mt-6 max-w-5xl">{s.name}</Reveal>
-          <Reveal as="p" hero delay={0.1} className="mt-8 font-display text-2xl italic md:text-3xl">{s.oneLiner}</Reveal>
+        <header className="container-x pt-16 pb-16 text-center md:pt-24 md:pb-24">
+          <Link href="/#services" className="link-soft text-sm font-semibold">
+            <span aria-hidden="true">←</span> {servicePage.back}
+          </Link>
+          <Reveal hero className="mx-auto mt-10 flex size-14 items-center justify-center rounded-full border border-line">
+            <Icon name={s.icon} className="size-6" />
+          </Reveal>
+          <h1 className="display-lg mx-auto mt-8 max-w-4xl">{s.name}</h1>
+          <Reveal as="p" hero delay={0.1} className="mt-5 text-xl text-soft md:text-2xl">
+            {s.oneLiner}
+          </Reveal>
+          <Reveal as="p" hero delay={0.16} className="label mt-8 inline-block rounded-full border border-line px-3 py-1.5 text-soft">
+            {s.status}
+          </Reveal>
         </header>
 
-        <div className="container-x grid-12 gap-y-14 border-t border-line py-20 md:py-28">
-          <div className="col-span-12 md:col-span-6">
-            <h2 className="label text-soft">What it is</h2>
-            <p className="mt-6 text-lg leading-relaxed md:text-xl">{s.description}</p>
-          </div>
-          <div className="col-span-12 md:col-span-5 md:col-start-8">
-            <h2 className="label text-soft">What you get</h2>
-            <ul className="mt-6 border-t border-text">
-              {s.deliverables.map((d) => (
-                <li key={d} className="flex gap-4 border-b border-line py-4">
-                  <span aria-hidden="true" className="mt-2 size-2 shrink-0 rounded-full bg-vermilion" />
-                  {d}
-                </li>
-              ))}
-            </ul>
-            <h2 className="label mt-14 text-soft">Tools we reach for</h2>
-            <ul className="mt-6 flex flex-wrap gap-2">
+        <div className="container-x grid gap-4 pb-20 md:grid-cols-2 md:pb-28">
+          <Reveal className="card p-7 md:p-10">
+            <h2 className="eyebrow">{servicePage.what}</h2>
+            <p className="mt-6 text-lg leading-relaxed">{s.description}</p>
+            <h2 className="eyebrow mt-12">{servicePage.tools}</h2>
+            <ul className="mt-5 flex flex-wrap gap-2">
               {s.tools.map((t) => (
-                <li key={t} className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-semibold">
+                <li key={t} className="rounded-full border border-line bg-card-hi px-4 py-2 text-sm font-medium">
                   {t}
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
+          <Reveal delay={0.08} className="card p-7 md:p-10">
+            <h2 className="eyebrow">{servicePage.deliverables}</h2>
+            <ul className="mt-6">
+              {s.deliverables.map((d) => (
+                <li key={d} className="flex gap-3 border-b border-line py-4 last:border-0">
+                  <Icon name="check" className="mt-0.5 size-5 shrink-0 text-vermilion" />
+                  {d}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
       </article>
 
-      <nav aria-label="Next service" className="container-x pb-20">
-        <Link href={`/services/${next.slug}`} className="group block rounded-[16px] border border-line p-8 md:p-12">
-          <span className="label text-soft">Next service</span>
-          <span className="mt-4 flex items-baseline justify-between gap-6">
+      <nav aria-label={servicePage.next} className="container-x pb-20">
+        <Link href={`/services/${next.slug}`} className="card group block p-7 md:p-10">
+          <span className="eyebrow">{servicePage.next}</span>
+          <span className="mt-4 flex items-center justify-between gap-6">
             <span className="display-md">{next.name}</span>
-            <span aria-hidden="true" className="text-2xl transition-transform duration-500 group-hover:translate-x-1">
+            <span aria-hidden="true" className="arrow text-2xl">
               →
             </span>
           </span>

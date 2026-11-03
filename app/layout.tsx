@@ -1,18 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Manrope } from "next/font/google";
+import { Manrope } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MotionProvider } from "@/components/Motion";
 import { site } from "@/content/site";
 import { pageMeta } from "@/lib/meta";
 import "./globals.css";
-
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -27,19 +20,17 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FFFCF7" },
-    { media: "(prefers-color-scheme: dark)", color: "#0B0B0C" },
-  ],
+  themeColor: "#0B0B0C",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className={`${fraunces.variable} ${manrope.variable}`}>
+    <html lang="en-IN" className={manrope.variable}>
       <body className="min-h-dvh antialiased">
         <a
           href="#main"
-          className="btn btn-accent sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60]"
+          className="btn btn-accent sr-only focus:not-sr-only focus:fixed focus:top-20 focus:left-3 focus:z-[60]"
         >
           Skip to content
         </a>

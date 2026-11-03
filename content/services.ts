@@ -9,11 +9,14 @@ export type Service = {
   deliverables: string[];
   tools: string[];
   status: "draft for review";
+  // Name of a line icon in components/Icons.tsx.
+  icon: "globe" | "layout" | "spark" | "palette" | "flow" | "chart" | "shield";
 };
 
 export const services: Service[] = [
   {
     slug: "web-engineering",
+    icon: "globe",
     name: "Digital Experiences & Web Engineering",
     oneLiner: "Custom websites built to make you look twice.",
     description:
@@ -29,6 +32,7 @@ export const services: Service[] = [
   },
   {
     slug: "product-design",
+    icon: "layout",
     name: "UI/UX & Digital Product Design",
     oneLiner: "Interfaces that reward human curiosity.",
     description:
@@ -44,6 +48,7 @@ export const services: Service[] = [
   },
   {
     slug: "ai-machine-learning",
+    icon: "spark",
     name: "AI & Machine Learning Solutions",
     oneLiner: "AI that earns its keep through actual utility.",
     description:
@@ -59,6 +64,7 @@ export const services: Service[] = [
   },
   {
     slug: "branding",
+    icon: "palette",
     name: "Branding & Creative Direction",
     oneLiner: "Visual identities with lasting cultural weight.",
     description:
@@ -74,6 +80,7 @@ export const services: Service[] = [
   },
   {
     slug: "automation",
+    icon: "flow",
     name: "Business Process Automation",
     oneLiner: "Connecting the broken gaps in your tech stack.",
     description:
@@ -89,6 +96,7 @@ export const services: Service[] = [
   },
   {
     slug: "marketing-systems",
+    icon: "chart",
     name: "Digital Marketing & Performance Systems",
     oneLiner: "High-conversion digital engines that scale.",
     description:
@@ -104,6 +112,7 @@ export const services: Service[] = [
   },
   {
     slug: "maintenance",
+    icon: "shield",
     name: "Platform Maintenance & Continuous Evolution",
     oneLiner: "Zero downtime, continuous optimization, peace of mind.",
     description:

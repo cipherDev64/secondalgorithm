@@ -1,5 +1,19 @@
 // Homepage copy. Items marked TODO need the owner's input before launch.
 
+export const hero = {
+  eyebrow: "Creative technology studio · Bengaluru",
+  primaryCta: "Start a conversation",
+  secondaryCta: "See our work",
+  promises: ["Small senior team", "Honest timelines", "Code you own"],
+};
+
+// TODO: the owner will supply the trailer. Put the file in public/trailer/ and set src,
+// e.g. "/trailer/second-algorithm.mp4". It plays with sound once the viewer turns it on.
+export const trailer: { src?: string; poster?: string; label: string } = {
+  src: undefined,
+  label: "Studio trailer",
+};
+
 export const marquee = [
   "Small senior team",
   "Honest timelines",
@@ -10,7 +24,7 @@ export const marquee = [
 ];
 
 export const manifesto = {
-  label: "The studio",
+  eyebrow: "The studio",
   text: "Most websites look fine and do very little. We think the surface and the system belong to one piece of work. So the people choosing your typeface also wire up your leads, your inbox, and the job someone does by hand every Friday. We stay small on purpose. You talk to the people doing the work. We say how long things take, and we mean it. When we're done, the code is yours. No lock-in. No mystery.",
 };
 
@@ -28,6 +42,21 @@ export const pillars = [
     text: "A pretty site that loses leads is still losing leads. We connect the tools behind it so work moves without anyone nudging it.",
   },
 ];
+
+export const sections = {
+  work: { eyebrow: "Work", heading: "Three projects, start to finish", link: "Read the case" },
+  get: { eyebrow: "What you get", heading: "Real things you keep when we're done" },
+  services: { eyebrow: "Services", heading: "Seven ways we help, one team doing all of them" },
+  process: { eyebrow: "Process", heading: "Four steps, no surprises" },
+  testimonials: { eyebrow: "Kind words", heading: "Testimonials · TODO" },
+  faq: { eyebrow: "FAQ", heading: "Good questions, straight answers" },
+};
+
+export const askCard = {
+  title: "Not sure where to start?",
+  text: "Tell us what's slowing you down. We'll point you to the right fix, even if it isn't us.",
+  cta: "Book a call",
+};
 
 export const whatYouGet = [
   {
@@ -98,15 +127,9 @@ export const faq = [
 export const testimonials: { quote: string; name: string; role: string }[] = [];
 
 export const contact = {
-  label: "Contact",
+  eyebrow: "Contact",
   headline: "Bring us the thing that's stuck.",
   invitation:
     "Book a short call. We'll listen, ask good questions, and tell you honestly whether we're the right fit.",
-};
-
-// TODO: the Motion render stopped on insufficient credits. Drop the exported MP4 into
-// public/film/ and set src to e.g. "/film/services.mp4".
-export const film: { src?: string; label: string } = {
-  src: undefined,
-  label: "20-second services film, looping and muted",
+  cta: "Book a call",
 };

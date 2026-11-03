@@ -1,47 +1,35 @@
 @import "tailwindcss";
 
-/* Design tokens. Vermilion and Sun are fixed accents and always take ink (#111111) text. */
+/* Dark-only design tokens. Vermilion is the single accent and always takes ink (#111111) text. */
 :root {
-  --base: #fffcf7;
-  --text: #111111;
-  --text-soft: #46413b;
-  --surface: #fff1e8;
-  --line: #e7ddd2;
+  --base: #0b0b0c;
+  --card: #141416;
+  --card-hi: #1c1c1f;
+  --line: #2a2a2e;
+  --text: #fffcf7;
+  --text-soft: #a8a49d;
   --vermilion: #ff5a36;
-  --sun: #ffd23f;
   --on-accent: #111111;
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --base: #0b0b0c;
-    --text: #fffcf7;
-    --text-soft: #d3cdc4;
-    --surface: #1a1816;
-    --line: #34302c;
-    color-scheme: dark;
-  }
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-base: var(--base);
+  --color-card: var(--card);
+  --color-card-hi: var(--card-hi);
+  --color-line: var(--line);
   --color-text: var(--text);
   --color-soft: var(--text-soft);
-  --color-surface: var(--surface);
-  --color-line: var(--line);
   --color-vermilion: var(--vermilion);
-  --color-sun: var(--sun);
   --color-on-accent: var(--on-accent);
-  --font-display: var(--font-fraunces), Georgia, serif;
   --font-sans: var(--font-manrope), system-ui, sans-serif;
   --font-mono: var(--font-manrope), system-ui, sans-serif;
-  --radius-card: 16px;
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 6rem;
+  background: var(--base);
 }
 
 body {
@@ -53,121 +41,139 @@ body {
 }
 
 ::selection {
-  background: var(--sun);
+  background: var(--vermilion);
   color: #111111;
 }
 
 :focus-visible {
-  outline: 3px solid var(--vermilion);
+  outline: 2px solid var(--vermilion);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
 @layer components {
   .container-x {
     width: 100%;
-    max-width: 1320px;
+    max-width: 1200px;
     margin-inline: auto;
     padding-inline: 16px;
   }
   @media (min-width: 768px) {
     .container-x {
-      padding-inline: 40px;
+      padding-inline: 32px;
     }
   }
 
   .grid-12 {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: 24px;
+    column-gap: 16px;
   }
 
+  /* Small labels: body font, uppercase, letter-spaced. */
   .label {
-    font-family: var(--font-sans);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
   }
 
+  /* The dot-and-word eyebrow above each section heading. */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--vermilion);
+  }
+
   .display-xl {
-    font-family: var(--font-display);
-    font-size: clamp(2.75rem, 1.6rem + 5.6vw, 7.5rem);
-    line-height: 0.95;
-    letter-spacing: -0.03em;
-    font-weight: 400;
+    font-size: clamp(2.6rem, 1.4rem + 4.6vw, 5.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    font-weight: 500;
   }
   .display-lg {
-    font-family: var(--font-display);
-    font-size: clamp(2.25rem, 1.5rem + 3.4vw, 5rem);
-    line-height: 1;
-    letter-spacing: -0.025em;
-    font-weight: 400;
+    font-size: clamp(2rem, 1.3rem + 2.6vw, 3.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    font-weight: 500;
   }
   .display-md {
-    font-family: var(--font-display);
-    font-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.75rem);
-    line-height: 1.1;
-    letter-spacing: -0.015em;
-    font-weight: 400;
+    font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.25rem);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    font-weight: 500;
   }
 
   .btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.5rem;
     border-radius: 9999px;
-    padding: 0.875rem 1.5rem;
-    font-weight: 700;
-    font-size: 0.95rem;
+    padding: 0.8rem 1.4rem;
+    font-weight: 600;
+    font-size: 0.92rem;
     border: 1px solid transparent;
     transition:
-      transform 300ms ease,
-      background-color 300ms ease,
-      color 300ms ease,
-      border-color 300ms ease;
-  }
-  .btn:hover {
-    transform: translateY(-2px);
+      background-color 250ms ease,
+      color 250ms ease,
+      border-color 250ms ease;
   }
   .btn-accent {
     background: var(--vermilion);
     color: var(--on-accent);
   }
   .btn-accent:hover {
-    background: var(--sun);
+    background: #ff7656;
   }
-  .btn-ink {
+  .btn-light {
     background: var(--text);
-    color: var(--base);
+    color: #111111;
+  }
+  .btn-light:hover {
+    background: #e9e5de;
   }
   .btn-ghost {
-    border-color: var(--text);
+    border-color: var(--line);
     color: var(--text);
   }
   .btn-ghost:hover {
-    background: var(--text);
-    color: var(--base);
+    border-color: var(--text-soft);
   }
 
-  .link-underline {
-    background-image: linear-gradient(var(--vermilion), var(--vermilion));
-    background-size: 0% 2px;
-    background-position: 0 100%;
-    background-repeat: no-repeat;
-    transition: background-size 400ms ease;
+  .arrow {
+    display: inline-block;
+    transition: transform 250ms ease;
   }
-  .link-underline:hover,
-  .link-underline:focus-visible {
-    background-size: 100% 2px;
+  .btn:hover .arrow,
+  .group:hover .arrow {
+    transform: translateX(3px);
   }
 
-  .marker {
-    background: linear-gradient(transparent 12%, var(--sun) 12%, var(--sun) 92%, transparent 92%);
-    padding-inline: 0.08em;
-    color: #111111;
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
+  .link-soft {
+    color: var(--text-soft);
+    transition: color 200ms ease;
+  }
+  .link-soft:hover {
+    color: var(--text);
+  }
+
+  .card {
+    border-radius: 16px;
+    background: var(--card);
+    border: 1px solid var(--line);
   }
 }
 
@@ -175,10 +181,11 @@ body {
   html {
     scroll-behavior: auto;
   }
-  .btn,
-  .btn:hover {
-    transform: none;
+  .arrow,
+  .btn:hover .arrow,
+  .group:hover .arrow {
     transition: none;
+    transform: none;
   }
 }
 

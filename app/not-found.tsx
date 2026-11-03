@@ -6,16 +6,16 @@ export const metadata = pageMeta({ title: copy.title, description: copy.descript
 
 export default function NotFound() {
   return (
-    <section className="container-x grid-12 gap-y-8 pt-20 pb-32 md:pt-32 md:pb-44">
-      <p className="label col-span-12 text-soft">Error 404</p>
-      <h1 className="display-xl col-span-12 lg:col-span-10">{copy.headline}</h1>
-      <p className="col-span-12 text-lg text-soft md:col-span-6 md:col-start-7">{copy.text}</p>
-      <div className="col-span-12 flex flex-wrap gap-3 md:col-span-6 md:col-start-7">
-        <Link href="/" className="btn btn-ink">
-          Back to the homepage
+    <section className="container-x pt-24 pb-32 text-center md:pt-36 md:pb-44">
+      <p className="eyebrow">Error 404</p>
+      <h1 className="display-xl mx-auto mt-6 max-w-3xl">{copy.headline}</h1>
+      <p className="mx-auto mt-6 max-w-lg text-lg text-soft">{copy.text}</p>
+      <div className="mt-10 flex flex-wrap justify-center gap-3">
+        <Link href="/" className="btn btn-accent">
+          {copy.home}
         </Link>
         <Link href="/#work" className="btn btn-ghost">
-          See our work
+          {copy.work}
         </Link>
       </div>
     </section>

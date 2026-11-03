@@ -1,281 +1,264 @@
 import Link from "next/link";
-import { Marquee, Reveal } from "@/components/Motion";
-import { Film } from "@/components/Film";
+import { Icon, type IconName } from "@/components/Icons";
+import { FaqItem, Lift, Marquee, Reveal, ScaleOnScroll, WordReveal } from "@/components/Motion";
 import { Placeholder } from "@/components/Placeholder";
-import { contact, faq, film, manifesto, marquee, pillars, process, testimonials, whatYouGet } from "@/content/home";
+import { Trailer } from "@/components/Trailer";
+import {
+  askCard,
+  contact,
+  faq,
+  hero,
+  manifesto,
+  marquee,
+  pillars,
+  process,
+  sections,
+  testimonials,
+  trailer,
+  whatYouGet,
+} from "@/content/home";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
 import { work } from "@/content/work";
 
 const pad = (n: number) => String(n).padStart(2, "0");
+const getIcons: IconName[] = ["code", "palette", "link", "book"];
+const linkedCase = work.find((w) => w.link);
+
+function SectionHead({ eyebrow, heading, id }: { eyebrow: string; heading: string; id: string }) {
+  return (
+    <div className="mx-auto max-w-2xl text-center">
+      <Reveal as="p" className="eyebrow">
+        {eyebrow}
+      </Reveal>
+      <Reveal as="h2" id={id} delay={0.08} className="display-lg mt-5">
+        {heading}
+      </Reveal>
+    </div>
+  );
+}
 
 export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="container-x pt-14 pb-16 md:pt-24 md:pb-24">
-        <div className="grid-12 gap-y-10">
-          <Reveal as="p" hero className="label col-span-12 text-soft">Creative technology studio · Bengaluru</Reveal>
-          <h1 className="display-xl col-span-12 lg:col-span-11">
-            Taste on the surface.
-            <br />
-            <em className="italic">Logic</em> <span className="marker">underneath.</span>
-          </h1>
-          <Reveal as="div" hero delay={0.2} className="col-span-12 hidden items-start gap-3 md:col-span-5 md:flex">
-            <span aria-hidden="true" className="mt-2 inline-block size-3 shrink-0 rounded-full bg-vermilion" />
-            <p className="max-w-xs text-soft">{site.promise}</p>
-          </Reveal>
-          <Reveal as="div" hero delay={0.2} className="col-span-12 md:col-span-6 md:col-start-7">
-            <p className="text-lg leading-relaxed md:text-xl">{site.heroLine}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href={site.links.bookCall} className="btn btn-accent" target="_blank" rel="noopener noreferrer">
-                Start a conversation <span aria-hidden="true">→</span>
-              </a>
-              <Link href="#work" className="btn btn-ghost">
-                See our work
-              </Link>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Film band */}
-      <section aria-labelledby="film-heading" className="container-x pb-20 md:pb-28">
-        <div className="mb-4 flex items-baseline justify-between gap-4">
-          <h2 id="film-heading" className="label text-soft">
-            What we make, in twenty seconds
-          </h2>
-          <span className="label hidden text-soft sm:inline">07 services</span>
-        </div>
-        <Reveal>
-          <Film src={film.src} label={film.label} />
+      <section className="container-x pt-20 pb-14 text-center md:pt-28 md:pb-20">
+        <Reveal as="p" hero className="eyebrow">
+          {hero.eyebrow}
+        </Reveal>
+        <h1 className="display-xl mx-auto mt-6 max-w-4xl">{site.tagline}</h1>
+        <Reveal as="p" hero delay={0.1} className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-soft">
+          {site.heroLine}
+        </Reveal>
+        <Reveal hero delay={0.18} className="mt-9 flex flex-wrap items-center justify-center gap-3">
+          <a href={site.links.bookCall} className="btn btn-accent" target="_blank" rel="noopener noreferrer">
+            {hero.primaryCta} <span aria-hidden="true" className="arrow">→</span>
+          </a>
+          <Link href="#work" className="btn btn-ghost">
+            {hero.secondaryCta}
+          </Link>
+        </Reveal>
+        <Reveal as="ul" hero delay={0.26} className="mt-10 flex flex-wrap justify-center gap-x-7 gap-y-3 text-sm text-soft">
+          {hero.promises.map((p) => (
+            <li key={p} className="flex items-center gap-2">
+              <Icon name="check" className="size-4 text-vermilion" />
+              {p}
+            </li>
+          ))}
         </Reveal>
       </section>
 
+      {/* Trailer */}
+      <section aria-label={trailer.label} className="container-x pb-20 md:pb-28">
+        <ScaleOnScroll>
+          <Trailer src={trailer.src} poster={trailer.poster} label={trailer.label} />
+        </ScaleOnScroll>
+      </section>
+
       {/* Marquee */}
-      <section aria-label="About the studio in brief" className="overflow-hidden border-y border-line py-6 md:py-8">
+      <section aria-label="The studio in brief" className="overflow-hidden border-y border-line py-5">
         <Marquee items={marquee} />
       </section>
 
       {/* Studio */}
-      <section id="studio" aria-labelledby="studio-heading" className="container-x py-24 md:py-36">
-        <div className="grid-12 gap-y-8">
-          <h2 id="studio-heading" className="label col-span-12 text-soft md:col-span-3">
-            {manifesto.label}
-          </h2>
-          <Reveal as="p" className="display-md col-span-12 md:col-span-9">{manifesto.text}</Reveal>
-        </div>
-
-        <div className="grid-12 mt-20 gap-y-10 md:mt-28">
+      <section id="studio" aria-labelledby="studio-heading" className="container-x py-24 text-center md:py-36">
+        <Reveal as="h2" id="studio-heading" className="eyebrow">
+          {manifesto.eyebrow}
+        </Reveal>
+        <WordReveal text={manifesto.text} className="display-md mx-auto mt-8 max-w-4xl" />
+        <ul className="mt-20 grid gap-4 text-left md:mt-28 md:grid-cols-3">
           {pillars.map((p, i) => (
-            <Reveal as="article" delay={i * 0.12} key={p.title} className="col-span-12 border-t border-text pt-6 md:col-span-4">
+            <Reveal as="li" key={p.title} delay={i * 0.1} className="card p-7">
               <p className="label text-soft">{pad(i + 1)}</p>
-              <h3 className="mt-6 font-display text-3xl md:text-4xl">{p.title}</h3>
-              <p className="mt-4 max-w-sm leading-relaxed text-soft">{p.text}</p>
+              <h3 className="mt-10 text-2xl font-medium tracking-tight">{p.title}</h3>
+              <p className="mt-3 leading-relaxed text-soft">{p.text}</p>
             </Reveal>
           ))}
-        </div>
-      </section>
-
-      {/* Services */}
-      <section id="services" aria-labelledby="services-heading" className="bg-surface py-24 md:py-32">
-        <div className="container-x">
-          <div className="grid-12 gap-y-6">
-            <p className="label col-span-12 text-soft md:col-span-3">Services</p>
-            <Reveal as="h2" id="services-heading" className="display-lg col-span-12 md:col-span-9">
-              Seven ways we can help, one team doing all of them.
-            </Reveal>
-          </div>
-          <ul className="mt-16 border-t border-text md:mt-20">
-            {services.map((s, i) => (
-              <li key={s.slug} className="border-b border-line">
-                <Link
-                  href={`/services/${s.slug}`}
-                  className="group grid-12 items-baseline gap-y-2 py-7 transition-colors duration-500 md:py-9"
-                >
-                  <span className="label col-span-12 text-soft md:col-span-1">{pad(i + 1)}</span>
-                  <span className="col-span-12 font-display text-2xl transition-transform duration-500 group-hover:translate-x-2 md:col-span-6 md:text-3xl">
-                    {s.name}
-                  </span>
-                  <span className="col-span-11 text-soft md:col-span-4">{s.oneLiner}</span>
-                  <span
-                    aria-hidden="true"
-                    className="col-span-1 justify-self-end text-xl transition-transform duration-500 group-hover:translate-x-1 group-hover:text-vermilion"
-                  >
-                    →
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+        </ul>
       </section>
 
       {/* Work */}
-      <section id="work" aria-labelledby="work-heading" className="container-x py-24 md:py-36">
-        <div className="grid-12 gap-y-6">
-          <p className="label col-span-12 text-soft md:col-span-3">Selected work</p>
-          <Reveal as="h2" id="work-heading" className="display-lg col-span-12 md:col-span-9">
-            Three projects. Each one taught us something.
-          </Reveal>
-        </div>
-
-        <div className="grid-12 mt-16 gap-y-16 md:mt-24">
-          {work.map((w, i) => {
-            const layout = [
-              "md:col-span-7",
-              "md:col-span-5 md:mt-40",
-              "md:col-span-8 md:col-start-3",
-            ][i];
-            return (
-              <Reveal as="article" delay={i * 0.12} key={w.slug} className={`col-span-12 ${layout}`}>
-                <Link href={`/work/${w.slug}`} className="group block rounded-[16px]">
-                  <Placeholder
-                    label={w.imageLabel}
-                    className={`${i === 1 ? "aspect-[4/5]" : "aspect-[16/10]"} transition-transform duration-700 group-hover:-translate-y-1`}
-                  />
-                </Link>
-                <p className="label mt-6 text-soft">{w.category}</p>
-                <h3 className="mt-3 font-display text-3xl md:text-4xl">{w.name}</h3>
-                <p className="mt-3 max-w-xl leading-relaxed text-soft">{w.summary}</p>
-                <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 font-semibold">
-                  <Link href={`/work/${w.slug}`} className="link-underline">
-                    Read the case<span className="sr-only">: {w.name}</span> <span aria-hidden="true">→</span>
-                  </Link>
-                  {w.link && (
-                    <a href={w.link} className="link-underline" target="_blank" rel="noopener noreferrer">
-                      Visit site<span className="sr-only"> for {w.name}</span> <span aria-hidden="true">↗</span>
-                    </a>
-                  )}
+      <section id="work" aria-labelledby="work-heading" className="container-x pb-24 md:pb-36">
+        <SectionHead id="work-heading" {...sections.work} />
+        <div className="mt-14 space-y-4 md:mt-20">
+          {work.map((w) => (
+            <Reveal as="article" key={w.slug}>
+              <Link href={`/work/${w.slug}`} className="group relative block overflow-hidden rounded-[16px]">
+                <div className="transition-transform duration-700 ease-out group-hover:scale-[1.02]">
+                  <Placeholder label={w.imageLabel} className="aspect-[4/3] w-full md:aspect-[21/9]" />
                 </div>
-              </Reveal>
-            );
-          })}
+                <div className="absolute right-3 bottom-3 left-3 flex flex-wrap items-center justify-between gap-2 rounded-[12px] border border-line bg-base/85 px-5 py-4 backdrop-blur-md md:right-5 md:bottom-5 md:left-5">
+                  <h3 className="text-xl font-medium tracking-tight">{w.name}</h3>
+                  <p className="flex items-center gap-3 text-sm text-soft">
+                    {w.category}
+                    <span aria-hidden="true" className="arrow text-text">
+                      →
+                    </span>
+                  </p>
+                </div>
+              </Link>
+            </Reveal>
+          ))}
         </div>
+        {linkedCase && (
+          <Reveal as="p" className="mt-8 text-center text-sm">
+            <a href={linkedCase.link} className="link-soft underline underline-offset-4" target="_blank" rel="noopener noreferrer">
+              Visit {linkedCase.name} <span aria-hidden="true">↗</span>
+            </a>
+          </Reveal>
+        )}
       </section>
 
       {/* What you get */}
       <section aria-labelledby="get-heading" className="container-x pb-24 md:pb-36">
-        <div className="rounded-[16px] border border-line bg-surface p-8 md:p-14">
-          <div className="grid-12 gap-y-6">
-            <p className="label col-span-12 text-soft md:col-span-3">What you get</p>
-            <h2 id="get-heading" className="display-md col-span-12 md:col-span-9">
-              Real things you can hold onto when we&rsquo;re done.
-            </h2>
-          </div>
-          <ul className="grid-12 mt-12 gap-y-10">
-            {whatYouGet.map((item, i) => (
-              <Reveal as="li" delay={i * 0.12} key={item.title} className="col-span-12 flex gap-5 md:col-span-6">
-                <span
-                  aria-hidden="true"
-                  className="flex size-10 shrink-0 items-center justify-center rounded-full bg-vermilion text-sm font-bold text-on-accent"
-                >
-                  {i + 1}
-                </span>
-                <div>
-                  <h3 className="font-display text-2xl">{item.title}</h3>
-                  <p className="mt-2 max-w-md leading-relaxed text-soft">{item.text}</p>
-                </div>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
+        <SectionHead id="get-heading" {...sections.get} />
+        <ul className="mt-14 grid gap-x-10 gap-y-14 text-center sm:grid-cols-2 md:mt-20">
+          {whatYouGet.map((item, i) => (
+            <Reveal as="li" key={item.title} delay={(i % 2) * 0.1} className="mx-auto max-w-sm">
+              <span className="mx-auto flex size-12 items-center justify-center rounded-full border border-line">
+                <Icon name={getIcons[i]} className="size-5" />
+              </span>
+              <h3 className="mt-6 text-xl font-medium tracking-tight">{item.title}</h3>
+              <p className="mt-2 leading-relaxed text-soft">{item.text}</p>
+            </Reveal>
+          ))}
+        </ul>
+      </section>
+
+      {/* Services */}
+      <section id="services" aria-labelledby="services-heading" className="container-x pb-24 md:pb-36">
+        <SectionHead id="services-heading" {...sections.services} />
+        <ul className="mt-14 grid gap-4 md:mt-20 md:grid-cols-2">
+          {services.map((s, i) => (
+            <Reveal as="li" key={s.slug} delay={(i % 2) * 0.08}>
+              <Lift className="h-full">
+                <Link href={`/services/${s.slug}`} className="card group flex h-full flex-col p-7 md:p-8">
+                  <span className="flex items-center justify-between">
+                    <Icon name={s.icon} className="size-6" />
+                    <span className="label text-soft">{pad(i + 1)}</span>
+                  </span>
+                  <span className="mt-14 text-xl font-medium tracking-tight md:text-2xl">{s.name}</span>
+                  <span className="mt-2 text-soft">{s.oneLiner}</span>
+                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold">
+                    Learn more <span aria-hidden="true" className="arrow">→</span>
+                  </span>
+                </Link>
+              </Lift>
+            </Reveal>
+          ))}
+          <Reveal as="li" delay={0.08}>
+            <div className="flex h-full flex-col justify-between rounded-[16px] bg-vermilion p-7 text-on-accent md:p-8">
+              <div>
+                <h3 className="text-xl font-semibold tracking-tight md:text-2xl">{askCard.title}</h3>
+                <p className="mt-3 max-w-sm leading-relaxed">{askCard.text}</p>
+              </div>
+              <a
+                href={site.links.bookCall}
+                className="btn mt-10 w-full bg-[#111111] text-[#FFFCF7] hover:bg-[#2a2a2a]"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {askCard.cta} <span aria-hidden="true" className="arrow">→</span>
+              </a>
+            </div>
+          </Reveal>
+        </ul>
       </section>
 
       {/* Process */}
-      <section id="process" aria-labelledby="process-heading" className="border-t border-line py-24 md:py-36">
-        <div className="container-x">
-          <div className="grid-12 gap-y-6">
-            <p className="label col-span-12 text-soft md:col-span-3">Process</p>
-            <Reveal as="h2" id="process-heading" className="display-lg col-span-12 md:col-span-9">
-              Four steps. No surprises.
+      <section id="process" aria-labelledby="process-heading" className="container-x pb-24 md:pb-36">
+        <SectionHead id="process-heading" {...sections.process} />
+        <ol className="mt-14 grid gap-4 sm:grid-cols-2 md:mt-20 lg:grid-cols-4">
+          {process.map((step, i) => (
+            <Reveal as="li" key={step.title} delay={i * 0.08} className="card flex flex-col p-7">
+              <span className="flex size-10 items-center justify-center rounded-full bg-card-hi text-sm font-semibold">
+                {i + 1}
+              </span>
+              <h3 className="mt-10 text-2xl font-medium tracking-tight">{step.title}</h3>
+              <p className="mt-3 flex-1 leading-relaxed text-soft">{step.text}</p>
+              <p className="label mt-8 text-soft">Timeline · {step.timeline}</p>
             </Reveal>
-          </div>
-          <ol className="grid-12 mt-16 gap-y-12 md:mt-24">
-            {process.map((step, i) => (
-              <Reveal as="li" delay={i * 0.12} key={step.title} className="col-span-12 sm:col-span-6 lg:col-span-3">
-                <p className="font-display text-6xl text-vermilion md:text-7xl" aria-hidden="true">
-                  {pad(i + 1)}
-                </p>
-                <h3 className="mt-6 font-display text-3xl">{step.title}</h3>
-                <p className="mt-3 leading-relaxed text-soft">{step.text}</p>
-                <p className="label mt-5">Timeline · {step.timeline}</p>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
+          ))}
+        </ol>
       </section>
 
       {/* Testimonials: intentionally empty until real quotes are approved */}
       {testimonials.length === 0 && (
         <section aria-labelledby="kind-words" className="container-x pb-24 md:pb-36">
-          <div className="rounded-[16px] border border-dashed border-line p-8 text-center md:p-12">
-            <h2 id="kind-words" className="label text-soft">
-              Testimonials · TODO
+          <Reveal className="rounded-[16px] border border-dashed border-line px-6 py-14 text-center">
+            <p className="eyebrow">{sections.testimonials.eyebrow}</p>
+            <h2 id="kind-words" className="mt-4 text-lg font-medium text-soft">
+              {sections.testimonials.heading}
             </h2>
-          </div>
+          </Reveal>
         </section>
       )}
 
       {/* FAQ */}
-      <section id="faq" aria-labelledby="faq-heading" className="bg-surface py-24 md:py-32">
-        <div className="container-x grid-12 gap-y-10">
-          <div className="col-span-12 md:col-span-4">
-            <p className="label text-soft">FAQ</p>
-            <h2 id="faq-heading" className="display-md mt-4">
-              Good questions, straight answers.
-            </h2>
-          </div>
-          <div className="col-span-12 border-t border-text md:col-span-8">
-            {faq.map((item) => (
-              <details key={item.q} className="group border-b border-line">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-xl md:text-2xl [&::-webkit-details-marker]:hidden">
-                  {item.q}
-                  <span
-                    aria-hidden="true"
-                    className="font-sans text-2xl transition-transform duration-500 group-open:rotate-45"
-                  >
-                    +
-                  </span>
-                </summary>
-                <p className="max-w-2xl pb-6 leading-relaxed text-soft">{item.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
+      <section id="faq" aria-labelledby="faq-heading" className="container-x pb-24 md:pb-36">
+        <SectionHead id="faq-heading" {...sections.faq} />
+        <Reveal className="mx-auto mt-12 max-w-3xl border-t border-line md:mt-16">
+          {faq.map((item, i) => (
+            <FaqItem key={item.q} id={`faq-${i}`} q={item.q} a={item.a} />
+          ))}
+        </Reveal>
       </section>
 
       {/* Contact */}
-      <section id="contact" aria-labelledby="contact-heading" className="container-x py-24 md:py-40">
-        <p className="label text-soft">{contact.label}</p>
-        <Reveal as="h2" id="contact-heading" className="display-xl mt-6 max-w-5xl">
-          {contact.headline}
-        </Reveal>
-        <div className="grid-12 mt-12 gap-y-10">
-          <div className="col-span-12 md:col-span-6">
-            <p className="text-lg leading-relaxed md:text-xl">{contact.invitation}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+      <section id="contact" aria-labelledby="contact-heading" className="container-x pb-20 md:pb-28">
+        <Reveal className="card relative overflow-hidden px-6 py-20 text-center md:py-28">
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[radial-gradient(50%_70%_at_50%_0%,rgba(255,90,54,0.18),transparent_70%)]"
+          />
+          <div className="relative">
+            <p className="eyebrow">{contact.eyebrow}</p>
+            <h2 id="contact-heading" className="display-lg mx-auto mt-5 max-w-2xl">
+              {contact.headline}
+            </h2>
+            <p className="mx-auto mt-5 max-w-lg text-lg leading-relaxed text-soft">{contact.invitation}</p>
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
               <a href={site.links.bookCall} className="btn btn-accent" target="_blank" rel="noopener noreferrer">
-                Book a call <span aria-hidden="true">→</span>
+                {contact.cta} <span aria-hidden="true" className="arrow">→</span>
               </a>
-              <a href={site.links.email} className="link-underline text-lg font-semibold">
+              <a href={site.links.email} className="link-soft font-semibold">
                 {site.emailAddress}
               </a>
             </div>
+            <dl className="mx-auto mt-14 grid max-w-2xl gap-6 text-sm sm:grid-cols-3">
+              {[
+                ["Response time", site.responseTime],
+                ["Location", site.location],
+                ["Timezone", site.timezone],
+              ].map(([k, v]) => (
+                <div key={k}>
+                  <dt className="label text-soft">{k}</dt>
+                  <dd className="mt-2 font-medium">{v}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-          <dl className="col-span-12 grid gap-6 sm:grid-cols-3 md:col-span-5 md:col-start-8 md:grid-cols-1">
-            {[
-              ["Response time", site.responseTime],
-              ["Location", site.location],
-              ["Timezone", site.timezone],
-            ].map(([k, v]) => (
-              <div key={k} className="border-t border-line pt-4">
-                <dt className="label text-soft">{k}</dt>
-                <dd className="mt-2 font-semibold">{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+        </Reveal>
       </section>
     </>
   );
