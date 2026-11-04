@@ -9,11 +9,11 @@ export const hero = {
   promises: ["Independent digital studio", "Honest timelines", "Code you own"],
 };
 
-// The 20-second launch film (H.264 with AAC audio). It starts muted and plays with sound once the viewer turns it on.
+// The 25-second process film (H.264 with AAC audio). It starts muted and plays with sound once the viewer turns it on.
 export const trailer: { src?: string; poster?: string; label: string } = {
-  src: "/trailer/second-algorithm-launch.mp4",
-  poster: "/trailer/poster.jpg",
-  label: "Second Algorithm launch film",
+  src: "/trailer/second-algorithm-process.mp4",
+  poster: "/trailer/process-poster.jpg",
+  label: "Second Algorithm process film",
 };
 
 export const marquee = [
