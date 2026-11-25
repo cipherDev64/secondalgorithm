@@ -1,15 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope } from "next/font/google";
-import { Header } from "@/components/Header";
+import { Geist, Instrument_Serif } from "next/font/google";
+import { Cursor } from "@/components/Cursor";
 import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
 import { MotionProvider } from "@/components/Motion";
 import { site } from "@/content/site";
 import { pageMeta } from "@/lib/meta";
 import "./globals.css";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const instrument = Instrument_Serif({
+  variable: "--font-instrument",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -26,11 +35,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className={manrope.variable}>
+    <html lang="en-IN" className={`${geist.variable} ${instrument.variable}`}>
       <body className="min-h-dvh antialiased">
         <a
           href="#main"
-          className="btn btn-accent sr-only focus:not-sr-only focus:fixed focus:top-20 focus:left-3 focus:z-[60]"
+          className="pill pill-accent sr-only focus:not-sr-only focus:fixed focus:top-16 focus:left-4 focus:z-[100]"
         >
           Skip to content
         </a>
@@ -38,6 +47,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <Header />
           <main id="main">{children}</main>
           <Footer />
+          <Cursor />
         </MotionProvider>
       </body>
     </html>

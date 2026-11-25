@@ -14,9 +14,12 @@ export const casePage = {
   bodyLabel: "The work",
   more: "More work",
   visit: "Visit site",
+  caseLabel: "Case",
+  scopeLabel: "Scope",
 };
 
 export const servicePage = {
+  label: "Service",
   back: "All services",
   what: "What it is",
   deliverables: "What you get",
@@ -28,3 +31,22 @@ export const callBand = {
   heading: "Got a project in mind? Tell us about it.",
   cta: "Book a call",
 };
+
+// Small interface labels: cursor captions, controls, and wayfinding.
+export const ui = {
+  cursorView: "View",
+  cursorBook: "Book",
+  cursorSound: "Sound",
+  cursorMute: "Mute",
+  soundOn: "Sound on",
+  soundOff: "Sound off",
+  play: "Play film",
+  pause: "Pause film",
+  scroll: "Scroll",
+  localTime: "Local time",
+  backToTop: "Back to top",
+  dragHint: "Keep scrolling",
+  visit: "Visit site",
+};
+
+export const processLabels = { step: "Step", timeline: "Timeline" };

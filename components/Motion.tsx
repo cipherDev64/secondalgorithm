@@ -26,13 +26,13 @@ const spring = { type: "spring", stiffness: 260, damping: 26, mass: 0.6 } as con
 function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const lenis = new Lenis({ lerp: 0.1, anchors: { offset: -96 }, autoRaf: true });
+    const lenis = new Lenis({ lerp: 0.09, anchors: { offset: -40 }, autoRaf: true });
     return () => lenis.destroy();
   }, []);
   return null;
 }
 
-// Thin orange bar along the top that fills as the page scrolls.
+// Hairline along the top that fills as the page scrolls.
 function ScrollProgress() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 30, restDelta: 0.001 });
@@ -40,7 +40,7 @@ function ScrollProgress() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX }}
-      className="fixed inset-x-0 top-0 z-[70] h-[2px] origin-left bg-vermilion"
+      className="fixed inset-x-0 top-0 z-[80] h-px origin-left bg-vermilion"
     />
   );
 }
@@ -62,9 +62,11 @@ const tags = {
   article: motion.article,
   h1: motion.h1,
   h2: motion.h2,
+  h3: motion.h3,
   p: motion.p,
   li: motion.li,
   ul: motion.ul,
+  span: motion.span,
 };
 
 // Fade and rise as an element scrolls into view. `hero` plays on load without the fade so the LCP paints at once.
@@ -91,7 +93,7 @@ export function Reveal({
         className={className}
         initial={{ y: 22 }}
         animate={{ y: 0 }}
-        transition={{ duration: 1, ease, delay }}
+        transition={{ duration: 1.2, ease, delay }}
       >
         {children}
       </Tag>
@@ -104,26 +106,29 @@ export function Reveal({
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -12% 0px" }}
-      transition={{ duration: 0.9, ease, delay }}
+      transition={{ duration: 1.1, ease, delay }}
     >
       {children}
     </Tag>
   );
 }
 
-// Heading whose words rise out of a mask one after another.
+// Heading whose words rise out of a mask one after another, tilting upright as they land.
+// Words listed in `italic` are set in the serif italic.
 export function SplitHeading({
   text,
   id,
   className,
   as = "h2",
+  italic = [],
 }: {
   text: string;
   id?: string;
   className?: string;
-  as?: "h2" | "p";
+  as?: "h2" | "h3" | "p";
+  italic?: string[];
 }) {
-  const Tag = as === "h2" ? motion.h2 : motion.p;
+  const Tag = tags[as];
   return (
     <Tag
       id={id}
@@ -132,14 +137,14 @@ export function SplitHeading({
       initial="hidden"
       whileInView="show"
       viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      transition={{ staggerChildren: 0.06 }}
+      transition={{ staggerChildren: 0.07 }}
     >
       {text.split(" ").map((word, i) => (
-        <span key={i} aria-hidden="true" className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+        <span key={i} aria-hidden="true" className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom">
           <motion.span
-            className="inline-block"
-            variants={{ hidden: { y: "110%" }, show: { y: "0%" } }}
-            transition={{ duration: 0.9, ease }}
+            className={`inline-block ${italic.includes(word) ? "italic" : ""}`}
+            variants={{ hidden: { y: "110%", rotate: 5 }, show: { y: "0%", rotate: 0 } }}
+            transition={{ duration: 1.1, ease }}
           >
             {word}
             {" "}
@@ -188,61 +193,55 @@ export function Lift({ className, children }: { className?: string; children: Re
   );
 }
 
-// A photo that drifts inside its frame as the page scrolls, and settles from a slight zoom as it enters.
+// A photo that drifts inside its frame as the page scrolls, and settles from a zoom as it enters.
 export function ParallaxImage({
   photo,
   className = "",
   sizes = "100vw",
   priority = false,
   amount = 10,
+  rounded = true,
 }: {
   photo: Photo;
   className?: string;
   sizes?: string;
   priority?: boolean;
   amount?: number;
+  rounded?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [`-${amount}%`, `${amount}%`]);
   return (
-    <div ref={ref} className={`relative overflow-hidden rounded-[16px] bg-card ${className}`}>
+    <div ref={ref} className={`relative overflow-hidden bg-card ${rounded ? "rounded-[16px]" : ""} ${className}`}>
       <motion.div
         style={{ y }}
-        initial={{ scale: 1.25 }}
+        initial={{ scale: 1.3 }}
         whileInView={{ scale: 1 }}
         viewport={{ once: true }}
-        transition={{ duration: 1.4, ease }}
+        transition={{ duration: 1.8, ease }}
         className="absolute -inset-y-[12%] inset-x-0"
       >
-        <Image
-          src={photo.src}
-          alt={photo.alt}
-          fill
-          sizes={sizes}
-          priority={priority}
-          className="object-cover"
-        />
+        <Image src={photo.src} alt={photo.alt} fill sizes={sizes} priority={priority} className="object-cover" />
       </motion.div>
     </div>
   );
 }
 
-// The trailer card grows from slightly inset to full size as it scrolls up into view.
+// Grows from slightly inset to full size as it scrolls into view.
 export function ScaleOnScroll({ className, children }: { className?: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 0.3"] });
   const scale = useSpring(useTransform(scrollYProgress, [0, 1], [0.86, 1]), { stiffness: 120, damping: 24 });
-  const radius = useTransform(scrollYProgress, [0, 1], [40, 16]);
   return (
-    <motion.div ref={ref} style={{ scale, borderRadius: radius }} className={`overflow-hidden ${className ?? ""}`}>
+    <motion.div ref={ref} style={{ scale }} className={`overflow-hidden ${className ?? ""}`}>
       {children}
     </motion.div>
   );
 }
 
 function Word({ word, range, progress }: { word: string; range: [number, number]; progress: MotionValue<number> }) {
-  // Soft grey to white: the dim state still passes WCAG AA on the dark base.
+  // Dim grey to white: the dim state still passes WCAG AA on the dark base.
   const color = useTransform(progress, range, ["#8f8b85", "#fffcf7"]);
   return <motion.span style={{ color }}>{word} </motion.span>;
 }
@@ -251,7 +250,7 @@ function Word({ word, range, progress }: { word: string; range: [number, number]
 export function WordReveal({ text, className }: { text: string; className?: string }) {
   const ref = useRef<HTMLParagraphElement>(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.45"] });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.5"] });
   const words = text.split(" ");
   if (reduce) return <p className={className}>{text}</p>;
   return (
@@ -268,13 +267,13 @@ const wrap = (min: number, max: number, v: number) => {
   return ((((v - min) % r) + r) % r) + min;
 };
 
-// An endless drift that speeds up with scroll velocity and flips direction when you scroll back up.
+// An endless drift of italic serif phrases that speeds up with scroll velocity and flips with direction.
 export function Marquee({ items }: { items: string[] }) {
   const reduce = useReducedMotion();
   const base = useMotionValue(0);
   const { scrollY } = useScroll();
   const velocity = useSpring(useVelocity(scrollY), { damping: 50, stiffness: 400 });
-  const boost = useTransform(velocity, [-1000, 0, 1000], [-4, 0, 4], { clamp: false });
+  const boost = useTransform(velocity, [-1000, 0, 1000], [-5, 0, 5], { clamp: false });
   const direction = useRef(1);
   const x = useTransform(base, (v) => `${wrap(-50, 0, v)}%`);
 
@@ -283,7 +282,7 @@ export function Marquee({ items }: { items: string[] }) {
     const b = boost.get();
     if (b < 0) direction.current = -1;
     else if (b > 0) direction.current = 1;
-    base.set(base.get() - direction.current * (delta / 1000) * (1.6 + Math.abs(b)));
+    base.set(base.get() - direction.current * (delta / 1000) * (1.2 + Math.abs(b)));
   });
 
   return (
@@ -291,10 +290,14 @@ export function Marquee({ items }: { items: string[] }) {
       <motion.div className="flex" style={{ x }}>
         {[0, 1].map((copy) => (
           <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0 items-center">
-            {items.map((phrase) => (
-              <li key={phrase} className="flex items-center whitespace-nowrap text-lg font-medium text-soft md:text-xl">
-                <span className="px-8 md:px-12">{phrase}</span>
-                <span aria-hidden="true" className="size-1.5 rounded-full bg-vermilion" />
+            {items.map((phrase, i) => (
+              <li key={phrase} className="flex items-center whitespace-nowrap">
+                <span className={`serif px-6 text-5xl md:px-10 md:text-7xl ${i % 2 ? "italic text-dim" : ""}`}>
+                  {phrase}
+                </span>
+                <span aria-hidden="true" className="serif text-3xl text-vermilion md:text-5xl">
+                  ✳
+                </span>
               </li>
             ))}
           </ul>
@@ -305,10 +308,10 @@ export function Marquee({ items }: { items: string[] }) {
 }
 
 // Accessible accordion row: a real button, aria-expanded, and a smooth open/close.
-export function FaqItem({ q, a, id }: { q: string; a: string; id: string }) {
+export function FaqItem({ q, a, id, n }: { q: string; a: string; id: string; n: number }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="border-b border-line">
+    <div className="border-b hairline">
       <h3>
         <button
           type="button"
@@ -316,17 +319,20 @@ export function FaqItem({ q, a, id }: { q: string; a: string; id: string }) {
           aria-controls={`${id}-panel`}
           id={`${id}-button`}
           onClick={() => setOpen((v) => !v)}
-          className="group flex w-full items-center justify-between gap-6 py-6 text-left text-lg font-medium md:text-xl"
+          className="group grid w-full grid-cols-[2.5rem_1fr_auto] items-baseline gap-4 py-7 text-left md:grid-cols-[4rem_1fr_auto]"
         >
-          <span className="transition-transform duration-500 ease-out group-hover:translate-x-1.5">{q}</span>
-          <motion.span
-            aria-hidden="true"
-            animate={{ rotate: open ? 135 : 0, backgroundColor: open ? "#ff5a36" : "rgba(0,0,0,0)", color: open ? "#111111" : "#fffcf7" }}
-            transition={spring}
-            className="flex size-8 shrink-0 items-center justify-center rounded-full border border-line text-xl leading-none"
-          >
-            +
-          </motion.span>
+          <span className="label text-dim">{String(n).padStart(2, "0")}</span>
+          <span className="t-sm transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2">
+            {q}
+          </span>
+          <span aria-hidden="true" className="relative block size-4 self-center">
+            <span className="absolute top-1/2 left-0 h-px w-4 bg-text" />
+            <motion.span
+              animate={{ rotate: open ? 0 : 90 }}
+              transition={spring}
+              className="absolute top-1/2 left-0 h-px w-4 bg-text"
+            />
+          </span>
         </button>
       </h3>
       <AnimatePresence initial={false}>
@@ -338,14 +344,14 @@ export function FaqItem({ q, a, id }: { q: string; a: string; id: string }) {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.5, ease }}
+            transition={{ duration: 0.6, ease }}
             className="overflow-hidden"
           >
             <motion.p
-              initial={{ y: -8 }}
+              initial={{ y: -10 }}
               animate={{ y: 0 }}
-              transition={{ duration: 0.5, ease }}
-              className="max-w-2xl pb-6 leading-relaxed text-soft"
+              transition={{ duration: 0.6, ease }}
+              className="max-w-xl pb-8 pl-[calc(2.5rem+1rem)] leading-relaxed text-soft md:pl-[calc(4rem+1rem)]"
             >
               {a}
             </motion.p>
