@@ -6,13 +6,10 @@ import {
   AnimatePresence,
   MotionConfig,
   motion,
-  useAnimationFrame,
-  useMotionValue,
   useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
-  useVelocity,
   type MotionValue,
 } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -113,20 +110,19 @@ export function Reveal({
   );
 }
 
-// Heading whose words rise out of a mask one after another, tilting upright as they land.
-// Words listed in `italic` are set in the serif italic.
+// Heading whose words rise out of a mask one after another. Words listed in `em` are set heavy.
 export function SplitHeading({
   text,
   id,
   className,
   as = "h2",
-  italic = [],
+  em = [],
 }: {
   text: string;
   id?: string;
   className?: string;
   as?: "h2" | "h3" | "p";
-  italic?: string[];
+  em?: string[];
 }) {
   const Tag = tags[as];
   return (
@@ -140,15 +136,16 @@ export function SplitHeading({
       transition={{ staggerChildren: 0.07 }}
     >
       {text.split(" ").map((word, i) => (
-        <span key={i} aria-hidden="true" className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom">
-          <motion.span
-            className={`inline-block ${italic.includes(word) ? "italic" : ""}`}
-            variants={{ hidden: { y: "110%", rotate: 5 }, show: { y: "0%", rotate: 0 } }}
-            transition={{ duration: 1.1, ease }}
-          >
-            {word}
-            {" "}
-          </motion.span>
+        <span key={i} aria-hidden="true">
+          <span className="rise-mask">
+            <motion.span
+              className={`inline-block ${em.includes(word) ? "em" : ""}`}
+              variants={{ hidden: { y: "110%" }, show: { y: "0%" } }}
+              transition={{ duration: 1.1, ease }}
+            >
+              {word}
+            </motion.span>
+          </span>{" "}
         </span>
       ))}
     </Tag>
@@ -262,51 +259,6 @@ export function WordReveal({ text, className }: { text: string; className?: stri
   );
 }
 
-const wrap = (min: number, max: number, v: number) => {
-  const r = max - min;
-  return ((((v - min) % r) + r) % r) + min;
-};
-
-// An endless drift of italic serif phrases that speeds up with scroll velocity and flips with direction.
-export function Marquee({ items }: { items: string[] }) {
-  const reduce = useReducedMotion();
-  const base = useMotionValue(0);
-  const { scrollY } = useScroll();
-  const velocity = useSpring(useVelocity(scrollY), { damping: 50, stiffness: 400 });
-  const boost = useTransform(velocity, [-1000, 0, 1000], [-5, 0, 5], { clamp: false });
-  const direction = useRef(1);
-  const x = useTransform(base, (v) => `${wrap(-50, 0, v)}%`);
-
-  useAnimationFrame((_, delta) => {
-    if (reduce) return;
-    const b = boost.get();
-    if (b < 0) direction.current = -1;
-    else if (b > 0) direction.current = 1;
-    base.set(base.get() - direction.current * (delta / 1000) * (1.2 + Math.abs(b)));
-  });
-
-  return (
-    <div className="flex w-max">
-      <motion.div className="flex" style={{ x }}>
-        {[0, 1].map((copy) => (
-          <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0 items-center">
-            {items.map((phrase, i) => (
-              <li key={phrase} className="flex items-center whitespace-nowrap">
-                <span className={`serif px-6 text-5xl md:px-10 md:text-7xl ${i % 2 ? "italic text-dim" : ""}`}>
-                  {phrase}
-                </span>
-                <span aria-hidden="true" className="serif text-3xl text-vermilion md:text-5xl">
-                  ✳
-                </span>
-              </li>
-            ))}
-          </ul>
-        ))}
-      </motion.div>
-    </div>
-  );
-}
-
 // Accessible accordion row: a real button, aria-expanded, and a smooth open/close.
 export function FaqItem({ q, a, id, n }: { q: string; a: string; id: string; n: number }) {
   const [open, setOpen] = useState(false);
@@ -321,7 +273,7 @@ export function FaqItem({ q, a, id, n }: { q: string; a: string; id: string; n: 
           onClick={() => setOpen((v) => !v)}
           className="group grid w-full grid-cols-[2.5rem_1fr_auto] items-baseline gap-4 py-7 text-left md:grid-cols-[4rem_1fr_auto]"
         >
-          <span className="label text-dim">{String(n).padStart(2, "0")}</span>
+          <span className="label text-vermilion">{String(n).padStart(2, "0")}</span>
           <span className="t-sm transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2">
             {q}
           </span>

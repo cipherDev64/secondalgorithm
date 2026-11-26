@@ -40,31 +40,31 @@ export default async function ServicePage({ params }: Props) {
           </div>
           <p className="index mt-14">
             <span>
-              ({n(index + 1)}/{n(services.length)})
+              {n(index + 1)}/{n(services.length)}
             </span>
             {servicePage.label}
           </p>
-          <HeroTitle text={s.name} italic={["&"]} className="t-xl mt-8 max-w-6xl" />
-          <Reveal as="p" hero delay={0.15} className="serif mt-10 text-2xl text-soft italic md:text-4xl">
+          <HeroTitle text={s.name} em={["&"]} className="t-xl mt-8 max-w-6xl" />
+          <Reveal as="p" hero delay={0.15} className="display mt-10 text-2xl font-light tracking-[-0.03em] text-soft md:text-4xl">
             {s.oneLiner}
           </Reveal>
         </header>
 
-        <Reveal className="frame">
+        <Reveal hero className="frame">
           <ParallaxImage photo={s.image} priority className="aspect-[4/3] w-full md:aspect-[16/7]" sizes="(min-width: 1440px) 1360px, 100vw" />
         </Reveal>
 
         <div className="frame grid-12 gap-y-16 py-24 md:py-36">
           <div className="col-span-12 md:col-span-5">
             <p className="index">
-              <span>(i)</span>
+              <span>i</span>
               {servicePage.what}
             </p>
             <Reveal as="p" className="t-sm mt-8">
               {s.description}
             </Reveal>
             <p className="index mt-16">
-              <span>(ii)</span>
+              <span>ii</span>
               {servicePage.tools}
             </p>
             <Reveal as="p" className="mt-6 leading-loose text-soft">
@@ -78,7 +78,7 @@ export default async function ServicePage({ params }: Props) {
           </div>
           <div className="col-span-12 md:col-span-6 md:col-start-7">
             <p className="index">
-              <span>(iii)</span>
+              <span>iii</span>
               {servicePage.deliverables}
             </p>
             <ul className="mt-8 border-t hairline">
@@ -95,12 +95,12 @@ export default async function ServicePage({ params }: Props) {
 
       <nav aria-label={servicePage.next} className="frame border-t hairline py-20 md:py-28">
         <p className="index">
-          <span>(→)</span>
+          <span>→</span>
           {servicePage.next}
         </p>
         <Link href={`/services/${next.slug}`} data-cursor={ui.cursorView} className="group mt-10 grid items-end gap-8 md:grid-cols-[1fr_22rem]">
           <span className="t-lg transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-3">
-            {next.name} <span aria-hidden="true" className="arrow text-vermilion italic">→</span>
+            {next.name} <span aria-hidden="true" className="arrow text-vermilion">→</span>
           </span>
           <div className="overflow-hidden rounded-[12px]">
             <div className="transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105">

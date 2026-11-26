@@ -22,7 +22,6 @@ export function Badge({ href, text, size = 176 }: { href: string; text: string; 
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={text}
         data-cursor={ui.cursorBook}
         className="group relative grid place-items-center rounded-full bg-vermilion text-on-accent"
         style={{ width: size, height: size }}
@@ -35,9 +34,10 @@ export function Badge({ href, text, size = 176 }: { href: string; text: string; 
             <textPath href={`#${pathId}`}>{ring.toUpperCase()}</textPath>
           </text>
         </motion.svg>
+        <span className="sr-only">{text}</span>
         <span
           aria-hidden="true"
-          className="serif text-5xl leading-none transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-45"
+          className="display text-5xl font-light leading-none transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-45"
         >
           →
         </span>

@@ -1,36 +1,16 @@
-// A headline whose words rise from a mask on load (see .rise-word in globals.css). Each sentence
-// sits on its own line; words listed in `italic` use the serif italic, and sentences from `dimFrom`
-// onward are set in the dim grey.
+import { FlexText } from "./FlexText";
+
+// Page-level h1: words rise on load, letters swell under the cursor, and `em` words are set heavy.
 export function HeroTitle({
   text,
   className,
-  italic = [],
+  em = [],
   dimFrom,
 }: {
   text: string;
   className?: string;
-  italic?: string[];
+  em?: string[];
   dimFrom?: number;
 }) {
-  const sentences = text.match(/[^.!?]+[.!?]?/g)?.map((s) => s.trim()) ?? [text];
-  let i = 0;
-  return (
-    <h1 className={className} aria-label={text}>
-      {sentences.map((sentence, si) => (
-        <span key={si} aria-hidden="true" className={`block ${dimFrom !== undefined && si >= dimFrom ? "text-dim" : ""}`}>
-          {sentence.split(" ").map((w) => {
-            const n = i++;
-            return (
-              <span key={n} className="rise-mask">
-                <span className={`rise-word ${italic.includes(w) ? "italic" : ""}`} style={{ "--i": n } as React.CSSProperties}>
-                  {w}
-                  {" "}
-                </span>
-              </span>
-            );
-          })}
-        </span>
-      ))}
-    </h1>
-  );
+  return <FlexText text={text} className={className} em={em} dimFrom={dimFrom} />;
 }

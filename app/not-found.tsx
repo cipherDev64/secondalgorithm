@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { DotField } from "@/components/DotField";
+import { HeroTitle } from "@/components/HeroTitle";
 import { notFound as copy } from "@/content/pages";
 import { pageMeta } from "@/lib/meta";
 
@@ -11,12 +12,10 @@ export default function NotFound() {
       <DotField className="absolute inset-0 h-full w-full [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,black_30%,transparent_100%)]" />
       <div className="frame relative py-36 text-center">
         <p className="index justify-center">
-          <span>(404)</span>
+          <span>404</span>
           {copy.title}
         </p>
-        <h1 className="t-xl mx-auto mt-10 max-w-4xl">
-          {copy.headline.replace(/ path\.$/, "")} <span className="text-vermilion italic">path.</span>
-        </h1>
+        <HeroTitle text={copy.headline} em={["path."]} className="t-xl mx-auto mt-10 max-w-4xl" />
         <p className="mx-auto mt-8 max-w-md text-lg text-soft">{copy.text}</p>
         <div className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
           <Link href="/" className="pill pill-accent">

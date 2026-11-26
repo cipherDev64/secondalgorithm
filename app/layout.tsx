@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Instrument_Serif } from "next/font/google";
+import { Bricolage_Grotesque, Geist } from "next/font/google";
 import { Cursor } from "@/components/Cursor";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -14,11 +14,12 @@ const geist = Geist({
   display: "swap",
 });
 
-const instrument = Instrument_Serif({
-  variable: "--font-instrument",
+// Display face: a variable grotesque with weight and width axes. The weight and width
+// axes drive the emphasis and the letters that swell under the cursor.
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+  axes: ["wdth"],
   display: "swap",
 });
 
@@ -35,7 +36,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className={`${geist.variable} ${instrument.variable}`}>
+    <html lang="en-IN" className={`${geist.variable} ${bricolage.variable}`}>
       <body className="min-h-dvh antialiased">
         <a
           href="#main"

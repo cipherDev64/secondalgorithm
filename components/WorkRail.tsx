@@ -91,7 +91,7 @@ export function WorkRail({ cases, eyebrow, heading, link, index }: Props) {
               <span>{index}</span>
               {eyebrow}
             </p>
-            <SplitHeading id="work-heading" text={heading} italic={["finish"]} className="t-lg mt-8 md:mt-0" />
+            <SplitHeading id="work-heading" text={heading} em={["finish"]} className="t-lg mt-8 md:mt-0" />
           </div>
           {cases.map((c, i) => (
             <CaseCard key={c.slug} c={c} i={i} link={link} />

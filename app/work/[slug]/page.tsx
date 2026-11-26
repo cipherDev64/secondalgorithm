@@ -60,13 +60,13 @@ export default async function CasePage({ params }: Props) {
           </div>
         </header>
 
-        <Reveal className="frame">
+        <Reveal hero className="frame">
           <ParallaxImage photo={c.cover} priority className="aspect-[4/3] w-full md:aspect-[16/8]" sizes="(min-width: 1440px) 1360px, 100vw" />
         </Reveal>
 
         <div className="frame grid-12 gap-y-8 py-24 md:py-36">
           <p className="index col-span-12 self-start md:col-span-4">
-            <span>(i)</span>
+            <span>i</span>
             {casePage.bodyLabel}
           </p>
           <div className="col-span-12 space-y-8 md:col-span-7 md:col-start-6">
@@ -90,12 +90,12 @@ export default async function CasePage({ params }: Props) {
 
       <nav aria-labelledby="more-work" className="frame border-t hairline py-20 md:py-28">
         <h2 id="more-work" className="index">
-          <span>(→)</span>
+          <span>→</span>
           {casePage.more}
         </h2>
         <Link href={`/work/${next.slug}`} data-cursor={ui.cursorView} className="group mt-10 grid items-end gap-8 md:grid-cols-[1fr_22rem]">
           <span className="t-xl transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-3">
-            {next.name} <span aria-hidden="true" className="arrow text-vermilion italic">→</span>
+            {next.name} <span aria-hidden="true" className="arrow text-vermilion">→</span>
           </span>
           <div className="overflow-hidden rounded-[12px]">
             <div className="transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105">

@@ -7,26 +7,27 @@ import { ui } from "@/content/pages";
 import { legal, nav, site, socials } from "@/content/site";
 import { services } from "@/content/services";
 import { Clock } from "./Clock";
+import { FlexText } from "./FlexText";
 import { Logo } from "./Logo";
 
-// Footer: link columns over a full-width serif wordmark that rises into place as you reach the end.
+// Footer: link columns over a full-width wordmark that rises into place as you reach the end. Its
+// letters swell and glow vermilion under the cursor.
 export function Footer() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
   const y = useTransform(scrollYProgress, [0, 1], ["45%", "0%"]);
-  const letters = site.name.split("");
 
   return (
-    <footer ref={ref} className="relative overflow-hidden border-t hairline pt-20 pb-28 md:pb-32">
+    <footer ref={ref} className="relative overflow-hidden border-t hairline pt-20 pb-28 md:pb-12">
       <div className="frame grid-12 gap-y-12">
         <div className="col-span-12 md:col-span-5">
           <Link href="/" className="inline-flex items-center gap-3" aria-label={`${site.name}, home`}>
             <Logo size={36} />
-            <span className="font-medium tracking-tight">{site.name}</span>
+            <span className="display text-lg font-semibold tracking-[-0.02em]">{site.name}</span>
           </Link>
           <p className="t-md mt-8 max-w-md">
             {site.tagline.split(". ").map((line, i, all) => (
-              <span key={i} className={`block ${i ? "italic text-soft" : ""}`}>
+              <span key={i} className={`block ${i ? "text-soft" : "em"}`}>
                 {line}
                 {i < all.length - 1 ? "." : ""}
               </span>
@@ -87,21 +88,25 @@ export function Footer() {
       </div>
 
       <div aria-hidden="true" className="mt-20 overflow-hidden md:mt-28">
-        <motion.p
-          style={{ y }}
-          className="serif flex justify-center px-2 text-[clamp(3rem,15.5vw,16rem)] leading-[0.78] tracking-[-0.04em] whitespace-nowrap select-none"
-        >
-          {letters.map((ch, i) => (
-            <span key={i} className={i >= site.name.indexOf(" ") + 1 ? "italic text-vermilion" : ""}>
-              {ch === " " ? " " : ch}
-            </span>
-          ))}
-        </motion.p>
+        <motion.div style={{ y }}>
+          <FlexText
+            as="div"
+            text={site.name}
+            glyphs
+            glow
+            rise={false}
+            sweepDelay={250}
+            base={200}
+            peak={800}
+            radius={260}
+            className="display text-center text-[clamp(3rem,14.6vw,15rem)] leading-[0.8] font-extralight tracking-[-0.05em] whitespace-nowrap text-ghost select-none"
+          />
+        </motion.div>
       </div>
 
       <div className="frame mt-10 flex flex-col gap-3 text-sm text-soft md:flex-row md:items-center md:justify-between">
         <p>{site.copyright}</p>
-        <ul className="flex gap-6">
+        <ul className="flex items-center gap-6">
           {legal.map((l) => (
             <li key={l.href}>
               <Link href={l.href} className="link-soft">
@@ -109,6 +114,18 @@ export function Footer() {
               </Link>
             </li>
           ))}
+          <li>
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              className="group inline-flex items-center gap-2 text-text"
+            >
+              {ui.backToTop}
+              <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-vermilion text-on-accent transition-transform duration-500 group-hover:-translate-y-1">
+                ↑
+              </span>
+            </button>
+          </li>
         </ul>
       </div>
     </footer>

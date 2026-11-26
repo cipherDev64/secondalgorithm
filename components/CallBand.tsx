@@ -9,7 +9,7 @@ export function CallBand() {
     <section aria-labelledby="call-band" className="frame border-t hairline py-24 md:py-36">
       <div className="grid-12 items-end gap-y-12">
         <div className="col-span-12 md:col-span-8">
-          <SplitHeading id="call-band" text={callBand.heading} italic={["mind?"]} className="t-lg max-w-3xl" />
+          <SplitHeading id="call-band" text={callBand.heading} em={["mind?"]} className="t-lg max-w-3xl" />
           <Reveal className="mt-10">
             <a href={site.links.email} className="u-line u-line-static text-lg">
               {site.emailAddress}
