@@ -31,13 +31,21 @@ export function Cursor() {
       setVisible(true);
       read(e.target as Element | null);
     };
-    // Scrolling moves content under a still pointer, so re-read what's beneath it.
-    const scroll = () => read(document.elementFromPoint(x.get(), y.get()));
+    // Scrolling moves content under a still pointer, so re-read what's beneath it (once per frame).
+    let raf = 0;
+    const scroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        read(document.elementFromPoint(x.get(), y.get()));
+      });
+    };
     const leave = () => setVisible(false);
     window.addEventListener("pointermove", move, { passive: true });
     window.addEventListener("scroll", scroll, { passive: true });
     document.documentElement.addEventListener("pointerleave", leave);
     return () => {
+      cancelAnimationFrame(raf);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("scroll", scroll);
       document.documentElement.removeEventListener("pointerleave", leave);
