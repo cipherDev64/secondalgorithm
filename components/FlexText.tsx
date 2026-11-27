@@ -131,6 +131,29 @@ export function FlexText({
       onScreen = e.isIntersecting;
     });
     vis.observe(root);
+
+    // Pin every word to its resting width, so swollen or narrowed letters can never change where
+    // the lines break (otherwise a word near the end of a line hops up and down as the cursor moves).
+    const words = Array.from(root.querySelectorAll<HTMLElement>("[data-word]"));
+    const pin = () => {
+      letters.forEach((l, i) => {
+        l.style.fontVariationSettings = "";
+        if (glow) l.style.color = "";
+        written[i] = 0;
+        t[i] = 0;
+      });
+      words.forEach((w) => (w.style.width = ""));
+      const widths = words.map((w) => w.getBoundingClientRect().width);
+      words.forEach((w, i) => (w.style.width = `${widths[i]}px`));
+    };
+    pin();
+    document.fonts?.ready.then(pin);
+    let resizeTimer = 0;
+    const onResize = () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(pin, 150);
+    };
+    window.addEventListener("resize", onResize);
     window.addEventListener("pointermove", move, { passive: true });
     window.addEventListener("scroll", kick, { passive: true });
     document.documentElement.addEventListener("pointerleave", leave);
@@ -138,6 +161,8 @@ export function FlexText({
       cancelAnimationFrame(frame);
       seen.disconnect();
       vis.disconnect();
+      clearTimeout(resizeTimer);
+      window.removeEventListener("resize", onResize);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("scroll", kick);
       document.documentElement.removeEventListener("pointerleave", leave);
@@ -164,7 +189,11 @@ export function FlexText({
                 </span>
               ),
             );
-            const body = <span className={heavy ? "em" : undefined}>{letters}</span>;
+            const body = (
+              <span data-word="" className={`inline-block whitespace-nowrap ${heavy ? "em" : ""}`}>
+                {letters}
+              </span>
+            );
             return (
               <span key={k}>
                 {rise ? (
