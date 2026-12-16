@@ -7,6 +7,7 @@ export const notFound = {
   text: "The link may be old, or we may have moved things around. Everything we do is one click away.",
   home: "Back to the homepage",
   work: "See our work",
+  figure: "A plug on the floor at the end of its cord. Point at it and it reaches for the wall socket, stops short and falls back",
 };
 
 export const casePage = {
