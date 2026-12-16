@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CallBand } from "@/components/CallBand";
 import { HeroTitle } from "@/components/HeroTitle";
-import { ParallaxImage, Reveal } from "@/components/Motion";
+import { PhotoFrame, Reveal } from "@/components/Motion";
 import { casePage, ui } from "@/content/pages";
 import { getCase, work } from "@/content/work";
 import { pageMeta } from "@/lib/meta";
@@ -61,7 +61,7 @@ export default async function CasePage({ params }: Props) {
         </header>
 
         <Reveal hero className="frame">
-          <ParallaxImage photo={c.cover} priority className="aspect-[4/3] w-full md:aspect-[16/8]" sizes="(min-width: 1440px) 1360px, 100vw" />
+          <PhotoFrame photo={c.cover} priority className="aspect-[4/3] w-full md:aspect-[16/8]" sizes="(min-width: 1440px) 1360px, 100vw" />
         </Reveal>
 
         <div className="frame grid-12 gap-y-8 py-24 md:py-36">
@@ -80,10 +80,10 @@ export default async function CasePage({ params }: Props) {
 
         <div className="frame grid-12 gap-y-6 pb-24 md:pb-36">
           <Reveal className="col-span-12 md:col-span-5">
-            <ParallaxImage photo={c.details[0]} className="aspect-[3/4]" sizes="(min-width: 768px) 40vw, 100vw" />
+            <PhotoFrame photo={c.details[0]} className="aspect-[3/4]" sizes="(min-width: 768px) 40vw, 100vw" />
           </Reveal>
           <Reveal delay={0.1} className="col-span-12 md:col-span-6 md:col-start-7 md:mt-40">
-            <ParallaxImage photo={c.details[1]} className="aspect-[4/3]" sizes="(min-width: 768px) 48vw, 100vw" />
+            <PhotoFrame photo={c.details[1]} className="aspect-[4/3]" sizes="(min-width: 768px) 48vw, 100vw" />
           </Reveal>
         </div>
       </article>
@@ -94,13 +94,11 @@ export default async function CasePage({ params }: Props) {
           {casePage.more}
         </h2>
         <Link href={`/work/${next.slug}`} data-cursor={ui.cursorView} className="group mt-10 grid items-end gap-8 md:grid-cols-[1fr_22rem]">
-          <span className="t-xl transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-3">
+          <span className="t-xl">
             {next.name} <span aria-hidden="true" className="arrow text-vermilion">→</span>
           </span>
           <div className="overflow-hidden rounded-[12px]">
-            <div className="transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105">
-              <ParallaxImage photo={next.cover} amount={6} rounded={false} className="aspect-[16/10]" sizes="352px" />
-            </div>
+            <PhotoFrame photo={next.cover} rounded={false} className="aspect-[16/10]" sizes="352px" />
           </div>
         </Link>
       </nav>

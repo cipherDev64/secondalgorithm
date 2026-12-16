@@ -5,7 +5,7 @@ import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { ui } from "@/content/pages";
 import type { WorkCase } from "@/content/work";
-import { ParallaxImage, SplitHeading } from "./Motion";
+import { PhotoFrame, SplitHeading } from "./Motion";
 
 type Props = { cases: WorkCase[]; eyebrow: string; heading: string; link: string; index: string };
 
@@ -14,7 +14,7 @@ function CaseCard({ c, i, link }: { c: WorkCase; i: number; link: string }) {
     <article className="group relative w-full shrink-0 md:w-[62vw] lg:w-[54vw]">
       <Link href={`/work/${c.slug}`} data-cursor={ui.cursorView} className="block overflow-hidden rounded-[16px]">
         <div className="transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]">
-          <ParallaxImage photo={c.cover} amount={6} className="aspect-[4/3] md:aspect-[16/10]" sizes="(min-width: 768px) 62vw, 100vw" />
+          <PhotoFrame photo={c.cover} className="aspect-[4/3] md:aspect-[16/10]" sizes="(min-width: 768px) 62vw, 100vw" />
         </div>
       </Link>
       <div className="mt-5 flex items-start justify-between gap-6">
@@ -91,7 +91,7 @@ export function WorkRail({ cases, eyebrow, heading, link, index }: Props) {
               <span>{index}</span>
               {eyebrow}
             </p>
-            <SplitHeading id="work-heading" text={heading} em={["finish"]} className="t-lg mt-8 md:mt-0" />
+            <SplitHeading id="work-heading" text={heading} className="t-lg mt-8 md:mt-0" />
           </div>
           {cases.map((c, i) => (
             <CaseCard key={c.slug} c={c} i={i} link={link} />

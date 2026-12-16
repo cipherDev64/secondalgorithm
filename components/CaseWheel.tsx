@@ -85,11 +85,7 @@ export function CaseWheel({
               {eyebrow}
             </p>
             <h2 id="work-heading" className="t-lg mt-6 max-w-2xl">
-              {heading.split(" ").map((w, k) => (
-                <span key={k} className={w === "finish" ? "em" : undefined}>
-                  {w}{" "}
-                </span>
-              ))}
+              {heading}
             </h2>
             <p className="label mt-8 hidden items-center gap-4 text-soft md:flex">
               <span className="text-text">{pad(active + 1)}</span>

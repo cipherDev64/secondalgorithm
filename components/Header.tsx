@@ -18,7 +18,7 @@ function NavPills({ id, active }: { id: string; active: string | null }) {
   return (
     <ul
       onMouseLeave={() => setHovered(null)}
-      className="flex items-center gap-0.5 rounded-full border hairline bg-card/70 p-1 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl"
+      className="flex items-center gap-0.5 rounded-full border hairline bg-card p-1"
     >
       {nav.map((item) => (
         <li key={item.href} className="relative">
@@ -105,10 +105,7 @@ export function Header() {
         >
           <div className="frame label flex h-[34px] items-center justify-between gap-6 text-soft">
             <p className="flex items-center gap-2.5">
-              <span className="relative flex size-1.5">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-vermilion opacity-60 motion-reduce:animate-none" />
-                <span className="relative inline-flex size-1.5 rounded-full bg-vermilion" />
-              </span>
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-vermilion" />
               {site.location.split(",")[0]}
               <span className="text-text">
                 <Clock timeZone={site.timezone} /> IST

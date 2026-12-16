@@ -80,7 +80,7 @@ export function Cursor() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.6 }}
               transition={{ duration: 0.25 }}
-              className="label !tracking-[0.14em] text-ink"
+              className="label text-ink"
             >
               {label}
             </motion.span>

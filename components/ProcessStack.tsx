@@ -28,7 +28,7 @@ function Card({ step, i, total, progress }: { step: Step; i: number; total: numb
         </div>
         <div className="relative grid gap-8 md:grid-cols-[1fr_minmax(0,26rem)] md:items-end">
           <div className="flex items-baseline gap-5 md:gap-8">
-            <span aria-hidden="true" className="display text-[clamp(5rem,3rem+9vw,12rem)] leading-[0.8] font-extrabold tracking-[-0.06em] text-vermilion">
+            <span aria-hidden="true" className="display text-[clamp(5rem,3rem+9vw,12rem)] leading-[0.8] font-light tracking-[-0.04em] text-dim">
               {String(i + 1).padStart(2, "0")}
             </span>
             <h3 className="t-xl">{step.title}</h3>

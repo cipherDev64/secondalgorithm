@@ -110,19 +110,18 @@ export function Reveal({
   );
 }
 
-// Heading whose words rise out of a mask one after another. Words listed in `em` are set heavy.
+// Heading whose words rise out of a mask one after another. The whole heading is set one way: the
+// only accented word on the site is the hero's.
 export function SplitHeading({
   text,
   id,
   className,
   as = "h2",
-  em = [],
 }: {
   text: string;
   id?: string;
   className?: string;
   as?: "h2" | "h3" | "p";
-  em?: string[];
 }) {
   const Tag = tags[as];
   return (
@@ -139,7 +138,7 @@ export function SplitHeading({
         <span key={i} aria-hidden="true">
           <span className="rise-mask">
             <motion.span
-              className={`inline-block ${em.includes(word) ? "em" : ""}`}
+              className="inline-block"
               variants={{ hidden: { y: "110%" }, show: { y: "0%" } }}
               transition={{ duration: 1.1, ease }}
             >
@@ -152,88 +151,24 @@ export function SplitHeading({
   );
 }
 
-// Pulls its child gently toward the pointer, springs back on leave, and squishes on press.
-export function Magnetic({ children, strength = 0.3 }: { children: ReactNode; strength?: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const x = useSpring(0, spring);
-  const y = useSpring(0, spring);
-  const onMove = (e: React.PointerEvent) => {
-    if (e.pointerType !== "mouse" || !ref.current) return;
-    const r = ref.current.getBoundingClientRect();
-    x.set((e.clientX - (r.left + r.width / 2)) * strength);
-    y.set((e.clientY - (r.top + r.height / 2)) * strength);
-  };
-  const reset = () => {
-    x.set(0);
-    y.set(0);
-  };
-  return (
-    <motion.span
-      ref={ref}
-      style={{ x, y }}
-      onPointerMove={onMove}
-      onPointerLeave={reset}
-      whileTap={{ scale: 0.95 }}
-      className="inline-flex"
-    >
-      {children}
-    </motion.span>
-  );
-}
-
-// Card that lifts on hover with a soft spring.
-export function Lift({ className, children }: { className?: string; children: ReactNode }) {
-  return (
-    <motion.div className={className} whileHover={{ y: -6 }} whileTap={{ scale: 0.985 }} transition={spring}>
-      {children}
-    </motion.div>
-  );
-}
-
-// A photo that drifts inside its frame as the page scrolls, and settles from a zoom as it enters.
-export function ParallaxImage({
+// A photo in a rounded frame. It holds still: the page scrolls past it.
+export function PhotoFrame({
   photo,
   className = "",
   sizes = "100vw",
   priority = false,
-  amount = 10,
   rounded = true,
 }: {
   photo: Photo;
   className?: string;
   sizes?: string;
   priority?: boolean;
-  amount?: number;
   rounded?: boolean;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [`-${amount}%`, `${amount}%`]);
   return (
-    <div ref={ref} className={`relative overflow-hidden bg-card ${rounded ? "rounded-[16px]" : ""} ${className}`}>
-      <motion.div
-        style={{ y }}
-        initial={{ scale: 1.3 }}
-        whileInView={{ scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1.8, ease }}
-        className="absolute -inset-y-[12%] inset-x-0"
-      >
-        <Image src={photo.src} alt={photo.alt} fill sizes={sizes} priority={priority} className="object-cover" />
-      </motion.div>
+    <div className={`relative overflow-hidden bg-card ${rounded ? "rounded-[16px]" : ""} ${className}`}>
+      <Image src={photo.src} alt={photo.alt} fill sizes={sizes} priority={priority} className="object-cover" />
     </div>
-  );
-}
-
-// Grows from slightly inset to full size as it scrolls into view.
-export function ScaleOnScroll({ className, children }: { className?: string; children: ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 0.3"] });
-  const scale = useSpring(useTransform(scrollYProgress, [0, 1], [0.86, 1]), { stiffness: 120, damping: 24 });
-  return (
-    <motion.div ref={ref} style={{ scale }} className={`overflow-hidden ${className ?? ""}`}>
-      {children}
-    </motion.div>
   );
 }
 
@@ -273,8 +208,8 @@ export function FaqItem({ q, a, id, n }: { q: string; a: string; id: string; n: 
           onClick={() => setOpen((v) => !v)}
           className="group grid w-full grid-cols-[2.5rem_1fr_auto] items-baseline gap-4 py-7 text-left md:grid-cols-[4rem_1fr_auto]"
         >
-          <span className="label text-vermilion">{String(n).padStart(2, "0")}</span>
-          <span className="t-sm transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2">
+          <span className="label text-dim">{String(n).padStart(2, "0")}</span>
+          <span className="t-sm transition-colors duration-200 group-hover:text-soft">
             {q}
           </span>
           <span aria-hidden="true" className="relative block size-4 self-center">

@@ -1,7 +1,7 @@
 "use client";
 
-import { motion, useInView } from "motion/react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { motion } from "motion/react";
+import { useEffect, useMemo, useState } from "react";
 
 const COLS = 13;
 const ROWS = 9;
@@ -53,23 +53,14 @@ function build(phrases: string[]) {
   return { grid, placed };
 }
 
-// The studio in brief, as a word search: one outline glides from word to word while the phrase it
-// belongs to lights up beside it. Hover a phrase to jump straight to its word.
+// The studio in brief, as a word search: hover a phrase and an outline fades in round its word in the
+// grid. Words you have found stay a shade lighter. Nothing moves until you point at it.
 export function WordSearch({ phrases }: { phrases: string[] }) {
   const { grid, placed } = useMemo(() => build(phrases), [phrases]);
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { margin: "-20% 0px -20% 0px" });
   const [active, setActive] = useState(0);
   const [found, setFound] = useState<Set<number>>(() => new Set([0]));
-  const [paused, setPaused] = useState(false);
 
   useEffect(() => setFound((f) => (f.has(active) ? f : new Set(f).add(active))), [active]);
-
-  useEffect(() => {
-    if (!inView || paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => setActive((a) => (a + 1) % phrases.length), 2200);
-    return () => window.clearInterval(id);
-  }, [inView, paused, phrases.length]);
 
   const cellState = (r: number, c: number) => {
     let state = 0;
@@ -87,23 +78,20 @@ export function WordSearch({ phrases }: { phrases: string[] }) {
   const p = placed[active];
 
   return (
-    <section ref={ref} aria-label="The studio in brief" className="frame py-24 md:py-36">
+    <section aria-label="The studio in brief" className="frame py-24 md:py-36">
       <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-20">
-        <ol onMouseLeave={() => setPaused(false)} className="order-2 lg:order-1">
+        <ol className="order-2 lg:order-1">
           {phrases.map((phrase, i) => (
             <li
               key={phrase}
-              onMouseEnter={() => {
-                setPaused(true);
-                setActive(i);
-              }}
+              onMouseEnter={() => setActive(i)}
               className="grid cursor-default grid-cols-[2.5rem_1fr] items-baseline border-b hairline py-4 first:border-t"
             >
-              <span className={`label transition-colors duration-500 ${i === active ? "text-vermilion" : "text-dim"}`}>
+              <span className={`label transition-colors duration-200 ${i === active ? "text-vermilion" : "text-dim"}`}>
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span
-                className={`t-sm transition-[color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                className={`t-sm transition-[color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   i === active ? "translate-x-2 text-text" : "text-dim"
                 }`}
               >
@@ -122,8 +110,8 @@ export function WordSearch({ phrases }: { phrases: string[] }) {
                   <span
                     key={`${r}-${c}`}
                     data-glyph={ch}
-                    className={`grid aspect-square place-items-center text-[clamp(0.8rem,0.55rem+1vw,1.35rem)] transition-colors duration-500 ${
-                      s === 2 ? "display font-bold text-text" : s === 1 ? "font-medium text-[#77736d]" : "text-[#3d3b38]"
+                    className={`grid aspect-square place-items-center text-[clamp(0.8rem,0.55rem+1vw,1.35rem)] transition-colors duration-200 ${
+                      s === 2 ? "display font-medium text-text" : s === 1 ? "font-medium text-[#77736d]" : "text-[#3d3b38]"
                     }`}
                   />
                 );
@@ -131,15 +119,17 @@ export function WordSearch({ phrases }: { phrases: string[] }) {
             )}
             {p && (
               <motion.span
-                initial={false}
-                animate={{
+                key={active}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                style={{
                   left: `${(p.c / COLS) * 100}%`,
                   top: `${(p.r / ROWS) * 100}%`,
                   width: `${((p.down ? 1 : p.word.length) / COLS) * 100}%`,
                   height: `${((p.down ? p.word.length : 1) / ROWS) * 100}%`,
                 }}
-                transition={{ type: "spring", stiffness: 140, damping: 20, mass: 0.9 }}
-                className="pointer-events-none absolute rounded-full border-[1.5px] border-vermilion bg-vermilion/10 shadow-[0_0_40px_-8px_rgba(255,90,54,0.6)]"
+                className="pointer-events-none absolute rounded-full border-[1.5px] border-vermilion bg-vermilion/10"
               />
             )}
           </div>

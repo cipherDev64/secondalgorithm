@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CallBand } from "@/components/CallBand";
 import { HeroTitle } from "@/components/HeroTitle";
-import { ParallaxImage, Reveal } from "@/components/Motion";
+import { PhotoFrame, Reveal } from "@/components/Motion";
 import { servicePage, ui } from "@/content/pages";
 import { getService, services } from "@/content/services";
 import { pageMeta } from "@/lib/meta";
@@ -44,14 +44,14 @@ export default async function ServicePage({ params }: Props) {
             </span>
             {servicePage.label}
           </p>
-          <HeroTitle text={s.name} em={["&"]} className="t-xl mt-8 max-w-6xl" />
+          <HeroTitle text={s.name} className="t-xl mt-8 max-w-6xl" />
           <Reveal as="p" hero delay={0.15} className="display mt-10 text-2xl font-light tracking-[-0.03em] text-soft md:text-4xl">
             {s.oneLiner}
           </Reveal>
         </header>
 
         <Reveal hero className="frame">
-          <ParallaxImage photo={s.image} priority className="aspect-[4/3] w-full md:aspect-[16/7]" sizes="(min-width: 1440px) 1360px, 100vw" />
+          <PhotoFrame photo={s.image} priority className="aspect-[4/3] w-full md:aspect-[16/7]" sizes="(min-width: 1440px) 1360px, 100vw" />
         </Reveal>
 
         <div className="frame grid-12 gap-y-16 py-24 md:py-36">
@@ -99,13 +99,11 @@ export default async function ServicePage({ params }: Props) {
           {servicePage.next}
         </p>
         <Link href={`/services/${next.slug}`} data-cursor={ui.cursorView} className="group mt-10 grid items-end gap-8 md:grid-cols-[1fr_22rem]">
-          <span className="t-lg transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-3">
+          <span className="t-lg">
             {next.name} <span aria-hidden="true" className="arrow text-vermilion">→</span>
           </span>
           <div className="overflow-hidden rounded-[12px]">
-            <div className="transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105">
-              <ParallaxImage photo={next.image} amount={6} rounded={false} className="aspect-[16/10]" sizes="352px" />
-            </div>
+            <PhotoFrame photo={next.image} rounded={false} className="aspect-[16/10]" sizes="352px" />
           </div>
         </Link>
       </nav>

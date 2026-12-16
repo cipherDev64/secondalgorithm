@@ -27,7 +27,7 @@ export function Footer() {
           </Link>
           <p className="t-md mt-8 max-w-md">
             {site.tagline.split(". ").map((line, i, all) => (
-              <span key={i} className={`block ${i ? "text-soft" : "em"}`}>
+              <span key={i} className={`block ${i ? "text-soft" : ""}`}>
                 {line}
                 {i < all.length - 1 ? "." : ""}
               </span>
@@ -121,7 +121,7 @@ export function Footer() {
               className="group inline-flex items-center gap-2 text-text"
             >
               {ui.backToTop}
-              <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-vermilion text-ink transition-transform duration-500 group-hover:-translate-y-1">
+              <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-vermilion text-ink transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5">
                 ↑
               </span>
             </button>
