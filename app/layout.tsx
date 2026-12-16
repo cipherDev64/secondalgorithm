@@ -1,3 +1,5 @@
+import "./globals.css"; // first: declares the cascade-layer order before any Astryx stylesheet
+
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Geist } from "next/font/google";
 import { Cursor } from "@/components/Cursor";
@@ -6,7 +8,8 @@ import { Header } from "@/components/Header";
 import { MotionProvider } from "@/components/Motion";
 import { site } from "@/content/site";
 import { pageMeta } from "@/lib/meta";
-import "./globals.css";
+import { Theme } from "@astryxdesign/core/theme";
+import { defaultThemeSlug, themes } from "@/astryx-themes";
 
 const geist = Geist({
   variable: "--font-geist",
@@ -36,7 +39,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className={`${geist.variable} ${bricolage.variable}`}>
+    <html lang="en-IN" data-theme="dark" className={`${geist.variable} ${bricolage.variable}`}>
       <body className="min-h-dvh antialiased">
         <a
           href="#main"
@@ -44,12 +47,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Skip to content
         </a>
-        <MotionProvider>
-          <Header />
-          <main id="main">{children}</main>
-          <Footer />
-          <Cursor />
-        </MotionProvider>
+        <Theme theme={themes[defaultThemeSlug]} mode="dark">
+          <MotionProvider>
+            <Header />
+            <main id="main">{children}</main>
+            <Footer />
+            <Cursor />
+          </MotionProvider>
+        </Theme>
       </body>
     </html>
   );

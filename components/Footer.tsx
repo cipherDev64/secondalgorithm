@@ -121,7 +121,7 @@ export function Footer() {
               className="group inline-flex items-center gap-2 text-text"
             >
               {ui.backToTop}
-              <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-vermilion text-on-accent transition-transform duration-500 group-hover:-translate-y-1">
+              <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-vermilion text-ink transition-transform duration-500 group-hover:-translate-y-1">
                 ↑
               </span>
             </button>

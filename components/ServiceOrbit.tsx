@@ -67,7 +67,7 @@ export function ServiceOrbit({ services }: { services: Service[] }) {
             >
               <span
                 className={`grid size-11 place-items-center rounded-full border transition-colors duration-500 md:size-12 ${
-                  i === active ? "border-vermilion bg-vermilion text-on-accent" : "hairline bg-card text-soft"
+                  i === active ? "border-vermilion bg-vermilion text-ink" : "hairline bg-card text-soft"
                 }`}
               >
                 <Icon name={svc.icon} className="size-5" />
@@ -129,7 +129,7 @@ export function ServiceOrbit({ services }: { services: Service[] }) {
                         animate={{ scale: on ? 1.18 : 1 }}
                         transition={{ type: "spring", stiffness: 300, damping: 20 }}
                         className={`grid size-14 place-items-center rounded-full border transition-colors duration-500 ${
-                          on ? "border-vermilion bg-vermilion text-on-accent shadow-[0_0_50px_-6px_rgba(255,90,54,0.7)]" : "hairline bg-card text-soft"
+                          on ? "border-vermilion bg-vermilion text-ink shadow-[0_0_50px_-6px_rgba(255,90,54,0.7)]" : "hairline bg-card text-soft"
                         }`}
                       >
                         <Icon name={svc.icon} className="size-5" />

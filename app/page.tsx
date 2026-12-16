@@ -166,7 +166,7 @@ export default function Home() {
               >
                 <Spot
                   className={`flex h-full flex-col justify-between gap-10 rounded-[22px] p-7 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 md:p-9 ${
-                    lead ? "bg-vermilion text-on-accent" : "border hairline bg-card"
+                    lead ? "bg-vermilion text-ink" : "border hairline bg-card"
                   }`}
                 >
                   <span

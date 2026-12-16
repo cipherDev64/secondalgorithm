@@ -23,7 +23,7 @@ export function Badge({ href, text, size = 176 }: { href: string; text: string; 
         target="_blank"
         rel="noopener noreferrer"
         data-cursor={ui.cursorBook}
-        className="group relative grid place-items-center rounded-full bg-vermilion text-on-accent"
+        className="group relative grid place-items-center rounded-full bg-vermilion text-ink"
         style={{ width: size, height: size }}
       >
         <motion.svg aria-hidden="true" viewBox="0 0 200 200" style={{ rotate }} className="absolute inset-0 size-full">

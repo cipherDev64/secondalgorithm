@@ -1,4 +1,11 @@
+/* Cascade order: reset lowest, Tailwind preflight above it, Astryx components and theme in the
+   middle, utilities last. This line must come before the Tailwind import (see `npx astryx docs
+   styling-libraries/tailwind`). The site's own unlayered rules below still win over every layer. */
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
+
 @import "tailwindcss";
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
 
 /* Dark-only design tokens. Vermilion is the single accent and always takes ink (#111111) text. */
 :root {
@@ -27,7 +34,7 @@
   --color-dim: var(--text-dim);
   --color-ghost: var(--ghost);
   --color-vermilion: var(--vermilion);
-  --color-on-accent: var(--on-accent);
+  --color-ink: var(--on-accent);
   --font-sans: var(--font-geist), system-ui, sans-serif;
   --font-display: var(--font-bricolage), var(--font-geist), system-ui, sans-serif;
   --font-mono: var(--font-geist), system-ui, sans-serif;
@@ -36,6 +43,32 @@
 html {
   scroll-padding-top: 6rem;
   background: var(--base);
+}
+
+/* The root Astryx <Theme> wrapper sets the theme's own font, size and text colour for everything
+   inside it, and the theme's scoped reset gives bare h1-h6, p, small, code, pre and hr the theme's
+   type. The site keeps its own type and colour: the wrapper passes the body's through, and the
+   `base` layer (above Astryx's reset, below its component styles) hands those bare tags back to
+   inheritance. Astryx components still style themselves. */
+body > [data-astryx-theme] {
+  font: inherit;
+  color: inherit;
+}
+
+@layer base {
+  :where([data-astryx-theme]) :where(h1, h2, h3, h4, h5, h6, p, code, pre) {
+    font: inherit;
+    color: inherit;
+  }
+  :where([data-astryx-theme]) :where(small) {
+    font-size: 80%;
+    font-weight: inherit;
+    line-height: inherit;
+    color: inherit;
+  }
+  :where([data-astryx-theme]) :where(hr) {
+    border-top-color: currentColor;
+  }
 }
 
 /* Lenis smooth scrolling */
