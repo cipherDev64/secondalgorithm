@@ -51,6 +51,8 @@ export const ui = {
   backToTop: "Back to top",
   dragHint: "Keep scrolling",
   visit: "Visit site",
+  stageOff: "Turn 3D off",
+  stageOn: "Turn 3D on",
 };
 
 export const processLabels = { step: "Step", timeline: "Timeline" };
