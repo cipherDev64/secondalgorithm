@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { ui } from "@/content/pages";
@@ -9,16 +10,19 @@ import { services } from "@/content/services";
 import { Clock } from "./Clock";
 import { FlexText } from "./FlexText";
 import { Logo } from "./Logo";
+import { StageToggle } from "./Stage3D";
 
 // Footer: link columns over a full-width wordmark that rises into place as you reach the end. Its
 // letters swell and glow vermilion under the cursor.
 export function Footer() {
   const ref = useRef<HTMLElement>(null);
+  const onHome = usePathname() === "/"; // the only page with the 3D stage
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
   const y = useTransform(scrollYProgress, [0, 1], ["45%", "0%"]);
+  const rotateX = useTransform(scrollYProgress, [0.2, 1], [68, 0]);
 
   return (
-    <footer ref={ref} className="relative overflow-hidden border-t hairline pt-20 pb-28 md:pb-12">
+    <footer ref={ref} className="relative z-[1] overflow-hidden border-t hairline pt-20 pb-28 md:pb-12">
       <div className="frame grid-12 gap-y-12">
         <div className="col-span-12 md:col-span-5">
           <Link href="/" className="inline-flex items-center gap-3" aria-label={`${site.name}, home`}>
@@ -88,7 +92,7 @@ export function Footer() {
       </div>
 
       <div aria-hidden="true" className="mt-20 overflow-hidden md:mt-28">
-        <motion.div style={{ y }}>
+        <motion.div style={{ y, rotateX, transformPerspective: 900 }} className="origin-bottom">
           <FlexText
             as="div"
             text={site.name}
@@ -114,6 +118,11 @@ export function Footer() {
               </Link>
             </li>
           ))}
+          {onHome && (
+            <li>
+              <StageToggle />
+            </li>
+          )}
           <li>
             <button
               type="button"

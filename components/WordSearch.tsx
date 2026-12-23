@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
+import { Tilt } from "./Tilt";
 
 const COLS = 13;
 const ROWS = 9;
@@ -54,7 +55,8 @@ function build(phrases: string[]) {
 }
 
 // The studio in brief, as a word search: hover a phrase and an outline fades in round its word in the
-// grid. Words you have found stay a shade lighter. Nothing moves until you point at it.
+// grid. Words you have found stay a shade lighter. The found word lifts off the grid, and the
+// grid leans toward the pointer.
 export function WordSearch({ phrases }: { phrases: string[] }) {
   const { grid, placed } = useMemo(() => build(phrases), [phrases]);
   const [active, setActive] = useState(0);
@@ -102,7 +104,8 @@ export function WordSearch({ phrases }: { phrases: string[] }) {
         </ol>
 
         <div aria-hidden="true" className="relative order-1 select-none lg:order-2">
-          <div className="relative grid" style={{ gridTemplateColumns: `repeat(${COLS}, minmax(0, 1fr))` }}>
+          <Tilt max={16}>
+          <div className="relative grid [transform-style:preserve-3d]" style={{ gridTemplateColumns: `repeat(${COLS}, minmax(0, 1fr))` }}>
             {grid.flatMap((row, r) =>
               row.map((ch, c) => {
                 const s = cellState(r, c);
@@ -110,7 +113,8 @@ export function WordSearch({ phrases }: { phrases: string[] }) {
                   <span
                     key={`${r}-${c}`}
                     data-glyph={ch}
-                    className={`grid aspect-square place-items-center text-[clamp(0.8rem,0.55rem+1vw,1.35rem)] transition-colors duration-200 ${
+                    style={{ transitionDelay: s === 2 && p ? `${(p.down ? r - p.r : c - p.c) * 28}ms` : undefined }}
+                    className={`grid aspect-square place-items-center text-[clamp(0.8rem,0.55rem+1vw,1.35rem)] transition-[color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${s === 2 ? "[transform:translateZ(54px)]" : ""} ${
                       s === 2 ? "display font-medium text-text" : s === 1 ? "font-medium text-[#77736d]" : "text-[#3d3b38]"
                     }`}
                   />
@@ -128,11 +132,13 @@ export function WordSearch({ phrases }: { phrases: string[] }) {
                   top: `${(p.r / ROWS) * 100}%`,
                   width: `${((p.down ? 1 : p.word.length) / COLS) * 100}%`,
                   height: `${((p.down ? p.word.length : 1) / ROWS) * 100}%`,
+                  z: 40,
                 }}
                 className="pointer-events-none absolute rounded-full border-[1.5px] border-vermilion bg-vermilion/10"
               />
             )}
           </div>
+          </Tilt>
         </div>
       </div>
     </section>

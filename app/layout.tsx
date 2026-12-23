@@ -50,7 +50,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Theme theme={themes[defaultThemeSlug]} mode="dark">
           <MotionProvider>
             <Header />
-            <main id="main">{children}</main>
+            <main id="main" className="relative isolate">{children}</main>
             <Footer />
             <Cursor />
           </MotionProvider>

@@ -66,7 +66,7 @@ const tags = {
   span: motion.span,
 };
 
-// Fade and rise as an element scrolls into view. `hero` plays on load without the fade so the LCP paints at once.
+// Swing up from below and fade in as an element scrolls into view. `hero` plays on load without the fade so the LCP paints at once.
 export function Reveal({
   as = "div",
   id,
@@ -100,9 +100,10 @@ export function Reveal({
     <Tag
       id={id}
       className={className}
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -12% 0px" }}
+      style={{ transformPerspective: 1100 }}
+      initial={{ opacity: 0, y: 70, rotateX: -32 }}
+      whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
       transition={{ duration: 1.1, ease, delay }}
     >
       {children}
@@ -110,7 +111,7 @@ export function Reveal({
   );
 }
 
-// Heading whose words rise out of a mask one after another. The whole heading is set one way: the
+// Heading whose words flip up into place, one after another, like a split-flap board. The whole heading is set one way: the
 // only accented word on the site is the hero's.
 export function SplitHeading({
   text,
@@ -138,8 +139,9 @@ export function SplitHeading({
         <span key={i} aria-hidden="true">
           <span className="rise-mask">
             <motion.span
-              className="inline-block"
-              variants={{ hidden: { y: "110%" }, show: { y: "0%" } }}
+              className="inline-block origin-bottom"
+              style={{ transformPerspective: 600 }}
+              variants={{ hidden: { y: "110%", rotateX: -88 }, show: { y: "0%", rotateX: 0 } }}
               transition={{ duration: 1.1, ease }}
             >
               {word}

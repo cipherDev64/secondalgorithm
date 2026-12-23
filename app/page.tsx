@@ -3,10 +3,13 @@ import { Badge } from "@/components/Badge";
 import { CaseWheel } from "@/components/CaseWheel";
 import { Clock } from "@/components/Clock";
 import { FlexText } from "@/components/FlexText";
-import { HeroPhotos, PrintFan, type Snap } from "@/components/HeroPhotos";
+import { PrintFan, type Snap } from "@/components/HeroPhotos";
+import { HeroStage } from "@/components/HeroStage";
 import { FaqItem, PhotoFrame, Reveal, SplitHeading, WordReveal } from "@/components/Motion";
 import { ProcessStack } from "@/components/ProcessStack";
 import { ServiceOrbit } from "@/components/ServiceOrbit";
+import { Stage3D } from "@/components/Stage3D";
+import { Tilt } from "@/components/Tilt";
 import { Trailer } from "@/components/Trailer";
 import { WordSearch } from "@/components/WordSearch";
 import {
@@ -48,30 +51,29 @@ const snaps: Snap[] = [
 export default function Home() {
   return (
     <>
-      {/* Hero: the tagline in a variable grotesque that answers the cursor, prints scattered around it */}
-      <section id="top" className="relative flex min-h-svh flex-col justify-start overflow-hidden pt-28 pb-28 md:justify-center md:pt-40 md:pb-20">
-        <HeroPhotos snaps={snaps} />
+      {/* The 3D stage behind the page: it draws its objects over elements marked data-stage (see components/three/stage.ts). */}
+      <Stage3D />
 
-        <div className="frame relative z-10 flex flex-col items-center text-center">
-          <FlexText text={site.tagline} em={["notice."]} dimFrom={1} className="t-hero" />
+      {/* Hero: the tagline over the solid 3D logo, with prints scattered around it */}
+      <HeroStage snaps={snaps}>
+        <FlexText text={site.tagline} em={["notice."]} dimFrom={1} className="t-hero" />
 
-          <p className="lift-late mt-8 max-w-xl text-lg leading-relaxed text-soft md:mt-10">{site.heroLine}</p>
+        <p className="lift-late mt-6 max-w-xl text-lg leading-relaxed text-soft md:mt-8">{site.heroLine}</p>
 
-          <div className="fade-late relative mt-10 flex flex-wrap items-center justify-center gap-3">
-            <a href={site.links.bookCall} className="pill pill-accent" target="_blank" rel="noopener noreferrer">
-              {hero.primaryCta} <span aria-hidden="true" className="arrow">→</span>
-            </a>
-            <Link href="#work" className="pill pill-ghost group">
-              {hero.secondaryCta}
-              <span aria-hidden="true" className="arrow rotate-90">→</span>
-            </Link>
-          </div>
-
-          <div className="mt-16 w-full">
-            <PrintFan snaps={snaps} />
-          </div>
+        <div className="fade-late relative mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a href={site.links.bookCall} className="pill pill-accent" target="_blank" rel="noopener noreferrer">
+            {hero.primaryCta} <span aria-hidden="true" className="arrow">→</span>
+          </a>
+          <Link href="#work" className="pill pill-ghost group">
+            {hero.secondaryCta}
+            <span aria-hidden="true" className="arrow rotate-90">→</span>
+          </Link>
         </div>
-      </section>
+
+        <div className="mt-16 w-full">
+          <PrintFan snaps={snaps} />
+        </div>
+      </HeroStage>
 
       {/* Film: opens to full screen as you scroll */}
       <Trailer src={trailer.src} poster={trailer.poster} label={trailer.label} />
@@ -139,23 +141,25 @@ export default function Home() {
                 delay={i * 0.08}
                 className={lead ? "md:col-span-2 md:row-span-2" : i === 3 ? "md:col-span-2" : ""}
               >
-                <div
-                  className={`flex h-full flex-col justify-between gap-10 rounded-[20px] p-7 md:p-9 ${
-                    lead ? "bg-vermilion text-ink" : "border hairline bg-card"
-                  }`}
-                >
-                  <span
-                    className={`display leading-[0.8] font-light tracking-[-0.04em] ${
-                      lead ? "text-[clamp(6rem,4rem+8vw,13rem)]" : "text-[clamp(2.6rem,2rem+1.4vw,3.6rem)] text-dim"
+                <Tilt className="h-full" max={lead ? 6 : 10}>
+                  <div
+                    className={`flex h-full flex-col justify-between gap-10 rounded-[20px] p-7 [transform-style:preserve-3d] md:p-9 ${
+                      lead ? "bg-vermilion text-ink" : "border hairline bg-card"
                     }`}
                   >
-                    {pad(i + 1)}
-                  </span>
-                  <div>
-                    <h3 className={lead ? "t-md font-semibold" : "t-sm"}>{item.title}</h3>
-                    <p className={`mt-3 max-w-md leading-relaxed ${lead ? "text-lg" : "text-soft"}`}>{item.text}</p>
+                    <span
+                      className={`display z-lift-2 leading-[0.8] font-light tracking-[-0.04em] ${
+                        lead ? "text-[clamp(6rem,4rem+8vw,13rem)]" : "text-[clamp(2.6rem,2rem+1.4vw,3.6rem)] text-dim"
+                      }`}
+                    >
+                      {pad(i + 1)}
+                    </span>
+                    <div className="z-lift-1">
+                      <h3 className={lead ? "t-md font-semibold" : "t-sm"}>{item.title}</h3>
+                      <p className={`mt-3 max-w-md leading-relaxed ${lead ? "text-lg" : "text-soft"}`}>{item.text}</p>
+                    </div>
                   </div>
-                </div>
+                </Tilt>
               </Reveal>
             );
           })}
@@ -209,6 +213,7 @@ export default function Home() {
             <div className="md:sticky md:top-32">
               <Index n="7.0">{sections.faq.eyebrow}</Index>
               <SplitHeading id="faq-heading" text={sections.faq.heading} className="t-lg mt-8" />
+              <div aria-hidden="true" data-stage="faq" className="mt-10 hidden aspect-square w-[min(100%,20rem)] md:block" />
             </div>
           </div>
           <Reveal className="col-span-12 border-t hairline md:col-span-7 md:col-start-6">
@@ -221,6 +226,7 @@ export default function Home() {
 
       {/* Contact */}
       <section id="contact" aria-labelledby="contact-heading" className="relative flex min-h-svh flex-col justify-center overflow-hidden py-28">
+        <div aria-hidden="true" data-stage="contact" className="absolute right-4 bottom-32 aspect-square w-[36vw] md:bottom-auto md:top-[9%] md:right-[5%] md:w-[min(34vw,56svh)]" />
         <div className="frame relative">
           <Index n="8.0">{contact.eyebrow}</Index>
           <FlexText as="h2" id="contact-heading" text={contact.headline} rise={false} sweepDelay={300} className="t-xl mt-10 max-w-6xl" />

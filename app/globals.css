@@ -168,6 +168,54 @@ body::after {
   content: attr(data-glyph);
 }
 
+/* The hero holds still while its 3D exit plays. Must match QUERY in components/useHeroPinned.ts. */
+@media (min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  .hero-pin {
+    height: 190svh;
+  }
+  .hero-hold {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+}
+
+/* The headline crosses the 3D logo: a soft dark halo keeps every letter readable over bright edges. */
+.hero-copy h1,
+.hero-copy p {
+  text-shadow:
+    0 0 14px rgba(11, 11, 12, 0.85),
+    0 0 40px rgba(11, 11, 12, 0.7);
+}
+
+/* Depths for things inside a <Tilt> card. */
+.z-lift-1 {
+  transform: translateZ(28px);
+}
+.z-lift-2 {
+  transform: translateZ(64px);
+}
+
+/* Case photos on the faces of a turning three-sided prism. The box is a size container, so the depth
+   of each face follows its height: a triangle's centre is 0.2887 of a side from each face. */
+.prism {
+  container-type: size;
+  perspective: 1400px;
+}
+.prism-body {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.prism-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  backface-visibility: hidden;
+  transform: rotateX(calc(var(--i) * -120deg)) translateZ(28.87cqh);
+}
+
 @layer components {
   .frame {
     width: 100%;
