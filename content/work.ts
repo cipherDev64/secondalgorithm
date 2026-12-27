@@ -43,7 +43,7 @@ export const work: WorkCase[] = [
     tone: "sky",
     link: "https://urbanpremiumcoworks.in",
     summary:
-      "Urban Premium Coworks needed a site that sells a calm place to work and makes it easy to book one. We designed and built a workspace platform that does both.",
+      "Urban Premium Coworks needed a site that sells a calm place to work and makes it easy to get in touch. We designed and built a workspace platform that does both.",
     body: [
       "Coworking sites often read like spec sheets. We led with the feeling of the space, then made the practical details easy to find: locations, plans, and how to get in touch.",
       "Behind the pages, enquiries route to the right person automatically, and the team can update spaces and plans themselves. The code and accounts are theirs.",

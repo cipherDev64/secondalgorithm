@@ -24,7 +24,7 @@ const fan: { label: string; bubble: string; card: string; place: string; art?: A
   { label: "Brands", bubble: "bg-card", card: "bg-mint", place: "hidden translate-y-20 -rotate-9 md:block", art: "branding" },
   { label: "Ads", bubble: "bg-rose", card: "bg-card-hi", place: "translate-y-7 -rotate-6 md:-rotate-4", photo: photos.nsalon },
   { label: "Websites", bubble: "bg-card", card: "bg-vermilion", place: "z-10", art: "web-engineering" },
-  { label: "Booking sites", bubble: "bg-sky", card: "bg-card-hi", place: "z-1 translate-y-7 rotate-6 md:rotate-4", photo: photos.upc4 },
+  { label: "Workspaces", bubble: "bg-sky", card: "bg-card-hi", place: "z-1 translate-y-7 rotate-6 md:rotate-4", photo: photos.upc4 },
   { label: "Automations", bubble: "bg-card", card: "bg-lilac", place: "hidden translate-y-20 rotate-9 md:block", art: "automation" },
 ];
 

@@ -184,8 +184,8 @@ export const terms: LegalDoc = {
     "Part of this page covers using our website. The rest covers how we work with clients. “We” means Second Algorithm, an independent digital studio in Bengaluru, India. “You” means the person or business using this site or hiring us.",
   short: [
     "The quote you accept is the agreement. If it says something different from this page, the quote wins.",
-    "The price is agreed in writing before work starts. Nothing extra is billed without your written yes.",
-    "Your accounts and domain are in your name from day one. Our work becomes yours once it’s fully paid for.",
+    "The price is agreed in writing before work starts. Extra work is never billed without your written yes.",
+    "Your domain, hosting and accounts are set up in your name or moved to you. Our work becomes yours once it’s fully paid for.",
     "If something we built is broken, tell us and we’ll put it right.",
     "Either of us can end a project in writing. You pay for work done up to that point.",
   ],
@@ -212,7 +212,7 @@ export const terms: LegalDoc = {
       id: "payment",
       heading: "Payment",
       body: [
-        "You pay the amounts, on the dates, in your quote. Taxes, bank charges and currency conversion are extra where they apply.",
+        "You pay the amounts, on the dates, in your quote. The quote says whether tax is included. Your bank’s own transfer and currency charges are yours to cover.",
         "Costs for outside services, such as domains, hosting, fonts, stock images, software plans and advertising spend, are yours unless the quote includes them. We’ll tell you about them before you commit.",
         "If a payment is late, we’ll remind you. If it’s still unpaid 14 days after the due date, we may pause work until it’s settled, and the dates in the plan will move.",
       ],
@@ -242,7 +242,7 @@ export const terms: LegalDoc = {
       id: "ownership",
       heading: "Who owns what",
       body: [
-        "Your accounts are yours from the start. We set up domains, hosting, code repositories and tools in your name, or move them to you, and you keep full control.",
+        "Your accounts belong to you. We set up domains, hosting, code repositories and tools in your name, or move them to you, and you keep full control.",
         "Everything you give us stays yours. You let us use it only to do the project.",
         "Once you’ve paid in full, you own the final work we made for you: the design files, the code written for your project, the copy and the brand assets. Until then, you may review and test it, but the rights stay with us.",
         "A few things aren’t ours to hand over, or are shared by everyone:",

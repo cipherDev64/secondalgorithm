@@ -145,7 +145,7 @@ export const ways: { title: string; big: string; text: string; points: string[];
 export const faq = [
   {
     q: "How much does a project cost?",
-    a: "It depends on what you need, so we don’t publish a price list. After the first call you get one written quote that says what’s included and what isn’t. Nothing extra is billed unless you agree to it in writing.",
+    a: "It depends on what you need, so we don’t publish a price list. After the first call you get one written quote that says what’s included and what isn’t. Extra work is never billed unless you agree to it in writing.",
   },
   {
     q: "How long does a website take?",
@@ -157,7 +157,7 @@ export const faq = [
   },
   {
     q: "Do we own everything at the end?",
-    a: "Yes. Your domain, hosting and accounts are in your name from the start, and the design and code we make for you become yours once the project is paid for. Fonts, stock photos and open-source parts keep their own licences.",
+    a: "Yes. Your domain, hosting and accounts are set up in your name or moved to you, and the design and code we make for you become yours once the project is paid for. Fonts, stock photos and open-source parts keep their own licences.",
   },
   {
     q: "Can you work with our existing site or tools?",
