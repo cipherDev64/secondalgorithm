@@ -64,7 +64,7 @@ export const askCard = {
 
 export type StepArt = "listen" | "sketch" | "build" | "launch";
 
-export const process: { title: string; art: StepArt; tag: string; text: string; points: string[] }[] = [
+export const processSteps: { title: string; art: StepArt; tag: string; text: string; points: string[] }[] = [
   {
     title: "Listen",
     art: "listen",

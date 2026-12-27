@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { process, sections } from "@/content/home";
+import { processSteps, sections } from "@/content/home";
 import { processLabels } from "@/content/pages";
 import { Art } from "./Art";
 import { Icon } from "./Icons";
@@ -13,7 +13,7 @@ const tones = ["bg-sun", "bg-sky", "bg-rose", "bg-mint"];
 function Bars({ active }: { active: number }) {
   return (
     <span aria-hidden="true" className="absolute inset-x-6 top-6 z-10 grid grid-cols-4 gap-1.5">
-      {process.map((s, i) => (
+      {processSteps.map((s, i) => (
         <span key={s.title} className={`h-1 rounded-full transition-colors duration-300 ${i <= active ? "bg-text" : "bg-card/80"}`} />
       ))}
     </span>
@@ -43,7 +43,7 @@ export function ProcessSteps() {
       <SectionHead id="process-heading" {...sections.process} />
       <article className="mt-10 grid gap-x-16 md:mt-14 lg:grid-cols-2">
         <ol ref={list} className="grid gap-14 lg:gap-0">
-          {process.map((step, i) => (
+          {processSteps.map((step, i) => (
             <li key={step.title} className="lg:flex lg:min-h-[72svh] lg:flex-col lg:justify-center">
               <figure className={`relative mb-7 rounded-tile px-6 pt-12 pb-6 sm:px-16 lg:hidden ${tones[i]}`}>
                 <Bars active={i} />
@@ -77,7 +77,7 @@ export function ProcessSteps() {
             className={`sticky top-28 grid h-[calc(100svh-9rem)] max-h-[44rem] place-items-center overflow-hidden rounded-panel transition-colors duration-500 ${tones[active]}`}
           >
             <Bars active={active} />
-            {process.map((step, i) => (
+            {processSteps.map((step, i) => (
               <Art
                 key={step.title}
                 name={step.art}
