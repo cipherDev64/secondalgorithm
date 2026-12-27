@@ -27,18 +27,20 @@ async function tinted(hex, out) {
 }
 
 await tinted("#FFFCF7", `${dir}/mark-light.png`);
+await tinted("#141414", `${dir}/mark-dark.png`);
 await sharp(input).resize(512, 512).png().toFile("app/icon.png");
 await sharp(input).resize(180, 180).png().toFile("app/apple-icon.png");
 console.log("logo assets written from", input);
 
-// Open Graph card: the logo on the warm white base with the name and tagline.
-const mark = await sharp(`${dir}/mark-light.png`).resize({ height: 300 }).toBuffer();
+// Open Graph card: the dark mark on warm white with the name and tagline, and a vermilion foot.
+const mark = await sharp(`${dir}/mark-dark.png`).resize({ height: 280 }).toBuffer();
 const card = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
-  <rect width="1200" height="630" fill="#0B0B0C"/>
-  <rect x="0" y="590" width="1200" height="40" fill="#FF5A36"/>
-  <text x="470" y="270" font-family="Helvetica, Arial, sans-serif" font-size="68" font-weight="600" fill="#FFFCF7">Second Algorithm</text>
-  <text x="470" y="345" font-family="Helvetica, Arial, sans-serif" font-size="36" fill="#FFFCF7">Design you&#8217;ll notice. Systems you won&#8217;t.</text>
-  <text x="470" y="410" font-family="Helvetica, Arial, sans-serif" font-size="22" letter-spacing="4" fill="#A8A49D">CREATIVE TECHNOLOGY STUDIO · BENGALURU</text>
+  <rect width="1200" height="630" fill="#FAF8F4"/>
+  <rect x="60" y="60" width="1080" height="470" rx="44" fill="#FFFFFF"/>
+  <path d="M120 528h70l-70 56z" fill="#FFFFFF"/>
+  <rect x="0" y="600" width="1200" height="30" fill="#FF5A36"/>
+  <text x="470" y="280" font-family="Helvetica, Arial, sans-serif" font-size="70" font-weight="700" letter-spacing="-2" fill="#141414">Second Algorithm</text>
+  <text x="472" y="345" font-family="Helvetica, Arial, sans-serif" font-size="34" fill="#57534C">Design you&#8217;ll notice. Systems you won&#8217;t.</text>
 </svg>`);
-await sharp(card).composite([{ input: mark, left: 110, top: 150 }]).png().toFile("public/og.png");
+await sharp(card).composite([{ input: mark, left: 125, top: 155 }]).png().toFile("public/og.png");
 console.log("og image written");
