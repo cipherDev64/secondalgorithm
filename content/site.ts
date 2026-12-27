@@ -2,13 +2,12 @@
 
 export const site = {
   name: "Second Algorithm",
-  // TODO: confirm the production domain before launch.
   url: "https://secondalgorithm.space",
   description:
     "Second Algorithm is a creative technology studio in Bengaluru. We design and build websites, brand systems, and the automations behind them.",
-  tagline: "Design you'll notice. Systems you won't.",
+  tagline: "Design you’ll notice. Systems you won’t.",
   heroLine:
-    "We're an independent digital studio in Bengaluru. We design and build websites, brand systems, and the automations behind them, then hand you the keys.",
+    "We’re an independent digital studio in Bengaluru. We design and build websites, brand systems, and the automations behind them, then hand you the keys.",
   promise: "An independent digital studio, honest timelines, and code you own.",
   links: {
     bookCall: "https://cal.com/secondalgorithm",
@@ -24,10 +23,10 @@ export const site = {
 } as const;
 
 export const nav = [
-  { label: "Work", href: "/#work" },
   { label: "Services", href: "/#services" },
-  { label: "Studio", href: "/#studio" },
+  { label: "Work", href: "/#work" },
   { label: "Process", href: "/#process" },
+  { label: "Clients", href: "/#clients" },
   { label: "FAQ", href: "/#faq" },
 ] as const;
 

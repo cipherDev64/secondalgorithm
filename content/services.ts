@@ -1,16 +1,30 @@
-// Service names and one-liners are fixed copy. Do not edit them without the owner's sign-off.
-// Descriptions, deliverables, and tools are a draft for review.
+// Service names and one-liners are fixed copy. Do not edit them without the owner’s sign-off.
 
 import { photos, type Photo } from "./images";
 
+// Pastel surface colour, defined in app/globals.css.
+export type Tone = "sun" | "sky" | "rose" | "mint" | "peach" | "lilac";
+
+type ServiceSlug =
+  | "web-engineering"
+  | "product-design"
+  | "ai-machine-learning"
+  | "branding"
+  | "automation"
+  | "marketing-systems"
+  | "maintenance";
+
 export type Service = {
-  slug: string;
+  slug: ServiceSlug;
   name: string;
   oneLiner: string;
   description: string;
   deliverables: string[];
   tools: string[];
-  status: "draft for review";
+  // The name in everyday words, and three short labels for the card.
+  plain: string;
+  chips: [string, string, string];
+  tone: Tone;
   image: Photo;
   // Name of a line icon in components/Icons.tsx.
   icon: "globe" | "layout" | "spark" | "palette" | "flow" | "chart" | "shield";
@@ -19,6 +33,9 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: "web-engineering",
+    plain: "Websites",
+    chips: ["Websites", "Launch pages", "Easy editing"],
+    tone: "sun",
     image: photos.svcWeb,
     icon: "globe",
     name: "Digital Experiences & Web Engineering",
@@ -29,13 +46,15 @@ export const services: Service[] = [
       "Designed and built website, live on your domain",
       "Content management your team can use without us",
       "Accessibility and performance checks before launch",
-      "Repository and hosting in your name",
+      "Domain, code repository and hosting in your name",
     ],
     tools: ["Next.js", "TypeScript", "Tailwind CSS", "Sanity or similar CMS", "Vercel"],
-    status: "draft for review",
   },
   {
     slug: "product-design",
+    plain: "App and product design",
+    chips: ["User flows", "Prototypes", "Screens"],
+    tone: "sky",
     image: photos.svcUx,
     icon: "layout",
     name: "UI/UX & Digital Product Design",
@@ -49,10 +68,12 @@ export const services: Service[] = [
       "A component library your developers can build from",
     ],
     tools: ["Figma", "FigJam", "Maze or similar testing tool", "Storybook"],
-    status: "draft for review",
   },
   {
     slug: "ai-machine-learning",
+    plain: "AI tools",
+    chips: ["Support help", "Document search", "Drafting"],
+    tone: "rose",
     image: photos.svcAi,
     icon: "spark",
     name: "AI & Machine Learning Solutions",
@@ -60,16 +81,18 @@ export const services: Service[] = [
     description:
       "We find the one or two places where AI genuinely saves your team time, then build that and nothing more. Support triage, document search, drafting help. Useful first, clever second.",
     deliverables: [
-      "A short audit of where AI helps and where it doesn't",
+      "A short audit of where AI helps and where it doesn’t",
       "A working tool wired into your existing systems",
       "Guardrails and a plain-English note on its limits",
       "Handover docs and usage monitoring",
     ],
     tools: ["Claude and other LLM APIs", "Python", "TypeScript", "Vector databases", "n8n"],
-    status: "draft for review",
   },
   {
     slug: "branding",
+    plain: "Logo and brand",
+    chips: ["Logo", "Colour and type", "Brand guide"],
+    tone: "mint",
     image: photos.svcBrand,
     icon: "palette",
     name: "Branding & Creative Direction",
@@ -83,10 +106,12 @@ export const services: Service[] = [
       "A brand guide and ready-to-use templates",
     ],
     tools: ["Figma", "Adobe Illustrator", "Adobe InDesign", "Google Slides templates"],
-    status: "draft for review",
   },
   {
     slug: "automation",
+    plain: "Automations",
+    chips: ["Lead routing", "Alerts", "Fewer manual jobs"],
+    tone: "lilac",
     image: photos.svcAutomation,
     icon: "flow",
     name: "Business Process Automation",
@@ -100,16 +125,18 @@ export const services: Service[] = [
       "A plain-English runbook",
     ],
     tools: ["n8n", "Zapier or Make", "Google Workspace", "HubSpot", "Custom scripts"],
-    status: "draft for review",
   },
   {
     slug: "marketing-systems",
+    plain: "Ads and marketing",
+    chips: ["Landing pages", "Tracking", "Ad creative"],
+    tone: "peach",
     image: photos.svcMarketing,
     icon: "chart",
     name: "Digital Marketing & Performance Systems",
     oneLiner: "High-conversion digital engines that scale.",
     description:
-      "Landing pages, tracking, and ad creative that work as one system. We set up the measurement first, so decisions come from what's really happening.",
+      "Landing pages, tracking, and ad creative that work as one system. We set up the measurement first, so decisions come from what’s really happening.",
     deliverables: [
       "Analytics and conversion tracking set-up",
       "Landing pages built for testing",
@@ -117,10 +144,12 @@ export const services: Service[] = [
       "A simple reporting dashboard",
     ],
     tools: ["Google Analytics", "Google Tag Manager", "Meta Ads", "Google Ads", "Looker Studio"],
-    status: "draft for review",
   },
   {
     slug: "maintenance",
+    plain: "Care after launch",
+    chips: ["Updates", "Security", "Monitoring"],
+    tone: "sun",
     image: photos.svcMaintenance,
     icon: "shield",
     name: "Platform Maintenance & Continuous Evolution",
@@ -134,10 +163,19 @@ export const services: Service[] = [
       "A direct line to the people who built it",
     ],
     tools: ["GitHub", "Vercel", "Sentry", "Uptime monitoring", "Lighthouse CI"],
-    status: "draft for review",
   },
 ];
 
 export function getService(slug: string) {
   return services.find((s) => s.slug === slug);
 }
+
+// Written out in full so Tailwind can see each class name.
+export const toneClass: Record<Tone, string> = {
+  sun: "bg-sun",
+  sky: "bg-sky",
+  rose: "bg-rose",
+  mint: "bg-mint",
+  peach: "bg-peach",
+  lilac: "bg-lilac",
+};

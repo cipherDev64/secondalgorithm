@@ -7,11 +7,13 @@ const photo = (file: string, alt: string, source: string): Photo => ({ src: `/im
 
 export const photos = {
   nsalon: photo("nsalon", "A modern hair salon with black chairs and round mirrors", "photo-1633681926022-84c23e8cb2d6"),
-  nsalon2: photo("nsalon-2", "A stylist blow-drying a client's hair with a round brush", "photo-1580618672591-eb180b1a973f"),
+  nsalon2: photo("nsalon-2", "A stylist blow-drying a client’s hair with a round brush", "photo-1580618672591-eb180b1a973f"),
   nsalon3: photo("nsalon-3", "Hands holding up hairbrushes, scissors, and a tinting brush", "photo-1595475884562-073c30d45670"),
   upc: photo("upc", "People working at long shared desks in a bright coworking space", "photo-1527192491265-7e15c55b1ed2"),
   upc2: photo("upc-2", "An open-plan office with rows of desks under exposed ceilings", "photo-1531973576160-7125cd663d86"),
   upc3: photo("upc-3", "A laptop on a long white desk beside tall windows and a plant", "photo-1497215728101-856f4ea42174"),
+  upc4: photo("upc-4", "A bright shared office with white desks, black chairs and a potted plant", "photo-1742630394132-cbd951f7d924"),
+  upc5: photo("upc-5", "A colourful lounge and open workspace with hanging bulbs and plants", "photo-1600508774634-4e11d34730e2"),
   ail: photo("ail", "A white robotic arm in a clean, minimal laboratory", "photo-1784821856280-401b76b03266"),
   ail2: photo("ail-2", "An illustration of a brain drawn as circuit lines", "photo-1677442135703-1787eea5ce01"),
   ail3: photo("ail-3", "A robotic arm working above a circuit board", "photo-1532186773960-85649e5cb70b"),
