@@ -6,6 +6,7 @@ import { ui } from "@/content/pages";
 import { Icon } from "./Icons";
 import { ease } from "./Motion";
 import { Placeholder } from "./Placeholder";
+import { Tag } from "./SectionHead";
 
 type Props = { src?: string; poster?: string; label: string };
 
@@ -50,24 +51,21 @@ export function Trailer({ src, poster, label }: Props) {
   };
 
   return (
-    <section ref={section} aria-label={label} className="frame py-16 md:py-24">
+    <section ref={section} aria-label={label} className="frame py-14 md:py-20">
       <div className="mx-auto w-full max-w-[1100px]">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-          <p className="index whitespace-nowrap">
-            <span>1.0</span>
-            {label}
-          </p>
+          <Tag>{label}</Tag>
           {src && (
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={togglePlay}
-                className="pill pill-ghost !p-2.5"
+                className="round"
                 aria-label={playing ? ui.pause : ui.play}
               >
                 <Icon name={playing ? "pause" : "play"} className="size-4" />
               </button>
-              <button type="button" onClick={toggleSound} className="pill pill-ghost !px-4 !py-2.5 whitespace-nowrap" aria-pressed={!muted}>
+              <button type="button" onClick={toggleSound} className="pill pill-ghost whitespace-nowrap" aria-pressed={!muted}>
                 <Icon name={muted ? "mute" : "sound"} className="size-4" />
                 {muted ? ui.soundOn : ui.soundOff}
               </button>
@@ -81,8 +79,7 @@ export function Trailer({ src, poster, label }: Props) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "0px 0px -10% 0px" }}
             transition={{ duration: 0.9, ease }}
-            className="relative aspect-video overflow-hidden rounded-[22px] border hairline bg-card shadow-[0_40px_120px_-40px_rgba(0,0,0,0.9)]"
-            data-cursor={muted ? ui.cursorSound : ui.cursorMute}
+            className="relative aspect-video overflow-hidden cursor-pointer rounded-tile bg-text shadow-lift md:rounded-panel"
             onClick={toggleSound}
           >
             <video

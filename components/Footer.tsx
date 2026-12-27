@@ -1,142 +1,95 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { motion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
+import type { ReactNode } from "react";
 import { ui } from "@/content/pages";
-import { legal, nav, site, socials } from "@/content/site";
 import { services } from "@/content/services";
+import { legal, nav, site, socials } from "@/content/site";
 import { Clock } from "./Clock";
-import { FlexText } from "./FlexText";
 import { Logo } from "./Logo";
-import { StageToggle } from "./Stage3D";
 
-// Footer: link columns over a full-width wordmark that rises into place as you reach the end. Its
-// letters swell and glow vermilion under the cursor.
-export function Footer() {
-  const ref = useRef<HTMLElement>(null);
-  const onHome = usePathname() === "/"; // the only page with the 3D stage
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["45%", "0%"]);
-  const rotateX = useTransform(scrollYProgress, [0.2, 1], [68, 0]);
+const tones = { sun: "bg-sun", sky: "bg-sky", rose: "bg-rose", mint: "bg-mint" };
 
+function Column({ title, tone, children }: { title: string; tone: keyof typeof tones; children: ReactNode }) {
   return (
-    <footer ref={ref} className="relative z-[1] overflow-hidden border-t hairline pt-20 pb-28 md:pb-12">
-      <div className="frame grid-12 gap-y-12">
-        <div className="col-span-12 md:col-span-5">
-          <Link href="/" className="inline-flex items-center gap-3" aria-label={`${site.name}, home`}>
-            <Logo size={36} />
-            <span className="display text-lg font-semibold tracking-[-0.02em]">{site.name}</span>
-          </Link>
-          <p className="t-md mt-8 max-w-md">
-            {site.tagline.split(". ").map((line, i, all) => (
-              <span key={i} className={`block ${i ? "text-soft" : ""}`}>
-                {line}
-                {i < all.length - 1 ? "." : ""}
-              </span>
-            ))}
-          </p>
-          <a href={site.links.email} className="u-line u-line-static mt-8 inline-block text-lg">
-            {site.emailAddress}
-          </a>
-        </div>
+    <li>
+      <h2 className={`bubble ${tones[tone]}`}>{title}</h2>
+      <ul className="mt-4">{children}</ul>
+    </li>
+  );
+}
 
-        <nav aria-label="Footer" className="col-span-6 md:col-span-2 md:col-start-7">
-          <p className="label text-dim">Studio</p>
-          <ul className="mt-5 space-y-2.5">
+const link = "flex min-h-11 items-center text-soft underline-offset-4 hover:text-text hover:underline lg:min-h-9";
+const external = { target: "_blank", rel: "noopener noreferrer" };
+
+export function Footer() {
+  return (
+    <footer className="frame pb-6 md:pb-10">
+      <section aria-label="Site links" className="rounded-panel bg-card p-6 md:p-12">
+        <header className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <Link href="/" className="flex items-center gap-4 md:gap-6" aria-label={`${site.name}, home`}>
+            <Logo size={72} className="size-12 object-contain md:size-18" />
+            <span className="t-lg whitespace-nowrap max-sm:text-2xl">{site.name}</span>
+          </Link>
+          <p className="max-w-md text-lg leading-relaxed text-soft">{site.promise}</p>
+        </header>
+
+        <ul className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
+          <Column title="Studio" tone="sun">
             {nav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="link-soft">
+                <Link href={item.href} className={link}>
                   {item.label}
                 </Link>
               </li>
             ))}
-            <li>
-              <a href={site.links.bookCall} className="link-soft" target="_blank" rel="noopener noreferrer">
-                Book a call
-              </a>
-            </li>
-          </ul>
-        </nav>
-
-        <nav aria-label="Services" className="col-span-6 md:col-span-2">
-          <p className="label text-dim">Services</p>
-          <ul className="mt-5 space-y-2.5">
+          </Column>
+          <Column title="Services" tone="sky">
             {services.map((s) => (
               <li key={s.slug}>
-                <Link href={`/services/${s.slug}`} className="link-soft">
-                  {s.name.split(" & ")[0]}
+                <Link href={`/services/${s.slug}`} className={link}>
+                  {s.plain}
                 </Link>
               </li>
             ))}
-          </ul>
-        </nav>
-
-        <div className="col-span-12 md:col-span-2">
-          <p className="label text-dim">Follow</p>
-          <ul className="mt-5 space-y-2.5">
+          </Column>
+          <Column title="Follow" tone="rose">
             {socials.map((s) => (
               <li key={s.href}>
-                <a href={s.href} className="link-soft" target="_blank" rel="noopener noreferrer">
-                  {s.label} <span aria-hidden="true">↗</span>
+                <a href={s.href} className={link} {...external}>
+                  {s.label}
                 </a>
               </li>
             ))}
-          </ul>
-          <p className="label mt-10 text-dim">{ui.localTime}</p>
-          <p className="mt-2 text-soft">
-            <Clock timeZone={site.timezone} className="text-text" /> · {site.timezone}
-          </p>
-        </div>
-      </div>
+          </Column>
+          <Column title="Say hi" tone="mint">
+            <li>
+              <a href={site.links.bookCall} className={link} {...external}>
+                {ui.bookCall}
+              </a>
+            </li>
+            <li>
+              <a href={site.links.email} className={`${link} break-all`}>
+                {site.emailAddress}
+              </a>
+            </li>
+            <li className="py-2 text-soft">
+              {site.location}
+              <br />
+              <Clock timeZone={site.timezone} /> {ui.localTime.toLowerCase()}
+            </li>
+          </Column>
+        </ul>
 
-      <div aria-hidden="true" className="mt-20 overflow-hidden md:mt-28">
-        <motion.div style={{ y, rotateX, transformPerspective: 900 }} className="origin-bottom">
-          <FlexText
-            as="div"
-            text={site.name}
-            glyphs
-            glow
-            rise={false}
-            sweepDelay={250}
-            base={200}
-            peak={800}
-            radius={260}
-            className="display text-center text-[clamp(3rem,14.6vw,15rem)] leading-[0.8] font-extralight tracking-[-0.05em] whitespace-nowrap text-ghost select-none"
-          />
-        </motion.div>
-      </div>
-
-      <div className="frame mt-10 flex flex-col gap-3 text-sm text-soft md:flex-row md:items-center md:justify-between">
-        <p>{site.copyright}</p>
-        <ul className="flex items-center gap-6">
+        <ul className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-1 border-t hairline pt-5 text-sm text-soft">
+          <li className="mr-auto py-2">{site.copyright}</li>
           {legal.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} className="link-soft">
+              <Link href={l.href} className={link}>
                 {l.label}
               </Link>
             </li>
           ))}
-          {onHome && (
-            <li>
-              <StageToggle />
-            </li>
-          )}
-          <li>
-            <button
-              type="button"
-              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              className="group inline-flex items-center gap-2 text-text"
-            >
-              {ui.backToTop}
-              <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-vermilion text-ink transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5">
-                ↑
-              </span>
-            </button>
-          </li>
         </ul>
-      </div>
+      </section>
     </footer>
   );
 }

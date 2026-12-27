@@ -1,10 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Art } from "@/components/Art";
 import { CallBand } from "@/components/CallBand";
 import { HeroTitle } from "@/components/HeroTitle";
-import { PhotoFrame, Reveal } from "@/components/Motion";
+import { Icon } from "@/components/Icons";
+import { Reveal } from "@/components/Motion";
+import { Tag } from "@/components/SectionHead";
 import { servicePage, ui } from "@/content/pages";
-import { getService, services } from "@/content/services";
+import { getService, services, toneClass } from "@/content/services";
+import { site } from "@/content/site";
 import { pageMeta } from "@/lib/meta";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -24,88 +28,73 @@ export async function generateMetadata({ params }: Props) {
 export default async function ServicePage({ params }: Props) {
   const s = getService((await params).slug);
   if (!s) notFound();
-  const index = services.findIndex((x) => x.slug === s.slug);
-  const next = services[(index + 1) % services.length];
-  const n = (k: number) => String(k).padStart(2, "0");
+  const next = services[(services.findIndex((x) => x.slug === s.slug) + 1) % services.length];
 
   return (
     <>
       <article>
-        <header className="frame pt-32 pb-14 md:pt-44 md:pb-20">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <Link href="/#services" className="group label inline-flex items-center gap-2 text-soft">
-              <span aria-hidden="true" className="arrow">←</span> <span className="u-line">{servicePage.back}</span>
+        <header className="frame grid items-center gap-10 pt-28 md:pt-40 lg:grid-cols-12 lg:gap-16">
+          <hgroup className="lg:col-span-7">
+            <Link href="/#services" className="mb-6 flex min-h-11 w-fit items-center gap-2 text-soft hover:text-text">
+              <span aria-hidden="true">←</span> {servicePage.back}
             </Link>
-            <p className="label rounded-full border hairline px-3 py-1.5 text-soft">{s.status}</p>
-          </div>
-          <p className="index mt-14">
-            <span>
-              {n(index + 1)}/{n(services.length)}
-            </span>
-            {servicePage.label}
-          </p>
-          <HeroTitle text={s.name} className="t-xl mt-8 max-w-6xl" />
-          <Reveal as="p" hero delay={0.15} className="display mt-10 text-2xl font-light tracking-[-0.03em] text-soft md:text-4xl">
-            {s.oneLiner}
-          </Reveal>
+            <Tag>{s.plain}</Tag>
+            <HeroTitle text={s.name} className="t-xl mt-7" />
+            <p className="mt-6 text-xl leading-relaxed text-soft">{s.oneLiner}</p>
+            <a href={site.links.bookCall} target="_blank" rel="noopener noreferrer" className="pill pill-accent mt-8 max-sm:w-full">
+              {ui.bookCall}
+            </a>
+          </hgroup>
+          <figure className={`rounded-panel p-6 sm:p-12 lg:col-span-5 lg:py-20 ${toneClass[s.tone]}`}>
+            <Art name={s.slug} className="mx-auto max-w-lg scale-105" />
+          </figure>
         </header>
 
-        <Reveal hero className="frame">
-          <PhotoFrame photo={s.image} priority className="aspect-[4/3] w-full md:aspect-[16/7]" sizes="(min-width: 1440px) 1360px, 100vw" />
-        </Reveal>
-
-        <div className="frame grid-12 gap-y-16 py-24 md:py-36">
-          <div className="col-span-12 md:col-span-5">
-            <p className="index">
-              <span>i</span>
+        <section className="frame grid gap-12 py-16 md:py-28 lg:grid-cols-12 lg:gap-16">
+          <section aria-labelledby="what" className="lg:col-span-5">
+            <h2 id="what" className="t-sm">
               {servicePage.what}
-            </p>
-            <Reveal as="p" className="t-sm mt-8">
-              {s.description}
-            </Reveal>
-            <p className="index mt-16">
-              <span>ii</span>
-              {servicePage.tools}
-            </p>
-            <Reveal as="p" className="mt-6 leading-loose text-soft">
-              {s.tools.map((t, k) => (
-                <span key={t}>
-                  <span className="text-text">{t}</span>
-                  {k < s.tools.length - 1 && <span className="px-2 text-dim">/</span>}
-                </span>
-              ))}
-            </Reveal>
-          </div>
-          <div className="col-span-12 md:col-span-6 md:col-start-7">
-            <p className="index">
-              <span>iii</span>
-              {servicePage.deliverables}
-            </p>
-            <ul className="mt-8 border-t hairline">
-              {s.deliverables.map((d, k) => (
-                <Reveal as="li" key={d} delay={k * 0.06} className="grid grid-cols-[2.5rem_1fr] items-baseline gap-x-4 border-b hairline py-6">
-                  <span className="label text-vermilion">{n(k + 1)}</span>
-                  <span className="text-lg">{d}</span>
-                </Reveal>
+            </h2>
+            <p className="mt-4 text-lg leading-relaxed text-soft">{s.description}</p>
+            <h2 className="t-sm mt-10">{servicePage.tools}</h2>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {s.tools.map((t) => (
+                <li key={t} className="chip bg-card text-sm">
+                  {t}
+                </li>
               ))}
             </ul>
-          </div>
-        </div>
+          </section>
+          <section aria-labelledby="get" className="rounded-panel bg-card p-6 md:p-10 lg:col-span-7">
+            <h2 id="get" className="t-md">
+              {servicePage.deliverables}
+            </h2>
+            <ul className="mt-5">
+              {s.deliverables.map((d) => (
+                <li key={d} className="flex items-start gap-4 border-b hairline py-5 text-lg last:border-b-0 last:pb-0">
+                  <span aria-hidden="true" className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-text text-card">
+                    <Icon name="check" className="size-3.5" />
+                  </span>
+                  {d}
+                </li>
+              ))}
+            </ul>
+          </section>
+        </section>
       </article>
 
-      <nav aria-label={servicePage.next} className="frame border-t hairline py-20 md:py-28">
-        <p className="index">
-          <span>→</span>
-          {servicePage.next}
-        </p>
-        <Link href={`/services/${next.slug}`} data-cursor={ui.cursorView} className="group mt-10 grid items-end gap-8 md:grid-cols-[1fr_22rem]">
-          <span className="t-lg">
-            {next.name} <span aria-hidden="true" className="arrow text-vermilion">→</span>
-          </span>
-          <div className="overflow-hidden rounded-[12px]">
-            <PhotoFrame photo={next.image} rounded={false} className="aspect-[16/10]" sizes="352px" />
-          </div>
-        </Link>
+      <nav aria-label={servicePage.next} className="frame">
+        <Reveal>
+          <Link href={`/services/${next.slug}`} className={`group grid items-center gap-6 rounded-panel p-6 sm:grid-cols-[1fr_16rem] md:p-10 ${toneClass[next.tone]}`}>
+            <span>
+              <span className="text-soft">{servicePage.next}</span>
+              <span className="t-lg mt-2 block">
+                {next.name} <span aria-hidden="true" className="arrow">→</span>
+              </span>
+            </span>
+            <Art name={next.slug} />
+          </Link>
+        </Reveal>
       </nav>
 
       <CallBand />

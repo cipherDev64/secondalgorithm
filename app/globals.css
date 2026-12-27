@@ -7,42 +7,48 @@
 @import "@astryxdesign/core/reset.css";
 @import "@astryxdesign/core/astryx.css";
 
-/* Dark-only design tokens. Vermilion is the single accent and always takes ink (#111111) text. */
-:root {
-  --base: #0b0b0c;
-  --card: #141416;
-  --card-hi: #1c1c1f;
-  --line: #2a2a2e;
-  --text: #fffcf7;
-  --text-soft: #a8a49d;
-  --text-dim: #8f8b85;
-  --ghost: #3a3936;
-  --vermilion: #ff5a36;
-  --vermilion-deep: #b8361b;
-  --on-accent: #111111;
+/* Light design tokens: warm white, ink and vermilion, with pastels for cards and labels.
+   Contrast notes: ink on vermilion passes AA, white on vermilion only at heading sizes, and orange
+   text on light surfaces always uses vermilion-deep. */
+@theme {
+  --color-base: #faf8f4;
+  --color-card: #ffffff;
+  --color-card-hi: #f3efe8;
+  --color-line: #e6e1d8;
+  --color-text: #141414;
+  --color-soft: #57534c;
+  --color-dim: #6b665e;
+  --color-ghost: #d9d3c8;
+  --color-vermilion: #ff5a36;
+  --color-vermilion-hi: #ff7452;
+  --color-vermilion-deep: #b8361b;
+  --color-ink: #111111;
+  --color-sun: #ffe17a;
+  --color-sky: #cfe2ff;
+  --color-rose: #ffcfe3;
+  --color-mint: #cdeed8;
+  --color-peach: #ffd9c7;
+  --color-lilac: #e3d8ff;
+  --radius-panel: 2rem;
+  --radius-tile: 1.5rem;
+  --shadow-soft: 0 1px 2px rgb(20 20 20 / 0.05), 0 10px 30px -14px rgb(20 20 20 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(20 20 20 / 0.05), 0 22px 44px -20px rgb(20 20 20 / 0.28);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  color-scheme: dark;
 }
 
 @theme inline {
-  --color-base: var(--base);
-  --color-card: var(--card);
-  --color-card-hi: var(--card-hi);
-  --color-line: var(--line);
-  --color-text: var(--text);
-  --color-soft: var(--text-soft);
-  --color-dim: var(--text-dim);
-  --color-ghost: var(--ghost);
-  --color-vermilion: var(--vermilion);
-  --color-ink: var(--on-accent);
   --font-sans: var(--font-geist), system-ui, sans-serif;
   --font-display: var(--font-bricolage), var(--font-geist), system-ui, sans-serif;
   --font-mono: var(--font-geist), system-ui, sans-serif;
 }
 
+:root {
+  color-scheme: light;
+}
+
 html {
-  scroll-padding-top: 6rem;
-  background: var(--base);
+  scroll-padding-top: 7rem;
+  background: var(--color-base);
   overflow-x: clip;
 }
 
@@ -82,34 +88,23 @@ html.lenis body {
 }
 
 body {
-  background: var(--base);
-  color: var(--text);
+  background: var(--color-base);
+  color: var(--color-text);
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-/* Film grain over everything: static, so it costs nothing per frame. */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
 ::selection {
-  background: var(--vermilion);
-  color: #111111;
+  background: var(--color-vermilion);
+  color: var(--color-ink);
 }
 
 :focus-visible {
-  outline: 1.5px solid var(--vermilion);
-  outline-offset: 4px;
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
   border-radius: 6px;
 }
 
@@ -168,58 +163,10 @@ body::after {
   content: attr(data-glyph);
 }
 
-/* The hero holds still while its 3D exit plays. Must match QUERY in components/useHeroPinned.ts. */
-@media (min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
-  .hero-pin {
-    height: 190svh;
-  }
-  .hero-hold {
-    position: sticky;
-    top: 0;
-    height: 100svh;
-  }
-}
-
-/* The headline crosses the 3D logo: a soft dark halo keeps every letter readable over bright edges. */
-.hero-copy h1,
-.hero-copy p {
-  text-shadow:
-    0 0 14px rgba(11, 11, 12, 0.85),
-    0 0 40px rgba(11, 11, 12, 0.7);
-}
-
-/* Depths for things inside a <Tilt> card. */
-.z-lift-1 {
-  transform: translateZ(28px);
-}
-.z-lift-2 {
-  transform: translateZ(64px);
-}
-
-/* Case photos on the faces of a turning three-sided prism. The box is a size container, so the depth
-   of each face follows its height: a triangle's centre is 0.2887 of a side from each face. */
-.prism {
-  container-type: size;
-  perspective: 1400px;
-}
-.prism-body {
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-}
-.prism-face {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  border-radius: 18px;
-  backface-visibility: hidden;
-  transform: rotateX(calc(var(--i) * -120deg)) translateZ(28.87cqh);
-}
-
 @layer components {
   .frame {
     width: 100%;
-    max-width: 1440px;
+    max-width: 1360px;
     margin-inline: auto;
     padding-inline: 16px;
   }
@@ -248,13 +195,13 @@ body::after {
     font-family: var(--font-sans);
     font-size: 0.75rem;
     font-weight: 500;
-    color: var(--text-soft);
+    color: var(--color-soft);
     display: inline-flex;
     gap: 0.8em;
     align-items: center;
   }
   .index > span:first-child {
-    color: var(--vermilion);
+    color: var(--color-vermilion-deep);
     display: inline-flex;
     align-items: center;
     gap: 0.8em;
@@ -263,14 +210,14 @@ body::after {
     content: "";
     width: 1.75rem;
     height: 1px;
-    background: var(--line);
+    background: var(--color-line);
   }
 
   .display {
     font-family: var(--font-display);
   }
 
-  /* Display sizes. Light weights by default; .em words jump to the heaviest cut. */
+  /* Display sizes: Bricolage, heavy and tight. */
   .t-hero,
   .t-xl,
   .t-lg,
@@ -279,99 +226,193 @@ body::after {
     font-family: var(--font-display);
     font-optical-sizing: auto;
     text-wrap: balance;
+    overflow-wrap: break-word;
   }
   .t-hero {
-    font-weight: 300;
-    font-size: clamp(3.1rem, 0.3rem + 6.7vw, 8.8rem);
-    line-height: 0.9;
-    letter-spacing: -0.05em;
-  }
-  .t-xl {
-    font-weight: 300;
-    font-size: clamp(2.8rem, 0.9rem + 6.6vw, 8.5rem);
-    line-height: 0.92;
+    font-weight: 760;
+    font-size: clamp(2.7rem, 1.1rem + 6.6vw, 6.8rem);
+    line-height: 0.96;
     letter-spacing: -0.045em;
   }
-  .t-lg {
-    font-weight: 350;
-    font-size: clamp(2.2rem, 1.1rem + 3.8vw, 5.2rem);
+  .t-xl {
+    font-weight: 740;
+    font-size: clamp(2.4rem, 1.35rem + 4.4vw, 5.2rem);
     line-height: 0.98;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.042em;
+  }
+  .t-lg {
+    font-weight: 720;
+    font-size: clamp(2.1rem, 1.4rem + 2.8vw, 3.9rem);
+    line-height: 1.02;
+    letter-spacing: -0.038em;
   }
   .t-md {
-    font-weight: 380;
-    font-size: clamp(1.65rem, 1.05rem + 1.9vw, 2.9rem);
-    line-height: 1.1;
+    font-weight: 680;
+    font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.3rem);
+    line-height: 1.12;
     letter-spacing: -0.03em;
-    text-wrap: pretty;
   }
   .t-sm {
-    font-weight: 500;
-    font-size: clamp(1.3rem, 1.05rem + 0.8vw, 1.85rem);
-    line-height: 1.15;
-    letter-spacing: -0.025em;
+    font-weight: 660;
+    font-size: clamp(1.2rem, 1.1rem + 0.35vw, 1.45rem);
+    line-height: 1.18;
+    letter-spacing: -0.022em;
   }
   .em {
     font-weight: 800;
-    font-variation-settings: "wdth" 88;
-    letter-spacing: -0.035em;
   }
 
-  /* Pills. The accent one is a little key: a deeper orange lip underneath that it presses into. */
+  /* Speech bubble: a rounded label with a small tail, in any surface colour. */
+  .bubble {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+    border-radius: 0.8rem;
+    padding: 0.45rem 0.8rem;
+    background-color: var(--color-card);
+    color: var(--color-text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .bubble::after {
+    content: "";
+    position: absolute;
+    top: calc(100% - 1px);
+    left: 0.9rem;
+    width: 0.8rem;
+    height: 0.6rem;
+    background-color: inherit;
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+  }
+  .bubble-end::after {
+    left: auto;
+    right: 0.9rem;
+    clip-path: polygon(0 0, 100% 0, 100% 100%);
+  }
+
+  /* The closing panel is one big speech bubble. */
+  .panel-tail::after {
+    content: "";
+    position: absolute;
+    top: calc(100% - 1px);
+    left: 4rem;
+    width: 3rem;
+    height: 2.25rem;
+    background-color: var(--color-vermilion);
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+  }
+
+  /* A row you can swipe, with no scrollbar. */
+  .swipe {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  /* The first card lines up with the page column; the rest run off the edge of the screen. */
+  .swipe-frame {
+    --edge: max(16px, calc((100vw - 1360px) / 2 + 40px));
+    padding-inline: var(--edge);
+    scroll-padding-inline: var(--edge);
+  }
+  @media (min-width: 768px) {
+    .swipe-frame {
+      --edge: max(40px, calc((100vw - 1360px) / 2 + 40px));
+    }
+  }
+  .swipe::-webkit-scrollbar {
+    display: none;
+  }
+  .swipe > * {
+    flex: none;
+    scroll-snap-align: start;
+  }
+
+  /* Pills: ink is the main action, outline the second, white on coloured panels. */
   .pill {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.6rem;
+    min-height: 3rem;
     border-radius: 9999px;
-    padding: 0.85rem 1.45rem;
-    font-size: 0.9rem;
-    font-weight: 500;
+    padding: 0.7rem 1.5rem;
+    font-size: 0.98rem;
+    font-weight: 600;
+    line-height: 1.2;
     transition:
       background-color 160ms var(--ease-out),
       color 160ms var(--ease-out),
       border-color 160ms var(--ease-out),
-      transform 160ms var(--ease-out),
-      box-shadow 160ms var(--ease-out);
+      transform 160ms var(--ease-out);
+  }
+  .pill:active {
+    transform: scale(0.98);
+  }
+  .pill-ink {
+    background: var(--color-text);
+    color: var(--color-card);
+  }
+  .pill-ink:hover {
+    background: var(--color-vermilion);
+    color: var(--color-ink);
   }
   .pill-accent {
-    background: var(--vermilion);
-    color: var(--on-accent);
-    box-shadow:
-      0 4px 0 0 var(--vermilion-deep),
-      inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    background: var(--color-vermilion);
+    color: var(--color-ink);
   }
   .pill-accent:hover {
-    background: #ff6a49;
-    transform: translateY(-1px);
-    box-shadow:
-      0 5px 0 0 var(--vermilion-deep),
-      inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    background: var(--color-vermilion-hi);
   }
-  .pill-accent:active {
-    transform: translateY(3px);
-    box-shadow:
-      0 1px 0 0 var(--vermilion-deep),
-      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  .pill-white {
+    background: var(--color-card);
+    color: var(--color-text);
+  }
+  .pill-white:hover {
+    background: var(--color-text);
+    color: var(--color-card);
   }
   .pill-ghost {
-    border: 1px solid var(--line);
-    color: var(--text);
-    background: rgba(20, 20, 22, 0.5);
+    border: 1.5px solid var(--color-text);
+    color: var(--color-text);
   }
   .pill-ghost:hover {
-    border-color: var(--text-soft);
+    background: var(--color-text);
+    color: var(--color-card);
+  }
+  /* Round icon button, 48px so thumbs can't miss. */
+  .round {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 9999px;
+    background: var(--color-text);
+    color: var(--color-card);
+    transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+  }
+  .round:hover {
+    background: var(--color-vermilion);
+    color: var(--color-ink);
+  }
+  .round:disabled {
+    background: var(--color-line);
+    color: var(--color-dim);
   }
   .chip {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    border: 1px solid var(--line);
     border-radius: 9999px;
-    padding: 0.4rem 0.8rem;
-    font-size: 0.78rem;
-    color: var(--text-soft);
-    background: rgba(20, 20, 22, 0.6);
+    padding: 0.35rem 0.75rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--color-text);
+    background: rgb(255 255 255 / 0.65);
   }
 
   /* Underline that draws in from the left on hover. */
@@ -389,7 +430,7 @@ body::after {
     background-size: 100% 1px;
   }
   .u-line-static {
-    background-image: linear-gradient(var(--line), var(--line));
+    background-image: linear-gradient(var(--color-line), var(--color-line));
     background-size: 100% 1px;
     background-position: 0 100%;
     background-repeat: no-repeat;
@@ -410,15 +451,38 @@ body::after {
   }
 
   .link-soft {
-    color: var(--text-soft);
+    color: var(--color-soft);
     transition: color 300ms ease;
   }
   .link-soft:hover {
-    color: var(--text);
+    color: var(--color-text);
   }
 
   .hairline {
-    border-color: var(--line);
+    border-color: var(--color-line);
+  }
+}
+
+/* Photo columns in the closing panel slide past each other as you scroll. Browsers without scroll
+   timelines simply show them still. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .drift-up,
+    .drift-down {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+    .drift-down {
+      animation-direction: reverse;
+    }
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateY(8%);
+  }
+  to {
+    transform: translateY(-16%);
   }
 }
 
@@ -431,8 +495,7 @@ body::after {
   .arrow,
   .group:hover .arrow,
   .pill:hover .arrow,
-  .pill-accent:hover,
-  .pill-accent:active {
+  .pill:active {
     transition: none;
     transform: none;
   }

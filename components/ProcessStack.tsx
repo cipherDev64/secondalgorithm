@@ -7,15 +7,14 @@ import { processLabels } from "@/content/pages";
 type Step = { title: string; text: string; timeline: string };
 
 function Card({ step, i, total, progress }: { step: Step; i: number; total: number; progress: MotionValue<number> }) {
-  // Each card swings up from the floor as it arrives, then leans back and darkens as the next ones land on it.
+  // Each card shrinks and darkens a little as the cards after it slide over it.
   const start = i / total;
   const scale = useTransform(progress, [start, 1], [1, 1 - (total - i - 1) * 0.045]);
   const dim = useTransform(progress, [start, 1], [0, (total - i - 1) * 0.12]);
-  const rotateX = useTransform(progress, [(i - 1) / total, start, 1], [i ? -48 : 0, 0, (total - i - 1) * 3]);
   return (
-    <li className="sticky h-[78svh]" style={{ top: `calc(10svh + ${i * 28}px)` }}>
+    <div className="sticky h-[78svh]" style={{ top: `calc(10svh + ${i * 28}px)` }}>
       <motion.article
-        style={{ scale, rotateX, transformPerspective: 1400 }}
+        style={{ scale }}
         className="relative flex h-[66svh] origin-top flex-col justify-between overflow-hidden rounded-[20px] border hairline bg-card p-6 md:p-12"
       >
         <motion.div aria-hidden="true" style={{ opacity: dim }} className="pointer-events-none absolute inset-0 bg-base" />
@@ -37,7 +36,7 @@ function Card({ step, i, total, progress }: { step: Step; i: number; total: numb
           <p className="text-base leading-relaxed text-soft md:text-lg">{step.text}</p>
         </div>
       </motion.article>
-    </li>
+    </div>
   );
 }
 
@@ -48,7 +47,9 @@ export function ProcessStack({ steps }: { steps: Step[] }) {
   return (
     <ol ref={ref} className="relative">
       {steps.map((s, i) => (
-        <Card key={s.title} step={s} i={i} total={steps.length} progress={scrollYProgress} />
+        <li key={s.title}>
+          <Card step={s} i={i} total={steps.length} progress={scrollYProgress} />
+        </li>
       ))}
     </ol>
   );

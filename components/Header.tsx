@@ -2,156 +2,128 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, useMotionValueEvent, useScroll } from "motion/react";
-import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import { ui } from "@/content/pages";
 import { nav, site } from "@/content/site";
-import { Clock } from "./Clock";
 import { Logo } from "./Logo";
 import { ease } from "./Motion";
 
-const spring = { type: "spring", stiffness: 380, damping: 34 } as const;
-
-function NavPills({ id, active }: { id: string; active: string | null }) {
-  const [hovered, setHovered] = useState<string | null>(null);
-  const lit = hovered ?? active;
-  return (
-    <ul
-      onMouseLeave={() => setHovered(null)}
-      className="flex items-center gap-0.5 rounded-full border hairline bg-card p-1"
-    >
-      {nav.map((item) => (
-        <li key={item.href} className="relative">
-          {lit === item.href && (
-            <motion.span
-              layoutId={id}
-              transition={spring}
-              aria-hidden="true"
-              className={`absolute inset-0 rounded-full ${hovered && hovered !== active ? "bg-card-hi" : "bg-text"}`}
-            />
-          )}
-          <Link
-            href={item.href}
-            aria-current={active === item.href ? "location" : undefined}
-            onMouseEnter={() => setHovered(item.href)}
-            onFocus={() => setHovered(item.href)}
-            onBlur={() => setHovered(null)}
-            className={`relative block rounded-full px-3 py-2 text-[0.8rem] font-medium transition-colors duration-300 md:px-4 md:text-[0.84rem] ${
-              lit === item.href && !(hovered && hovered !== active) ? "text-[#0b0b0c]" : "text-soft hover:text-text"
-            }`}
-          >
-            {item.label}
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-// Navigation in three parts:
-// - a status strip with live Bengaluru time and the response promise, which folds away once you scroll;
-// - a bar with the logo, a pill nav whose highlight follows the section you're reading, and Book a call;
-// - on phones the pill nav moves to a dock at the bottom of the screen, within thumb reach.
+// One floating bar: logo, links, Book a call. Below the lg breakpoint the links fold into a menu that opens under the bar.
 export function Header() {
   const pathname = usePathname();
-  const { scrollY } = useScroll();
-  const [compact, setCompact] = useState(false);
+  const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
+  const bar = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
 
-  useMotionValueEvent(scrollY, "change", (y) => setCompact(y > 40));
-
-  // Scroll spy: the section crossing the middle of the screen is the active one.
+  // The section crossing the middle of the screen is the current one.
   useEffect(() => {
-    if (pathname !== "/") {
-      setActive(null);
-      return;
-    }
-    const ids = [...nav.map((n) => n.href.split("#")[1]), "contact", "top"];
-    const els = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
+    setOpen(false);
+    setActive(null);
+    if (pathname !== "/") return;
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("main section"));
     const io = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) {
-          if (!e.isIntersecting) continue;
-          const hit = nav.find((n) => n.href === `/#${e.target.id}`);
-          setActive(hit ? hit.href : null);
-        }
+        for (const e of entries) if (e.isIntersecting) setActive(nav.find((n) => n.href === `/#${e.target.id}`)?.href ?? null);
       },
       { rootMargin: "-50% 0px -50% 0px" },
     );
-    els.forEach((el) => io.observe(el));
+    sections.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, [pathname]);
 
+  // Escape or a tap outside closes the menu; Escape puts focus back on the button.
+  useEffect(() => {
+    if (!open) return;
+    const key = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      toggle.current?.focus();
+    };
+    const outside = (e: PointerEvent) => {
+      if (!bar.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const close = () => setOpen(false);
+    document.addEventListener("keydown", key);
+    document.addEventListener("pointerdown", outside);
+    wide.addEventListener("change", close);
+    return () => {
+      document.removeEventListener("keydown", key);
+      document.removeEventListener("pointerdown", outside);
+      wide.removeEventListener("change", close);
+    };
+  }, [open]);
+
   return (
-    <>
-      <motion.header
-        initial={{ y: -24, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.9, ease }}
-        className="fixed inset-x-0 top-0 z-50"
-      >
-        <motion.div
-          aria-hidden="true"
-          animate={{ opacity: compact ? 1 : 0 }}
-          transition={{ duration: 0.5 }}
-          className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-base via-base/75 to-transparent"
-        />
-
-        <motion.div
-          initial={false}
-          animate={{ height: compact ? 0 : 34, opacity: compact ? 0 : 1 }}
-          transition={{ duration: 0.5, ease }}
-          className="relative hidden overflow-hidden border-b hairline md:block"
-        >
-          <div className="frame label flex h-[34px] items-center justify-between gap-6 text-soft">
-            <p className="flex items-center gap-2.5">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-vermilion" />
-              {site.location.split(",")[0]}
-              <span className="text-text">
-                <Clock timeZone={site.timezone} /> IST
-              </span>
-            </p>
-            <a href={site.links.email} className="link-soft hidden normal-case tracking-normal lg:block text-[0.78rem]">
-              {site.emailAddress}
+    <header ref={bar} className="fixed inset-x-0 top-3 z-50 mx-auto w-full max-w-5xl px-3 md:top-4">
+      <nav aria-label="Main" className="rounded-panel bg-card shadow-lift">
+        <ul className="flex h-16 items-center gap-1 pr-2 pl-4 md:pl-5">
+          <li className="mr-auto">
+            <Link href="/" className="flex min-h-12 items-center gap-2.5" aria-label={`${site.name}, home`} onClick={() => setOpen(false)}>
+              <Logo size={30} priority />
+              <span className="font-display text-lg font-bold tracking-tight whitespace-nowrap">{site.name}</span>
+            </Link>
+          </li>
+          {nav.map((item) => (
+            <li key={item.href} className="hidden lg:block">
+              <Link
+                href={item.href}
+                aria-current={active === item.href ? "location" : undefined}
+                className={`block rounded-full px-3.5 py-2.5 text-sm font-medium transition-colors duration-200 hover:bg-card-hi ${active === item.href ? "bg-card-hi" : ""}`}
+              >
+                {item.label}
+              </Link>
+            </li>
+          ))}
+          <li className="ml-3 hidden sm:block">
+            <a href={site.links.bookCall} target="_blank" rel="noopener noreferrer" className="pill pill-ink">
+              {ui.bookCall}
             </a>
-            <p>
-              {ui.response} · <span className="text-text">{site.responseTime}</span>
-            </p>
-          </div>
-        </motion.div>
-
-        <div className="frame relative grid h-16 grid-cols-[1fr_auto] items-center gap-4 md:h-[72px] md:grid-cols-[1fr_auto_1fr]">
-          <Link href="/" className="group flex items-center gap-3 justify-self-start" aria-label={`${site.name}, home`}>
-            <motion.span whileHover={{ rotate: -90 }} transition={{ duration: 0.8, ease }} className="inline-flex">
-              <Logo size={28} priority />
-            </motion.span>
-            <span className="display text-[1.02rem] font-semibold tracking-[-0.02em] whitespace-nowrap md:max-lg:sr-only">{site.name}</span>
-          </Link>
-
-          <nav aria-label="Main" className="hidden md:block">
-            <NavPills id="nav-top" active={active} />
-          </nav>
-
-          <a
-            href={site.links.bookCall}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="pill pill-accent justify-self-end !px-4 !py-2.5 text-[0.84rem]"
-          >
-            {ui.bookCall} <span aria-hidden="true" className="arrow arrow-ne">↗</span>
-          </a>
-        </div>
-      </motion.header>
-
-      <motion.nav
-        aria-label="Main"
-        initial={{ y: 80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 1.1, ease, delay: 0.6 }}
-        className="fixed inset-x-0 bottom-4 z-50 flex justify-center px-3 md:hidden"
-      >
-        <NavPills id="nav-dock" active={active} />
-      </motion.nav>
-    </>
+          </li>
+          <li className="ml-1 lg:hidden">
+            <button
+              ref={toggle}
+              type="button"
+              className="round"
+              aria-expanded={open}
+              aria-controls="site-menu"
+              aria-label={open ? ui.close : ui.menu}
+              onClick={() => setOpen((v) => !v)}
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6 fill-none stroke-current" strokeWidth={2} strokeLinecap="round">
+                <path d={open ? "M6 6l12 12M18 6L6 18" : "M4 9h16M4 15h16"} />
+              </svg>
+            </button>
+          </li>
+        </ul>
+        <AnimatePresence initial={false}>
+          {open && (
+            <motion.ul
+              id="site-menu"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.3, ease }}
+              className="max-h-[calc(100dvh-7rem)] overflow-y-auto px-4 lg:hidden"
+            >
+              {nav.map((item) => (
+                <li key={item.href} className="border-t hairline">
+                  <Link href={item.href} onClick={() => setOpen(false)} className="t-md flex min-h-14 items-center justify-between py-3">
+                    {item.label} <span aria-hidden="true" className="text-vermilion-deep">→</span>
+                  </Link>
+                </li>
+              ))}
+              <li className="py-4 sm:hidden">
+                <a href={site.links.bookCall} target="_blank" rel="noopener noreferrer" className="pill pill-accent w-full">
+                  {ui.bookCall}
+                </a>
+              </li>
+            </motion.ul>
+          )}
+        </AnimatePresence>
+      </nav>
+    </header>
   );
 }

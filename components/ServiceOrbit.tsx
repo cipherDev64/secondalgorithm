@@ -5,23 +5,18 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { ui } from "@/content/pages";
 import type { Service } from "@/content/services";
-import { scene, useStageOn } from "@/lib/scene";
 import { Icon } from "./Icons";
 import { Logo } from "./Logo";
 import { ease } from "./Motion";
-import { Tilt } from "./Tilt";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
 // Services as a list beside an orbit: the studio in the middle, one node per service.
 // The row you hover (or the one passing the middle of the screen) lights its node, and a pulse runs
-// out along the spoke to it. When the 3D stage is on, a solid object for that
-// service turns in the middle of the ring instead of the spokes and logo.
+// out along the spoke to it.
 export function ServiceOrbit({ services }: { services: Service[] }) {
   const [active, setActive] = useState(0);
   const hovering = useRef(false);
-  const staged = useStageOn();
-  useEffect(() => scene.setService(active), [active]);
   const rows = useRef<(HTMLLIElement | null)[]>([]);
 
   useEffect(() => {
@@ -46,7 +41,6 @@ export function ServiceOrbit({ services }: { services: Service[] }) {
   return (
     <div className="grid gap-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-20">
       <ul
-       
         onMouseLeave={() => (hovering.current = false)}
         className="border-t hairline"
       >
@@ -94,14 +88,12 @@ export function ServiceOrbit({ services }: { services: Service[] }) {
 
       <div aria-hidden="true" className="hidden lg:block">
         <div className="sticky top-32">
-          <Tilt className="mx-auto w-full max-w-[500px]" max={14}>
-          <div className="relative aspect-square w-full [transform-style:preserve-3d]">
-            {staged && <div data-stage="services" className="absolute inset-[23%]" />}
-            <div className="absolute inset-0 [transform-style:preserve-3d]">
+          <div className="relative mx-auto aspect-square w-full max-w-[500px]">
+            <div className="absolute inset-0">
               <svg viewBox="0 0 100 100" className="absolute inset-0 size-full overflow-visible">
                 <circle cx="50" cy="50" r="39" fill="none" stroke="#2a2a2e" strokeWidth="0.25" strokeDasharray="0.8 1.2" />
-                {!staged && <circle cx="50" cy="50" r="24" fill="none" stroke="#2a2a2e" strokeWidth="0.2" />}
-                {!staged && services.map((svc, i) => {
+                <circle cx="50" cy="50" r="24" fill="none" stroke="#2a2a2e" strokeWidth="0.2" />
+                {services.map((svc, i) => {
                   const p = node(i);
                   const on = i === active;
                   return (
@@ -117,8 +109,8 @@ export function ServiceOrbit({ services }: { services: Service[] }) {
                 return (
                   <div
                     key={svc.slug}
-                    className="absolute transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                    style={{ left: `${p.x}%`, top: `${p.y}%`, transform: `translate(-50%, -50%) translateZ(${on ? 70 : 26}px)` }}
+                    className="absolute -translate-x-1/2 -translate-y-1/2"
+                    style={{ left: `${p.x}%`, top: `${p.y}%` }}
                   >
                     <div
                       onMouseEnter={() => setActive(i)}
@@ -132,13 +124,10 @@ export function ServiceOrbit({ services }: { services: Service[] }) {
                 );
               })}
             </div>
-            {!staged && (
-              <div className="absolute top-1/2 left-1/2 grid size-[30%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border hairline bg-base">
-                <Logo size={56} />
-              </div>
-            )}
+            <div className="absolute top-1/2 left-1/2 grid size-[30%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border hairline bg-base">
+              <Logo size={56} />
+            </div>
           </div>
-          </Tilt>
           <div className="mx-auto mt-6 min-h-[4.5rem] max-w-[420px] text-center">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div

@@ -52,7 +52,7 @@ function WheelName({ c, i, p }: { c: WorkCase; i: number; p: MotionValue<number>
 }
 
 // The three cases on a scroll wheel. While the section is pinned, scrolling turns the wheel: the name
-// at the centre turns heavy and bright, and a three-sided prism beside it rolls round to its photo. Phones get plain cards.
+// at the centre turns heavy and bright, and its photo wipes in beside it. Phones get plain cards.
 export function CaseWheel({
   cases,
   index,
@@ -73,7 +73,6 @@ export function CaseWheel({
   const [active, setActive] = useState(0);
   useMotionValueEvent(p, "change", (v) => setActive(Math.min(cases.length - 1, Math.max(0, Math.round(v)))));
   const bar = useTransform(scrollYProgress, [0.06, 0.9], [0, 1]);
-  const turnPrism = useTransform(p, (v) => `translateZ(-28.87cqh) rotateX(${v * 120}deg)`);
   const c = cases[active];
 
   return (
@@ -104,18 +103,35 @@ export function CaseWheel({
                 <WheelName key={w.slug} c={w} i={i} p={p} />
               ))}
             </div>
+            {/* Static fades at the top and bottom edges (cheaper than masking moving text) */}
+            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-base to-transparent" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-base to-transparent" />
           </div>
 
           <div className="hidden min-h-0 flex-col justify-center md:col-start-2 md:row-span-2 md:row-start-1 md:flex">
-            <Link href={`/work/${c.slug}`} data-cursor={ui.cursorView} tabIndex={-1} aria-hidden="true" className="prism relative block h-[min(50svh,480px)] w-full">
-              {/* The prism turns with the wheel. It sits back by its own depth so the near face is life size. */}
-              <motion.div style={{ transform: turnPrism }} className="prism-body will-change-transform">
-                {cases.map((w, i) => (
-                  <div key={w.slug} className="prism-face bg-card" style={{ "--i": i } as React.CSSProperties}>
-                    <Image src={w.cover.src} alt="" fill sizes="(min-width: 1440px) 620px, 44vw" className="object-cover" />
-                  </div>
-                ))}
-              </motion.div>
+            <Link href={`/work/${c.slug}`} data-cursor={ui.cursorView} tabIndex={-1} aria-hidden="true" className="relative block h-[min(50svh,480px)] w-full overflow-hidden rounded-[18px] bg-card">
+              {/* Wipe between photos with two opposing slides (outer frame in, inner photo back), all transforms */}
+              {cases.map((w, i) => {
+                const pos = i === active ? 0 : i < active ? -1 : 1;
+                return (
+                  <motion.div
+                    key={w.slug}
+                    initial={false}
+                    animate={{ y: `${pos * 100}%` }}
+                    transition={{ duration: 1, ease }}
+                    className="absolute inset-0 overflow-hidden will-change-transform"
+                  >
+                    <motion.div
+                      initial={false}
+                      animate={{ y: `${pos * -70}%`, scale: pos ? 1.12 : 1 }}
+                      transition={{ duration: 1, ease }}
+                      className="absolute inset-0 will-change-transform"
+                    >
+                      <Image src={w.cover.src} alt="" fill sizes="(min-width: 1440px) 620px, 44vw" className="object-cover" />
+                    </motion.div>
+                  </motion.div>
+                );
+              })}
             </Link>
             <div className="relative mt-6 min-h-[9rem]">
               <AnimatePresence mode="wait" initial={false}>

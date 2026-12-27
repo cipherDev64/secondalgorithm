@@ -1,8 +1,11 @@
 "use client";
 
+import { VStack } from "@astryxdesign/core/Stack";
 import { motion } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
-import { Tilt } from "./Tilt";
+import { sections } from "@/content/home";
+import { Icon } from "./Icons";
+import { SectionHead } from "./SectionHead";
 
 const COLS = 13;
 const ROWS = 9;
@@ -54,9 +57,8 @@ function build(phrases: string[]) {
   return { grid, placed };
 }
 
-// The studio in brief, as a word search: hover a phrase and an outline fades in round its word in the
-// grid. Words you have found stay a shade lighter. The found word lifts off the grid, and the
-// grid leans toward the pointer.
+// The studio in brief, as a word search. Tap, hover or tab to a phrase and an outline fades in round its
+// word in the grid. Words you have found stay highlighted.
 export function WordSearch({ phrases }: { phrases: string[] }) {
   const { grid, placed } = useMemo(() => build(phrases), [phrases]);
   const [active, setActive] = useState(0);
@@ -80,67 +82,64 @@ export function WordSearch({ phrases }: { phrases: string[] }) {
   const p = placed[active];
 
   return (
-    <section aria-label="The studio in brief" className="frame py-24 md:py-36">
-      <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-20">
+    <section aria-labelledby="brief-heading" className="frame py-16 md:py-28">
+      <SectionHead id="brief-heading" {...sections.brief} />
+      <VStack as="article" className="mt-10 gap-8 rounded-panel bg-card p-5 shadow-soft md:mt-14 md:p-10 lg:grid lg:grid-cols-2 lg:items-center lg:gap-16">
         <ol className="order-2 lg:order-1">
           {phrases.map((phrase, i) => (
-            <li
-              key={phrase}
-              onMouseEnter={() => setActive(i)}
-              className="grid cursor-default grid-cols-[2.5rem_1fr] items-baseline border-b hairline py-4 first:border-t"
-            >
-              <span className={`label transition-colors duration-200 ${i === active ? "text-vermilion" : "text-dim"}`}>
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span
-                className={`t-sm transition-[color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  i === active ? "translate-x-2 text-text" : "text-dim"
-                }`}
+            <li key={phrase} className="border-b hairline last:border-b-0">
+              <button
+                type="button"
+                aria-pressed={i === active}
+                onClick={() => setActive(i)}
+                onFocus={() => setActive(i)}
+                onMouseEnter={() => setActive(i)}
+                className="flex min-h-12 w-full items-center gap-4 py-3 text-left"
               >
-                {phrase}
-              </span>
+                <span
+                  aria-hidden="true"
+                  className={`grid size-6 shrink-0 place-items-center rounded-full transition-colors duration-200 ${
+                    i === active ? "bg-vermilion text-ink" : found.has(i) ? "bg-text text-card" : "bg-card-hi text-transparent"
+                  }`}
+                >
+                  <Icon name="check" className="size-3.5" />
+                </span>
+                <span className={`t-sm transition-colors duration-200 ${i === active ? "text-text" : "text-dim"}`}>{phrase}</span>
+              </button>
             </li>
           ))}
         </ol>
 
-        <div aria-hidden="true" className="relative order-1 select-none lg:order-2">
-          <Tilt max={16}>
-          <div className="relative grid [transform-style:preserve-3d]" style={{ gridTemplateColumns: `repeat(${COLS}, minmax(0, 1fr))` }}>
-            {grid.flatMap((row, r) =>
-              row.map((ch, c) => {
-                const s = cellState(r, c);
-                return (
-                  <span
-                    key={`${r}-${c}`}
-                    data-glyph={ch}
-                    style={{ transitionDelay: s === 2 && p ? `${(p.down ? r - p.r : c - p.c) * 28}ms` : undefined }}
-                    className={`grid aspect-square place-items-center text-[clamp(0.8rem,0.55rem+1vw,1.35rem)] transition-[color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${s === 2 ? "[transform:translateZ(54px)]" : ""} ${
-                      s === 2 ? "display font-medium text-text" : s === 1 ? "font-medium text-[#77736d]" : "text-[#3d3b38]"
-                    }`}
-                  />
-                );
-              }),
-            )}
-            {p && (
-              <motion.span
-                key={active}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                style={{
-                  left: `${(p.c / COLS) * 100}%`,
-                  top: `${(p.r / ROWS) * 100}%`,
-                  width: `${((p.down ? 1 : p.word.length) / COLS) * 100}%`,
-                  height: `${((p.down ? p.word.length : 1) / ROWS) * 100}%`,
-                  z: 40,
-                }}
-                className="pointer-events-none absolute rounded-full border-[1.5px] border-vermilion bg-vermilion/10"
-              />
-            )}
-          </div>
-          </Tilt>
-        </div>
-      </div>
+        <figure aria-hidden="true" className="relative order-1 grid grid-cols-13 rounded-tile bg-sun p-3 select-none sm:p-5 lg:order-2">
+          {grid.flatMap((row, r) =>
+            row.map((ch, c) => {
+              const s = cellState(r, c);
+              return (
+                <span
+                  key={`${r}-${c}`}
+                  data-glyph={ch}
+                  className={`relative z-10 grid aspect-square place-items-center font-display text-sm transition-colors duration-200 sm:text-xl ${
+                    s === 2 ? "font-extrabold text-ink" : s === 1 ? "font-bold text-ink" : "text-soft"
+                  }`}
+                />
+              );
+            }),
+          )}
+          {p && (
+            <motion.span
+              key={active}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              style={{
+                gridColumn: `${p.c + 1} / span ${p.down ? 1 : p.word.length}`,
+                gridRow: `${p.r + 1} / span ${p.down ? p.word.length : 1}`,
+              }}
+              className="pointer-events-none absolute inset-0 rounded-full bg-vermilion"
+            />
+          )}
+        </figure>
+      </VStack>
     </section>
   );
 }

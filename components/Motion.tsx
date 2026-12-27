@@ -3,12 +3,10 @@
 import Image from "next/image";
 import Lenis from "lenis";
 import {
-  AnimatePresence,
   MotionConfig,
   motion,
   useReducedMotion,
   useScroll,
-  useSpring,
   useTransform,
   type MotionValue,
 } from "motion/react";
@@ -23,23 +21,10 @@ const spring = { type: "spring", stiffness: 260, damping: 26, mass: 0.6 } as con
 function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const lenis = new Lenis({ lerp: 0.09, anchors: { offset: -40 }, autoRaf: true });
+    const lenis = new Lenis({ lerp: 0.09, anchors: { offset: -110 }, autoRaf: true });
     return () => lenis.destroy();
   }, []);
   return null;
-}
-
-// Hairline along the top that fills as the page scrolls.
-function ScrollProgress() {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 30, restDelta: 0.001 });
-  return (
-    <motion.div
-      aria-hidden="true"
-      style={{ scaleX }}
-      className="fixed inset-x-0 top-0 z-[80] h-px origin-left bg-vermilion"
-    />
-  );
 }
 
 // reducedMotion="user" turns transform animations off for people who ask for less motion.
@@ -47,7 +32,6 @@ export function MotionProvider({ children }: { children: ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
       <SmoothScroll />
-      <ScrollProgress />
       {children}
     </MotionConfig>
   );
@@ -66,7 +50,7 @@ const tags = {
   span: motion.span,
 };
 
-// Swing up from below and fade in as an element scrolls into view. `hero` plays on load without the fade so the LCP paints at once.
+// Fades and rises a little as it scrolls into view. `hero` plays on load without the fade so the LCP paints at once.
 export function Reveal({
   as = "div",
   id,
@@ -100,56 +84,38 @@ export function Reveal({
     <Tag
       id={id}
       className={className}
-      style={{ transformPerspective: 1100 }}
-      initial={{ opacity: 0, y: 70, rotateX: -32 }}
-      whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -8% 0px" }}
-      transition={{ duration: 1.1, ease, delay }}
+      transition={{ duration: 0.7, ease, delay }}
     >
       {children}
     </Tag>
   );
 }
 
-// Heading whose words flip up into place, one after another, like a split-flap board. The whole heading is set one way: the
-// only accented word on the site is the hero's.
+// Section heading: each line fades and rises as it scrolls into view.
 export function SplitHeading({
   text,
   id,
   className,
   as = "h2",
 }: {
-  text: string;
+  text: string | string[];
   id?: string;
   className?: string;
   as?: "h2" | "h3" | "p";
 }) {
-  const Tag = tags[as];
+  const lines = Array.isArray(text) ? text : [text];
   return (
-    <Tag
-      id={id}
-      className={className}
-      aria-label={text}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      transition={{ staggerChildren: 0.07 }}
-    >
-      {text.split(" ").map((word, i) => (
-        <span key={i} aria-hidden="true">
-          <span className="rise-mask">
-            <motion.span
-              className="inline-block origin-bottom"
-              style={{ transformPerspective: 600 }}
-              variants={{ hidden: { y: "110%", rotateX: -88 }, show: { y: "0%", rotateX: 0 } }}
-              transition={{ duration: 1.1, ease }}
-            >
-              {word}
-            </motion.span>
-          </span>{" "}
+    <Reveal as={as} id={id} className={className}>
+      {lines.map((line, i) => (
+        <span key={line} className="md:block">
+          {line}
+          {i < lines.length - 1 ? " " : ""}
         </span>
       ))}
-    </Tag>
+    </Reveal>
   );
 }
 
@@ -168,15 +134,15 @@ export function PhotoFrame({
   rounded?: boolean;
 }) {
   return (
-    <div className={`relative overflow-hidden bg-card ${rounded ? "rounded-[16px]" : ""} ${className}`}>
+    <div className={`relative overflow-hidden bg-card ${rounded ? "rounded-tile" : ""} ${className}`}>
       <Image src={photo.src} alt={photo.alt} fill sizes={sizes} priority={priority} className="object-cover" />
     </div>
   );
 }
 
 function Word({ word, range, progress }: { word: string; range: [number, number]; progress: MotionValue<number> }) {
-  // Dim grey to white: the dim state still passes WCAG AA on the dark base.
-  const color = useTransform(progress, range, ["#8f8b85", "#fffcf7"]);
+  // Grey to ink: the grey state still passes WCAG AA on the light base.
+  const color = useTransform(progress, range, ["#6b665e", "#141414"]);
   return <motion.span style={{ color }}>{word} </motion.span>;
 }
 
@@ -196,11 +162,11 @@ export function WordReveal({ text, className }: { text: string; className?: stri
   );
 }
 
-// Accessible accordion row: a real button, aria-expanded, and a smooth open/close.
-export function FaqItem({ q, a, id, n }: { q: string; a: string; id: string; n: number }) {
-  const [open, setOpen] = useState(false);
+// Accessible accordion card: a real button, aria-expanded, and a smooth open and close.
+export function FaqItem({ q, a, id, defaultOpen = false }: { q: string; a: string; id: string; defaultOpen?: boolean }) {
+  const [open, setOpen] = useState(defaultOpen);
   return (
-    <div className="border-b hairline">
+    <li className="rounded-tile bg-card">
       <h3>
         <button
           type="button"
@@ -208,45 +174,28 @@ export function FaqItem({ q, a, id, n }: { q: string; a: string; id: string; n: 
           aria-controls={`${id}-panel`}
           id={`${id}-button`}
           onClick={() => setOpen((v) => !v)}
-          className="group grid w-full grid-cols-[2.5rem_1fr_auto] items-baseline gap-4 py-7 text-left md:grid-cols-[4rem_1fr_auto]"
+          className="t-sm flex w-full items-center justify-between gap-5 rounded-tile px-5 py-5 text-left md:px-7 md:py-6"
         >
-          <span className="label text-dim">{String(n).padStart(2, "0")}</span>
-          <span className="t-sm transition-colors duration-200 group-hover:text-soft">
-            {q}
-          </span>
-          <span aria-hidden="true" className="relative block size-4 self-center">
-            <span className="absolute top-1/2 left-0 h-px w-4 bg-text" />
-            <motion.span
-              animate={{ rotate: open ? 0 : 90 }}
-              transition={spring}
-              className="absolute top-1/2 left-0 h-px w-4 bg-text"
-            />
+          {q}
+          <span
+            aria-hidden="true"
+            className={`relative grid size-9 shrink-0 place-items-center rounded-full transition-colors duration-200 ${open ? "bg-vermilion text-ink" : "bg-card-hi text-text"}`}
+          >
+            <span className="absolute h-0.5 w-3.5 rounded-full bg-current" />
+            <motion.span animate={{ rotate: open ? 0 : 90 }} transition={spring} className="absolute h-0.5 w-3.5 rounded-full bg-current" />
           </span>
         </button>
       </h3>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            id={`${id}-panel`}
-            role="region"
-            aria-labelledby={`${id}-button`}
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.6, ease }}
-            className="overflow-hidden"
-          >
-            <motion.p
-              initial={{ y: -10 }}
-              animate={{ y: 0 }}
-              transition={{ duration: 0.6, ease }}
-              className="max-w-xl pb-8 pl-[calc(2.5rem+1rem)] leading-relaxed text-soft md:pl-[calc(4rem+1rem)]"
-            >
-              {a}
-            </motion.p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+      <motion.section
+        id={`${id}-panel`}
+        aria-labelledby={`${id}-button`}
+        initial={false}
+        animate={open ? { height: "auto", opacity: 1, visibility: "visible" } : { height: 0, opacity: 0, transitionEnd: { visibility: "hidden" } }}
+        transition={{ duration: 0.35, ease }}
+        className="overflow-hidden"
+      >
+        <p className="max-w-2xl px-5 pb-6 leading-relaxed text-soft md:px-7 md:pb-7">{a}</p>
+      </motion.section>
+    </li>
   );
 }
