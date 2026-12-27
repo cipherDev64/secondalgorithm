@@ -21,7 +21,7 @@ export const privacy: LegalDoc = {
   intro:
     "This page covers this website, the calls you book with us, the emails you send us, and the data we handle while working on your project. “We” means Second Algorithm, an independent digital studio in Bengaluru, India.",
   short: [
-    "This website has no contact form, no analytics, no advertising trackers and no cookies of ours.",
+    "This website has no contact form, no advertising trackers and no cookies of ours. We only see overall visitor counts.",
     "We only learn who you are if you email us, book a call, or hire us.",
     "We never sell your data or share it for anyone else’s marketing.",
     "Your customers’ data belongs to you. We use it only to do the work you asked for.",
@@ -32,8 +32,9 @@ export const privacy: LegalDoc = {
       id: "website",
       heading: "When you visit this website",
       body: [
-        "You can read every page without telling us who you are. We don’t run analytics, advertising pixels or social media trackers here, and we don’t set cookies. Fonts, photos and video are served from this site, not from third parties.",
-        "Our hosting provider, Vercel, receives basic technical details with every request, as any web host does: your IP address, approximate location worked out from it, browser type, the page requested and the time. This keeps the site running and protects it from abuse. We don’t use it to work out who you are.",
+        "You can read every page without telling us who you are. We don’t run advertising pixels or social media trackers here, and we don’t set cookies. Fonts, photos and video are served from this site.",
+        "We use Cloudflare Web Analytics to see overall numbers, such as how many people visited a page and how fast it loaded. A small script from Cloudflare sends it the page address, the page you came from, your browser type and loading times. It doesn’t use cookies, and we don’t use it to follow you or work out who you are.",
+        "Vercel, which hosts this site, and Cloudflare, which protects and delivers it, receive basic technical details with every request, as any web host does: your IP address, approximate location worked out from it, browser type, the page requested and the time. This keeps the site running and protects it from abuse. Cloudflare may set a strictly necessary security cookie if it needs to check that a visitor isn’t a bot.",
         "Links to Cal.com, X, Instagram and client websites take you to services we don’t control. Their own privacy policies apply once you’re there.",
       ],
     },
@@ -77,6 +78,7 @@ export const privacy: LegalDoc = {
         "We share data only with services that help us do the work, and only as much as they need:",
         [
           "Vercel, which hosts this website.",
+          "Cloudflare, which delivers and protects this website and counts visits.",
           "Cal.com, which runs our booking page.",
           "Our email, file storage, design, code hosting and accounting providers.",
           "Tools we agree with you for your project, such as a content management system or an automation service.",
